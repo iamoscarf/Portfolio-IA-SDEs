@@ -1211,12 +1211,12 @@ $('#f').onsubmit = async e => { e.preventDefault();
   // st: y = confirmado · p = parcial · n = todavía no (misma leyenda que los casos)
   // "Ya en uso": no decir "clientes" ni "contrataron" hasta confirmarlo (ver docs/pendientes.md, D-22).
   const WORKS = [
-    { name:'Impulso', desc:'Herramienta que optimiza el trabajo del equipo BDC de un dealer local.',
-      lock:'Acceso privado', st:['y','En uso'] },
+    { name:'Impulso', desc:'Herramienta que optimiza el trabajo del equipo BDC de un dealer local. Mira su interfaz con datos inventados: la información real es privada del dueño.',
+      img:'assets/img/impulso.jpg', href:'casos/impulso/demo/index.html', go:'Ver la interfaz', st:['y','En uso'] },
     { name:'Strike Detail', desc:'Negocio de car detailing ya funcionando, con reservas y pagos en línea.',
       img:'assets/img/strike-detail.jpg', href:'https://strikedetail.com', go:'Ver el sitio', st:['y','En línea y en uso'] },
-    { name:'Hoja de Puja', desc:'Herramienta que ayuda a encontrar las mejores opciones en las subastas de Copart.',
-      lock:'Acceso privado', st:['y','En uso'] },
+    { name:'Hoja de Puja', desc:'Herramienta que ayuda a encontrar las mejores opciones en las subastas de Copart. Mira su interfaz con datos inventados: la información real es privada del dueño.',
+      img:'assets/img/hoja-de-puja.jpg', href:'casos/hoja-de-puja/demo/index.html', go:'Ver la interfaz', st:['y','En uso'] },
     // Borrador interno: solo se publica si el socio confirma el uso y el cliente da permiso.
     { name:'Zapatería con ventas a cuotas', desc:'Ventas de contado y a cuotas, caja en dos monedas e inventario por talla.',
       lock:'Falta confirmación', lockNote:'Borrador interno: se publica solo con permiso del cliente.', st:['p','Por confirmar'], draft:true }

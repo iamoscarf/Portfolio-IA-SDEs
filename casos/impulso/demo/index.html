@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Impulso · vista de ejemplo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#19302d;--muted:#5d726c;--line:#dfe8e3;--green:#176f52;--bg:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 "DM Sans",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--green);text-decoration:none}
+:focus-visible{outline:3px solid #047857;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-bar{background:#f5d547;color:#12263a;font-size:13px;padding:8px 16px;text-align:center}
+.demo-bar a{color:#12263a;font-weight:700}
+.shell{display:flex;min-height:calc(100vh - 36px)}
+.side{width:235px;flex:none;background:#fff;border-right:1px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.brand{font-size:20px;font-weight:700;padding:0 10px}
+.brand small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.side .lbl{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin:18px 10px 6px;font-weight:600}
+.nav{display:block;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:8px 10px;font-size:13.5px;color:var(--ink)}
+.nav:hover{background:#f1f6f3}
+.nav[aria-current="page"]{background:#e5f1e9;color:var(--green);font-weight:700}
+.side .foot{margin-top:auto;padding:14px 10px 0;font-size:12px;color:var(--muted)}
+.side .foot p{margin:0 0 10px;line-height:1.5}
+.main{flex:1;min-width:0}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 40px;border-bottom:1px solid var(--line);background:#fff}
+.topbar .who{margin-right:auto}
+.ctl{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px;min-height:36px}
+.btn{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-weight:600;min-height:36px}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.pri{background:var(--green);border-color:var(--green);color:#fff}
+.btn.pri:hover{background:#125c44;color:#fff}
+.btn.sm{padding:4px 10px;min-height:30px;font-size:12.5px}
+.btn.wa{background:#25d366;border-color:#25d366;color:#04361b}
+.content{max-width:1500px;padding:28px 40px 60px}
+.kick{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700;text-transform:uppercase;margin:0}
+h1{font-size:30px;line-height:1.15;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:17px;margin:0}
+.lead{color:var(--muted);margin:0 0 16px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 3px 15px #15312908}
+.kpis{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:14px;margin:18px 0}
+.goal{background:#eaf3ed;border-color:#d6e7db}
+.big{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.bar{height:7px;border-radius:99px;background:#d4e5d9;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.small{font-size:12.5px;color:var(--muted)}
+.tabsr{display:flex;gap:6px;margin:6px 0 14px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;min-height:36px}
+.tab[aria-selected="true"]{background:#e5f1e9;border-color:#bcd9c7;color:var(--green)}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.pillx{display:inline-block;background:#eaf3ed;color:var(--green);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 8px}
+details.acc{border-top:1px solid var(--line);padding:10px 0}
+details.acc>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;font-weight:600}
+details.acc>summary::-webkit-details-marker{display:none}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0 4px 6px}
+.step .ic{font-size:16px;line-height:1.3}
+.step b{display:block;font-size:13px}
+.why{font-size:12.5px;font-weight:600}
+.c-red{color:#dc2626}.c-orange{color:#ea580c}.c-yellow{color:#ca8a04}.c-green{color:var(--green)}
+.cd{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px}
+.cd.green{background:#e6f3ec;color:#217451}.cd.yellow{background:#f6f1d2;color:#806918}.cd.orange{background:#fff0de;color:#a65b14}.cd.red{background:#fde9e7;color:#b7423a}
+.coach{background:#193e33;color:#fff;border:0}
+.coach .kick{color:#b5d4c4}
+.coach ol{margin:10px 0;padding-left:20px}
+.coach li{margin-bottom:6px}
+.coach .small{color:#b5d4c4}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stats3 div{background:#f3f6f3;border-radius:10px;padding:8px}
+.stats3 b{display:block;font-size:16px}
+.task{display:flex;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.task button{width:24px;height:24px;border-radius:50%;border:1.5px solid #9fbcae;background:#fff;flex:none;font-size:12px;padding:0}
+.task.done span{text-decoration:line-through;color:var(--muted)}
+/* tablas y páginas */
+.kpi6{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:14px 0}
+.kpi6 div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.kpi6 span{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.kpi6 b{display:block;font-size:20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}
+.filters label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+th{text-align:left;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:#f7faf8;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid #eef3f0;vertical-align:top}
+td.r,th.r{text-align:right}
+.tw{overflow-x:auto;border-radius:12px}
+.ap-NotSubmitted{color:#64748b}.ap-Submitted{color:#2563eb}.ap-Approved{color:#059669}.ap-Conditional{color:#b45309}.ap-Declined{color:#dc2626}.ap-none{color:#64748b}
+.st{display:inline-block;font-size:11.5px;font-weight:600;border-radius:99px;padding:2px 8px;background:#eef3f0}
+.yes{color:#059669;font-weight:700}
+.note{background:#fff3df;color:#735320;border-radius:10px;padding:8px 12px;font-size:12.5px;margin:8px 0}
+/* reto */
+.today{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+.count{font-size:44px;font-weight:700;color:#064e3b;line-height:1}
+.sq{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.sq span{width:26px;height:26px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.sq .ok{background:#16a34a}.sq .ko{background:#dc2626}.sq .hoy{background:#64748b}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.rtab{border:1px solid #b6cec7;background:#fff;border-radius:99px;padding:6px 12px;font-weight:600;min-height:36px}
+.rtab[aria-selected="true"]{background:#059669;border-color:#059669;color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:8px 10px;font-size:13px;resize:vertical;min-height:84px}
+.confirm{border:2px solid #16a34a;border-radius:10px;padding:10px;margin-top:8px;background:#f0fdf4}
+/* citas y pagos */
+.ag{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pill2{display:inline-block;font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 9px}
+.p-ok{background:#dcfce7;color:#166534}.p-wait{background:#fef9c3;color:#854d0e}.p-st{background:#e0ecff;color:#1d4ed8}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.line{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #eef3f0;font-size:13px}
+.line.b{font-weight:700;border-bottom:0}
+.funnel div{margin:8px 0}
+.funnel .fb{height:22px;border-radius:6px;color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.placeholder{text-align:center;padding:40px 20px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:#12263a;color:#fff;font-weight:600;font-size:13px;border-radius:10px;padding:10px 14px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+@media (max-width:1100px){.kpi6{grid-template-columns:repeat(3,1fr)}.cols{grid-template-columns:1fr}.pay{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .shell{flex-direction:column}
+  .side{width:auto;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:10px;gap:4px;border-right:0;border-bottom:1px solid var(--line)}
+  .brand,.side .lbl,.side .foot{display:none}
+  .nav{white-space:nowrap;width:auto;min-height:44px}
+  .topbar,.content{padding-left:16px;padding-right:16px}
+  .kpis{grid-template-columns:1fr}.grid2,.ag{grid-template-columns:1fr}.kpi6{grid-template-columns:repeat(2,1fr)}
+  .btn,.ctl,.tab,.rtab{min-height:44px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Vista de ejemplo.</b> La información real de Impulso (clientes, teléfonos, ventas y pagos) es privada del dueño: aquí solo ves la interfaz, con datos inventados. <a href="../../../index.html#trabajos">Volver a la web</a></div>
+<div class="shell">
+ <nav class="side" aria-label="Secciones">
+  <div class="brand">↗ Impulso<small>Tu asistente de ventas</small></div>
+  <p class="lbl">MI ESPACIO</p>
+  <div id="nav"></div>
+  <div class="foot"><p>Una conversación.<br>Un siguiente paso.<br>Una meta más cerca.</p><button class="btn sm" data-off="activa avisos de escritorio cuando a un cliente le quedan menos de 12 h o una cita está a 30 minutos.">Activar avisos de escritorio</button><p style="margin-top:6px">Los avisos requieren esta página abierta.</p></div>
+ </nav>
+ <div class="main">
+  <div class="topbar"><span class="who">👤 Sesión: <b>Daniel</b></span>
+   <label class="sr" for="viewer">Ver datos de</label><select class="ctl" id="viewer"><option value="">Equipo completo</option><option value="Daniel">Daniel (yo)</option><option value="Andrea">Andrea</option></select>
+   <span class="ctl" style="display:inline-flex;align-items:center">Diciembre 2026</span>
+   <button class="btn" data-off="cierra tu sesión (cada persona entra con su PIN).">Salir</button></div>
+  <main class="content" id="app"></main>
+ </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const usd0 = n => '$' + Math.round(n).toLocaleString('en-US');
+let toastT;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3400); }
+const OFF = 'En esta vista de ejemplo está apagado. En la app real ';
+
+/* ===== Datos inventados (diciembre 2026) ===== */
+const NOW = Date.now(), H = 3600e3;
+const L = (id, n, tel, veh, src, seller, st, app, downPed, sold, logH, att = 'Active') => ({id, n, tel, veh, src, seller, st, app, downPed, sold, logH, att});
+const LEADS = [
+  L(1, 'María González', '(214) 555-0101', 'Toyota Camry 2021', 'Meta / Facebook Ads', 'Daniel', 'Contacted', 'Approved', 3500, null, 70.5),
+  L(2, 'José Ramírez', '(214) 555-0102', 'Ford F-150 2019', 'Orgánico / concesionario', 'Daniel', 'VisitScheduled', 'Submitted', 4000, null, 61),
+  L(3, 'Ana Torres', '(469) 555-0103', 'Honda Civic 2020', 'Meta / Facebook Ads', 'Andrea', 'Sold', 'Approved', 2500, {down: 2800, date: '2026-12-03'}, 30),
+  L(4, 'Luis Hernández', '(972) 555-0104', 'Chevrolet Silverado 2018', 'Meta / Facebook Ads', 'Daniel', 'New', 'none', 0, null, 75),
+  L(5, 'Carmen Flores', '(214) 555-0105', 'Nissan Rogue 2020', 'Orgánico / concesionario', 'Andrea', 'Contacted', 'Conditional', 3000, null, 52),
+  L(6, 'Pedro Castillo', '(469) 555-0106', 'Toyota Tacoma 2019', 'Meta / Facebook Ads', 'Daniel', 'Sold', 'Approved', 5000, {down: 5000, date: '2026-12-06'}, 20),
+  L(7, 'Rosa Méndez', '(972) 555-0107', 'Hyundai Elantra 2021', 'Meta / Facebook Ads', 'Andrea', 'VisitScheduled', 'Submitted', 2000, null, 66),
+  L(8, 'Jorge Vargas', '(214) 555-0108', 'Jeep Grand Cherokee 2017', 'Orgánico / concesionario', 'Daniel', 'Lost', 'Declined', 3500, null, 200),
+  L(9, 'Lucía Rojas', '(469) 555-0109', 'Kia Sorento 2020', 'Meta / Facebook Ads', 'Andrea', 'Sold', 'Approved', 3000, {down: 3200, date: '2026-12-10'}, 12),
+  L(10, 'Miguel Ortiz', '(972) 555-0110', 'Dodge Ram 1500 2018', 'Meta / Facebook Ads', 'Daniel', 'Contacted', 'NotSubmitted', 0, null, 40, 'Difficult'),
+  L(11, 'Sofía Navarro', '(214) 555-0111', 'Toyota Corolla 2022', 'Orgánico / concesionario', 'Andrea', 'New', 'none', 0, null, 9),
+  L(12, 'Raúl Jiménez', '(469) 555-0112', 'GMC Sierra 2019', 'Meta / Facebook Ads', 'Daniel', 'Sold', 'Approved', 4500, {down: 4500, date: '2026-12-12'}, 6),
+  L(13, 'Elena Cruz', '(972) 555-0113', 'Honda CR-V 2019', 'Meta / Facebook Ads', 'Andrea', 'Contacted', 'Submitted', 2500, null, 76),
+  L(14, 'Andrés Morales', '(214) 555-0114', 'Ford Explorer 2018', 'Orgánico / concesionario', 'Daniel', 'Contacted', 'none', 0, null, 58, 'OtherSeller')
+];
+const CITAS = [
+  {lead: 2, when: 'Hoy · 4:30 p. m.', st: 'Programada', conf: true}, {lead: 7, when: 'Hoy · 6:00 p. m.', st: 'Programada', conf: false},
+  {lead: 1, when: 'Mañana · 11:00 a. m.', st: 'Programada', conf: false}, {lead: 6, when: 'Sáb 6 dic · 2:00 p. m.', st: 'Finalizada', conf: true, res: 'Compró'},
+  {lead: 8, when: 'Jue 4 dic · 5:30 p. m.', st: 'No asistió', conf: true}, {lead: 5, when: 'Mié 17 dic · 3:00 p. m.', st: 'Programada', conf: true}
+];
+let TASKS = [{t: 'Llamar a Carmen Flores: pedir talones de cheque para la aprobación', done: false}, {t: 'Mandar fotos del Tacoma 2020 a José Ramírez', done: false}, {t: 'Confirmar con el banco el down de Rosa Méndez', done: true}];
+const GOAL = {Daniel: 30000, Andrea: 30000};
+let viewer = '', tabHome = 'hoy', crBase = 'apps', R100 = {sent: 37, tab: 'compraron', open: null, log: []};
+
+const mine = () => LEADS.filter(l => !viewer || l.seller === viewer);
+const restante = l => (72 - l.logH) * H - (Date.now() - NOW);
+function fmtR(ms){ const a = Math.abs(ms), h = Math.floor(a / H), m = Math.floor(a % H / 60000); return ms > 0 ? `Faltan ${h}h ${m}m` : `Vencido hace ${h}h ${m}m`; }
+const sev = ms => ms <= 0 ? 'red' : ms < 12 * H ? 'orange' : ms < 24 * H ? 'yellow' : 'green';
+const APP = {none: 'Sin aplicación', NotSubmitted: 'Aplicación aún no enviada', Submitted: 'Enviada', Approved: 'Aprobada', Conditional: 'Condicionada', Declined: 'Rechazada'};
+const ST = {New: 'Nuevo', Contacted: 'Contactado', VisitScheduled: 'Visita programada', Sold: 'Vendido', Lost: 'Perdido'};
+const active = l => !['Sold', 'Lost'].includes(l.st);
+
+/* ===== Navegación ===== */
+const NAV = [['hoy', '☀ Hoy y próximos pasos'], ['progreso', '↗ Mi progreso'], ['reto', '💬 Reto 100/100 WhatsApp'], ['disp', 'Pendientes de disponibilidad'], ['buscar', 'Buscar interesados por vehículo'], ['leads', '📋 Leads y aplicaciones'], ['citas', 'Citas'], ['ventas', 'Ventas y down'], ['llamadas', 'Llamadas y confirmaciones'], ['rend', '👥 Rendimiento llamadoras'], ['pagos', '💵 Pagos del equipo'], ['calientes', '🔥 Clientes calientes'], ['oport', '◇ Oportunidades por desbloquear'], ['proy', '↗ Proyección y próximos pasos'], ['analitica', '📊 Data Analytics'], ['anuncios', '📈 Anuncios de Meta'], ['proteccion', 'Protección de 72 horas']];
+const DESC = {
+  disp: ['Pendientes de disponibilidad', 'Clientes cuyo carro hay que verificar o que ya tiene otro vendedor, para no perder tiempo ni pisar ventas.'],
+  buscar: ['Buscar interesados por vehículo', '¿Llegó un carro al lote? Escribes el modelo (Tacoma, F-150…) y te dice a qué clientes ofrecérselo.'],
+  ventas: ['Ventas y down', 'Registras el vehículo vendido y el down cobrado. De ahí sale el bono del 10%.'],
+  llamadas: ['Llamadas y confirmaciones', 'La lista de la persona de apoyo: nuevos de hoy, a punto de perder, citas por confirmar en 48 h, con metas de 40 llamadas y 10 citas al día.'],
+  rend: ['Rendimiento de las llamadoras', 'Llamadas, citas, asistencia y leads sin tocar por persona, y si conviene sumar a alguien más.'],
+  calientes: ['Clientes calientes', 'Los que el equipo de apoyo marcó listos para avanzar; primero los que piden llamada hoy.'],
+  oport: ['Haz avanzar tus oportunidades', 'Un cliente, un siguiente paso: qué revisar según la última nota y botón para agendar el seguimiento.'],
+  proy: ['Proyección y próximos pasos', 'Tus cobros y oportunidades junto a los resultados de los anuncios. Estimaciones, no ingresos garantizados.'],
+  anuncios: ['Anuncios de Meta', 'Gasto, resultados y costo por anuncio, con recomendaciones. Los cambios solo se aplican con tu aprobación.']
+};
+function nav(){ const v = (location.hash || '#hoy').slice(1); $('#nav').innerHTML = NAV.map(([k, l]) => `<a class="nav" href="#${k}" ${(v === k || (k === 'hoy' && !NAV.some(n => n[0] === v))) ? 'aria-current="page"' : ''}>${l}</a>`).join(''); return v; }
+function route(){
+  const v = nav();
+  if (v === 'progreso'){ tabHome = 'progreso'; viewHome(); }
+  else if (v === 'reto') viewReto();
+  else if (v === 'leads') viewLeads();
+  else if (v === 'citas') viewCitas();
+  else if (v === 'pagos') viewPagos();
+  else if (v === 'analitica') viewAnalytics();
+  else if (v === 'proteccion') viewProteccion();
+  else if (DESC[v]) viewPlaceholder(v);
+  else { tabHome = 'hoy'; viewHome(); }
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+$('#viewer').addEventListener('change', e => { viewer = e.target.value; route(); });
+
+/* ===== Inicio ===== */
+function kpis(){
+  const ls = mine(), cobr = ls.filter(l => l.sold).reduce((a, l) => a + l.sold.down, 0), meta = viewer ? GOAL[viewer] : GOAL.Daniel + GOAL.Andrea;
+  const won = ls.filter(l => l.st === 'Sold').length;
+  const base = {visitas: [won, ls.filter(l => ['VisitScheduled', 'Sold'].includes(l.st) || CITAS.some(c => c.lead === l.id && c.st !== 'Programada')).length, 'clientes atendidos', 'Clientes únicos con visita en el mes; cierre conocido a hoy.'],
+    leads: [won, ls.length, 'leads recibidos', 'Leads creados en el mes; cierre conocido a hoy.'],
+    apps: [ls.filter(l => l.st === 'Sold' && l.app !== 'none').length, ls.filter(l => l.app !== 'none').length, 'con aplicación', 'Aplicaciones creadas en el mes que terminaron en venta; cierre conocido a hoy.']}[crBase];
+  return `<div class="kpis">
+   <div class="card goal"><div class="row between"><p class="kick">Down colectado · 2026-12</p><a href="#analitica" class="small">Ver Data Analytics →</a></div><div class="big">${usd(cobr)}</div><div class="small">de ${usd(meta)}</div><div class="bar"><i style="width:${Math.min(100, cobr / meta * 100)}%"></i></div><p class="small" style="margin:0">Meta, metas por vendedor y el progreso mes a mes están en 📊 Data Analytics.</p></div>
+   <div class="card"><p class="kick">Tu bono · 10%</p><div class="big">${usd(Math.round(cobr / 10))}</div><p class="small" style="margin:4px 0 0">Calculado sobre down registrado como cobrado.</p><p class="small" style="margin:2px 0 0">Bono al llegar a la meta: ${usd(meta / 10)}</p></div>
+   <div class="card"><div class="row between"><p class="kick">Close ratio</p><label class="sr" for="crSel">Base del close ratio</label><select class="ctl" id="crSel" style="min-height:30px;padding:3px 6px">${[['visitas', 'Visitas'], ['leads', 'Leads'], ['apps', 'Aplicaciones']].map(([v, l]) => `<option value="${v}" ${crBase === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
+    <div class="big">${base[1] ? (base[0] / base[1] * 100).toFixed(1) + '%' : '—'}</div><p class="small" style="margin:4px 0 0">${base[0]} vendidos / ${base[1]} ${base[2]}</p><p class="small" style="margin:2px 0 0">${base[3]}</p></div></div>`;
+}
+function miDia(){
+  const by = {};
+  mine().filter(active).forEach(l => {
+    const r = restante(l), items = [];
+    if (r < 24 * H && l.att !== 'OtherSeller') items.push({ic: '☎️', t: 'Deja una nota en el CRM', why: r > 0 ? `${fmtR(r)} para dejar la nota` : `${fmtR(r)}: el cliente puede pasar a otro vendedor`, s: sev(r), u: r});
+    if (['Submitted', 'Approved', 'Conditional'].includes(l.app)) items.push({ic: '📋', t: l.app === 'Approved' ? 'Aplicación aprobada: agenda para cerrar' : l.app === 'Conditional' ? 'Aplicación condicionada: pide lo que falta' : 'Aplicación enviada: dale seguimiento', why: l.app === 'Approved' ? 'Ya puede comprar' : 'Esperando respuesta del banco', s: l.app === 'Approved' ? 'orange' : 'yellow', u: 30 * H});
+    const c = CITAS.find(c => c.lead === l.id && c.when.startsWith('Hoy')); if (c) items.push({ic: '📅', t: `Cita ${c.when.toLowerCase()}`, why: c.conf ? 'Confirmada: prepara la cita' : 'Sin confirmar: llama antes', s: c.conf ? 'green' : 'orange', u: 20 * H});
+    if (items.length) by[l.id] = {l, items: items.sort((a, b) => a.u - b.u)};
+  });
+  const g = Object.values(by).sort((a, b) => a.items[0].u - b.items[0].u), n = g.reduce((a, x) => a + x.items.length, 0);
+  return `<div class="card"><div class="row between"><h2>Mi día</h2><span class="pillx">${n} pendientes</span></div><p class="small">Ordenado por urgencia; cada punto dice por qué es prioridad. El reloj de 72h cuenta desde el último log confirmado en el CRM.</p>
+   ${g.length ? g.slice(0, 4).map(({l, items}, i) => `<details class="acc" ${i === 0 ? 'open' : ''}><summary><span>${esc(l.n)} · ${items.length} pendiente${items.length > 1 ? 's' : ''}</span><span class="why c-${items[0].s}">${esc(items[0].why)}</span></summary>
+     ${items.map(it => `<div class="step"><span class="ic" aria-hidden="true">${it.ic}</span><div style="flex:1"><b>Próximo paso: ${esc(it.t)}</b><span class="why c-${it.s}">${esc(it.why)}</span>
+      <div class="row" style="margin-top:6px"><button class="btn sm" data-off="llama al cliente desde tu teléfono.">Llamar</button><button class="btn sm wa" data-wa="${l.id}">WhatsApp</button>${it.ic === '☎️' ? `<button class="btn sm pri" data-crm="${l.id}">Se dejó nota en CRM</button>` : it.ic === '📋' ? '<button class="btn sm" data-off="abre la aplicación y te deja agendar.">Ver aplicación / agendar</button>' : '<button class="btn sm" data-off="te muestra lo que sabes del cliente antes de la cita.">Preparar</button>'}</div></div></div>`).join('')}</details>`).join('')
+     + `<p style="margin:10px 0 0"><a href="#proteccion">Ver más · Abrir la protección de 72 horas →</a></p>`
+    : '<p class="small">Nada urgente por ahora. Prepara tu próxima cita y revisa tus conversaciones.</p>'}</div>`;
+}
+function viewHome(){
+  const ls = mine(), ids = new Set(ls.map(l => l.id)), citas = CITAS.filter(c => ids.has(c.lead) && c.st === 'Programada');
+  const name = viewer || 'equipo';
+  $('#app').innerHTML = `<p class="kick">Menos pendientes. Más cierres.</p>
+   <h1>${tabHome === 'hoy' ? `Vamos paso a paso, ${esc(name)}.` : `Así va tu meta, ${esc(name)}.`}</h1>
+   <div class="row between"><p class="lead" style="margin:0">Tu down cobrado, tus clientes y el siguiente paso que necesita cada uno.</p><div class="row"><button class="btn" data-off="agenda una cita con fecha y hora.">+ Agendar cita</button><button class="btn pri" data-off="marca que el cliente llegó a la tienda y abre su ficha.">El cliente está conmigo</button></div></div>
+   ${kpis()}
+   <div class="tabsr" role="tablist"><button class="tab" role="tab" aria-selected="${tabHome === 'hoy'}" data-th="hoy">Hoy y próximos pasos</button><button class="tab" role="tab" aria-selected="${tabHome === 'progreso'}" data-th="progreso">Mi progreso</button></div>
+   ${tabHome === 'hoy' ? `<div class="cols"><div style="display:flex;flex-direction:column;gap:14px">${miDia()}
+     <div class="card"><details class="acc" style="border:0;padding-top:0"><summary>Tus próximas citas <span class="small">${citas.length} · Abrir lista</span></summary>${citas.length ? citas.map(c => { const l = LEADS.find(x => x.id === c.lead); return `<div class="step"><span class="ic" aria-hidden="true">📅</span><div style="flex:1"><b>${esc(l.n)} · ${esc(c.when)}</b><span class="small">${esc(l.veh)}</span> <span class="pill2 ${c.conf ? 'p-ok' : 'p-wait'}">${c.conf ? '✓ Confirmada' : 'Por confirmar'}</span><div class="row" style="margin-top:6px"><button class="btn sm" data-off="llama al cliente.">Llamar ahora</button><button class="btn sm" data-off="te prepara la cita.">Preparar esta cita</button></div></div></div>`; }).join('') : '<p class="small">Sin citas pendientes. Agenda la próxima conversación.</p>'}</details>
+      <details class="acc"><summary>Protección de 72 horas <span class="small">Abrir lista</span></summary><p class="small">Todos los clientes activos tienen 72 horas para una nota en el CRM. <a href="#proteccion">Ver la lista completa →</a></p></details></div></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+     <div class="card coach"><p class="kick">Tu siguiente paso</p><h2 style="margin-top:4px">Llega preparado a tu próxima cita</h2><ol><li>Revisa qué carro le interesa y si sigue en el lote.</li><li>Ten lista la cotización con el down que pidió el banco.</li><li>Confirma la cita por WhatsApp dos horas antes.</li></ol><p class="small" style="margin:0">Sugerencias basadas en tus registros. No consulta inventario, aprobaciones ni sistemas del dealer.</p></div>
+     <div class="card"><div class="row between"><h2>Tu lista de tareas</h2><button class="btn sm" id="addTask">+ Tarea</button></div>${TASKS.map((t, i) => `<div class="task ${t.done ? 'done' : ''}"><button data-task="${i}" aria-pressed="${t.done}" aria-label="Marcar tarea como hecha">${t.done ? '✓' : ''}</button><span>${esc(t.t)}</span></div>`).join('')}<p class="small" style="margin:8px 0 0">Alt + T tarea · Alt + C cita</p></div>
+     <div class="card"><p class="kick">Facebook / Marketplace</p><h2 style="margin-top:4px">¿Cómo van tus FB?</h2><div class="stats3"><div><span class="small">Gasto del mes</span><b>$640</b></div><div><span class="small">Leads atribuidos</span><b>${ls.filter(l => l.src.startsWith('Meta')).length}</b></div><div><span class="small">CPL</span><b>${usd0(640 / Math.max(1, ls.filter(l => l.src.startsWith('Meta')).length))}</b></div></div><button class="btn" data-off="abre la revisión de tus conversaciones de Facebook.">Revisar mis conversaciones</button><p class="small" style="margin:8px 0 0">Revisión manual; no hay conexión directa con Meta.</p></div>
+    </div></div>`
+   : `<div class="card"><h2>Down que ya sumaste</h2><p class="small">Solo ventas registradas con cobro. No incluye enganches prometidos.</p>${ls.filter(l => l.sold).map(l => `<div class="line"><span><b>${esc(l.n)}</b><br><span class="small">${l.seller} · ${l.sold.date}</span></span><span style="text-align:right"><b>${usd(l.sold.down)}</b><br><span class="small">Bono: ${usd(l.sold.down / 10)}</span></span></div>`).join('') || '<p class="small">Aún no hay cobros registrados en este mes.</p>'}</div>`}
+   <p class="small" style="margin-top:18px">El bono es el 10% del down cobrado. Este espacio te ayuda a actuar; el CRM del dealer conserva el registro oficial.</p>`;
+}
+
+/* ===== Protección 72 h ===== */
+function viewProteccion(){
+  const ls = mine().filter(l => active(l)).sort((a, b) => restante(a) - restante(b));
+  $('#app').innerHTML = `<p><a href="#hoy">← Volver a mi asistente</a></p><div class="row between"><h1>Protege tus clientes</h1><span class="small">${ls.length} clientes con seguimiento activo</span></div>
+   <p class="lead">Todos los clientes activos tienen un plazo de 72 horas, incluso si su atención está pausada. Ordenados por el tiempo restante.</p>
+   <div class="card" style="padding:0 18px">${ls.map(l => { const r = restante(l); return `<div class="row between" style="padding:12px 0;border-bottom:1px solid var(--line)"><div><b>${esc(l.n)} · ${l.seller}</b>${l.att === 'Difficult' ? ' <span class="st">Difícil · Atención pausada</span>' : l.att === 'OtherSeller' ? ' <span class="st" style="color:#b45309">⚠ Lo tiene otro vendedor</span>' : ''}<br><span class="small">${esc(l.veh)} · ${l.tel}</span><br><span class="small">Última nota CRM: hace ${Math.round(l.logH)} h</span></div>
+     <div class="row"><span class="cd ${sev(r)}" data-cd="${l.id}">${fmtR(r)}</span><button class="btn sm wa" data-wa="${l.id}">WhatsApp</button><button class="btn sm pri" data-crm="${l.id}">Se dejó nota en CRM</button></div></div>`; }).join('')}</div>`;
+}
+
+/* ===== Leads ===== */
+let LF = {q: '', st: '', ap: ''};
+function viewLeads(){
+  const ls = mine(), apps = ls.filter(l => l.app !== 'none');
+  const k = [['Aplicaciones creadas', apps.length], ['Aprobadas', apps.filter(l => l.app === 'Approved').length], ['Rechazadas', apps.filter(l => l.app === 'Declined').length], ['Vendidas (con aplicación)', apps.filter(l => l.st === 'Sold').length], ['Carros vendidos', ls.filter(l => l.st === 'Sold').length], ['Cierre aplicaciones→venta', apps.length ? (apps.filter(l => l.st === 'Sold').length / apps.length * 100).toFixed(1) + '%' : '—']];
+  $('#app').innerHTML = `<div class="row between"><div><h1>Leads y aplicaciones</h1><p class="lead">Aplicación, calificación, down pedido y si compró · close ratio de aplicaciones → ventas</p></div><button class="btn pri" data-off="agrega un lead con nombre, teléfono, vehículo y origen.">＋ Agregar otro lead</button></div>
+   <p class="note">Aprobar una aplicación no registra una venta. Para actualizar down y bono, usa Marcar comprado.</p>
+   <div class="kpi6">${k.map(([l, v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+   <div class="filters"><label>Buscar por teléfono, nombre o vehículo<input class="ctl" id="lq" value="${esc(LF.q)}" placeholder="Número completo o últimos dígitos…"></label>
+    <label>Estado del lead<select class="ctl" id="lst"><option value="">Todos</option>${Object.entries(ST).map(([v, l]) => `<option value="${v}" ${LF.st === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <label>Estado de aplicación<select class="ctl" id="lap"><option value="">Todos</option>${Object.entries(APP).map(([v, l]) => `<option value="${v}" ${LF.ap === v ? 'selected' : ''}>${v === 'none' ? 'Sin aplicación registrada' : l}</option>`).join('')}</select></label>
+    <button class="btn" id="lclear">Limpiar filtros</button></div>
+   <div id="ltable"></div>`;
+  leadTable();
+}
+function leadTable(){
+  const q = LF.q.trim().toLowerCase(), all = mine();
+  const ls = all.filter(l => (!q || (l.n + ' ' + l.tel + ' ' + l.veh).toLowerCase().includes(q) || l.tel.replace(/\D/g, '').endsWith(q.replace(/\D/g, '') || '#')) && (!LF.st || l.st === LF.st) && (!LF.ap || l.app === LF.ap));
+  $('#ltable').innerHTML = `<p class="small">${ls.length} de ${all.length} clientes coinciden.</p>${ls.length ? `<div class="tw"><table><thead><tr><th>Cliente</th><th>Vehículo / origen</th><th>Estado</th><th>Aplicación</th><th class="r">Down pedido</th><th>¿Compró?</th><th><span class="sr">Acciones</span></th></tr></thead><tbody>
+   ${ls.map(l => `<tr><td><b>${esc(l.n)}</b><br><span class="small">${l.tel}</span> <button class="btn sm wa" data-wa="${l.id}">WhatsApp</button></td><td>${esc(l.veh)}<br><span class="small">${l.src}</span></td>
+    <td><span class="st">${ST[l.st]}</span>${l.att === 'Difficult' ? '<br><span class="small">Difícil · Atención pausada</span>' : l.att === 'OtherSeller' ? '<br><span class="small" style="color:#b45309">⚠ No disponible · Lo tiene otro vendedor</span>' : ''}</td>
+    <td class="ap-${l.app}">${APP[l.app]}</td><td class="r">${l.downPed ? usd0(l.downPed) : '—'}</td>
+    <td>${l.sold ? `<span class="yes">Sí · ${usd0(l.sold.down)}</span>` : '<span class="small">Sin venta registrada</span>'}</td>
+    <td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-off="${l.sold ? 'quita la venta y su bono.' : 'registra la venta y el down cobrado, y suma tu bono.'}">${l.sold ? 'Quitar venta' : 'Marcar comprado'}</button><button class="btn sm pri" data-off="abre opciones: disponibilidad, aplicación, seguimiento, agendar cita.">Opciones ▾</button></div></td></tr>`).join('')}</tbody></table></div>`
+   : '<p class="small">No hay clientes que coincidan. Revisa el número o limpia los filtros.</p>'}`;
+}
+document.addEventListener('input', e => { if (e.target.id === 'lq'){ LF.q = e.target.value; leadTable(); } });
+document.addEventListener('change', e => {
+  if (e.target.id === 'lst'){ LF.st = e.target.value; leadTable(); }
+  if (e.target.id === 'lap'){ LF.ap = e.target.value; leadTable(); }
+  if (e.target.id === 'crSel'){ crBase = e.target.value; viewHome(); }
+});
+
+/* ===== Reto 100/100 ===== */
+const TPL = {
+  compraron: ['Referidos', 'Hola {nombre} 👋, ¿cómo te ha ido con tu {vehiculo}? Si tienes algún familiar o amigo buscando carro, con gusto lo atiendo igual que a ti. — {vendedor}'],
+  viejos: ['Lead viejo', 'Hola {nombre}, soy {vendedor}. Hace un tiempo buscabas un {vehiculo}. Me entraron unidades nuevas, ¿sigues buscando?'],
+  recientes: ['Seguimiento', 'Hola {nombre}, ¿pudiste pensar lo del {vehiculo}? Si quieres te aparto una cita esta semana. — {vendedor}'],
+  amigos: ['Cálido', 'Hola {nombre}, ¿cómo estás? Ahora estoy vendiendo carros; si sabes de alguien que busque, aquí estoy para ayudarle.']
+};
+function retoLists(){
+  return {compraron: LEADS.filter(l => l.st === 'Sold'), viejos: LEADS.filter(l => l.st === 'Lost' || l.logH > 60), recientes: LEADS.filter(l => active(l) && l.logH <= 60),
+    amigos: [{id: 101, n: 'Tomás Aguilar', tel: '(214) 555-0150', veh: ''}, {id: 102, n: 'Verónica Silva', tel: '(469) 555-0151', veh: ''}]};
+}
+function viewReto(){
+  const meta = 100, s = R100.sent, ls = retoLists()[R100.tab].filter(l => !R100.log.some(x => x.id === l.id));
+  const days = [1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1];
+  $('#app').innerHTML = `<h1>💬 Reto 100/100 · WhatsApp</h1><p class="lead">100 mensajes personales al día durante 100 días. Impulso te deja el mensaje listo y abre WhatsApp; <b>tú lo revisas y tocas enviar</b>. Solo cuenta lo que confirmas que enviaste.</p>
+   <div class="card"><div class="today"><div><p class="kick">Hoy · 2026-12-15</p><div class="count" style="color:${s >= meta ? '#15803d' : '#064e3b'}">${s} / ${meta}</div></div><div style="text-align:right"><b>Día 15 de 100</b><br><span class="small">🔥 Racha: 5 días · Cumplidos: 12</span></div></div>
+    <div class="bar"><i style="width:${Math.min(100, s)}%"></i></div><p class="small" style="margin:0">${s >= meta ? '✅ Cumpliste el 100 de hoy.' : `Te faltan ${meta - s} para cumplir hoy.`}${R100.log.filter(x => !x.ok).length ? ` · ${R100.log.filter(x => !x.ok).length} sin WhatsApp hoy (no cuentan).` : ''}</p>
+    <div class="sq" aria-label="Historial de días">${days.map((d, i) => `<span class="${d ? 'ok' : 'ko'}" title="Día ${i + 1}">${i + 1}</span>`).join('')}<span class="hoy" title="Hoy">15</span></div></div>
+   <div class="rtabs" role="tablist">${[['compraron', '🤝 Ya me compraron'], ['viejos', '🕰 Leads viejos'], ['recientes', '🆕 Leads recientes'], ['amigos', '❤ Amigos y conocidos']].map(([k, l]) => `<button class="rtab" role="tab" aria-selected="${R100.tab === k}" data-rt="${k}">${l} (${retoLists()[k].length})</button>`).join('')}</div>
+   <p class="small">✏ Plantilla «${TPL[R100.tab][0]}»: edítala a tu estilo. Usa {nombre}, {vehiculo} y {vendedor}.</p>
+   <div class="grid2">${ls.length ? ls.map(l => `<div class="card"><b>${esc(l.n)}</b><div class="small">${l.veh ? esc(l.veh) + ' · ' : ''}${l.tel}</div>
+     <label class="sr" for="m${l.id}">Mensaje para ${esc(l.n)}</label><textarea id="m${l.id}" style="margin-top:8px">${esc(TPL[R100.tab][1].replace('{nombre}', l.n.split(' ')[0]).replace('{vehiculo}', l.veh || 'carro').replace('{vendedor}', 'Daniel'))}</textarea>
+     <div class="row" style="margin-top:8px"><button class="btn pri" data-open="${l.id}">Abrir WhatsApp</button></div>
+     ${R100.open === l.id ? `<div class="confirm"><b>¿Lo enviaste en WhatsApp?</b><div class="row" style="margin-top:6px"><button class="btn sm pri" data-sent="${l.id}" data-ok="1">✓ Sí, enviado (cuenta)</button><button class="btn sm" data-sent="${l.id}" data-ok="0">✗ No tiene WhatsApp</button><button class="btn sm" data-sent="">Cancelar</button></div></div>` : ''}</div>`).join('')
+     : '<p class="small">No hay clientes pendientes en esta lista. Aquí no aparece quien ya recibió tu mensaje en los últimos 14 días ni los números sin WhatsApp.</p>'}</div>
+   <div class="card" style="margin-top:14px"><h2>Enviados hoy (${R100.log.length})</h2>${R100.log.length ? R100.log.map((x, i) => `<div class="line"><span>${esc(x.n)} · ${x.ok ? '✓ Enviado' : '✗ Sin WhatsApp'} · ${TPL[x.tab][0]}</span><button class="btn sm" data-undo="${i}">Deshacer</button></div>`).join('') : '<p class="small">En esta vista de ejemplo, los mensajes que marques aparecen aquí (el contador ya trae 37 de ejemplo).</p>'}</div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  const off = t.closest('[data-off]'); if (off){ toast(OFF + off.dataset.off); return; }
+  const th = t.closest('[data-th]'); if (th){ location.hash = th.dataset.th === 'hoy' ? '#hoy' : '#progreso'; return; }
+  const rt = t.closest('[data-rt]'); if (rt){ R100.tab = rt.dataset.rt; R100.open = null; viewReto(); return; }
+  const op = t.closest('[data-open]'); if (op){ R100.open = +op.dataset.open; toast('En la app real aquí se abre WhatsApp con el mensaje listo. Tú lo envías.'); viewReto(); return; }
+  const sn = t.closest('[data-sent]'); if (sn){ if (sn.dataset.sent){ const id = +sn.dataset.sent, all = Object.values(retoLists()).flat(), l = all.find(x => x.id === id), ok = sn.dataset.ok === '1'; R100.log.push({id, n: l.n, ok, tab: R100.tab}); if (ok) R100.sent++; } R100.open = null; viewReto(); return; }
+  const un = t.closest('[data-undo]'); if (un){ const x = R100.log.splice(+un.dataset.undo, 1)[0]; if (x.ok) R100.sent--; viewReto(); return; }
+  const wa = t.closest('[data-wa]'); if (wa){ toast('En la app real se abre WhatsApp con un mensaje listo para este cliente.'); return; }
+  const crm = t.closest('[data-crm]'); if (crm){ const l = LEADS.find(x => x.id === +crm.dataset.crm); l.logH = (Date.now() - NOW) / H; toast(`Listo: el reloj de 72 h de ${l.n} vuelve a empezar.`); route(); return; }
+  const tk = t.closest('[data-task]'); if (tk){ TASKS[+tk.dataset.task].done = !TASKS[+tk.dataset.task].done; viewHome(); return; }
+  if (t.id === 'addTask'){ toast(OFF + 'agregas una tarea con fecha; cada cita que no cierra crea una sola.'); return; }
+  if (t.id === 'lclear'){ LF = {q: '', st: '', ap: ''}; viewLeads(); }
+});
+
+/* ===== Citas ===== */
+function viewCitas(){
+  const ids = new Set(mine().map(l => l.id)), cs = CITAS.filter(c => ids.has(c.lead));
+  $('#app').innerHTML = `<p><a href="#hoy">← Volver a mi asistente</a></p><h1>Citas</h1><p class="lead">Todas tus citas, con su estado y si el cliente ya confirmó.</p>
+   <div class="ag">${cs.map(c => { const l = LEADS.find(x => x.id === c.lead); return `<div class="card"><div class="row between"><b>${esc(l.n)}</b><span class="pill2 p-st">${c.st}</span></div><div class="small">${esc(c.when)} · ${esc(l.veh)} · ${l.seller}</div>
+    <div class="row" style="margin-top:8px"><span class="pill2 ${c.conf ? 'p-ok' : 'p-wait'}">${c.conf ? '✓ Confirmada' : 'Por confirmar'}</span>${c.res ? `<span class="small">Resultado: <b>${c.res}</b></span>` : ''}</div>
+    ${c.st === 'Programada' ? '<div class="row" style="margin-top:10px"><button class="btn sm" data-off="marca que el cliente llegó.">Cliente en tienda</button><button class="btn sm" data-off="registra el resultado: Compró, No cerró o No asistió.">Resultado de la cita</button></div>' : ''}</div>`; }).join('') || '<p class="small">No hay citas para estos filtros.</p>'}</div>`;
+}
+
+/* ===== Pagos del equipo ===== */
+function viewPagos(){
+  const per = m => m * 12 / 26, sales = s => LEADS.filter(l => l.sold && l.seller === s);
+  const ppl = ['Daniel', 'Andrea'].map(s => { const d = sales(s).reduce((a, l) => a + l.sold.down, 0); return {n: s, rol: 'Vendedor', base: per(2500), com: d / 10, bono: 0, down: d, v: sales(s).length}; });
+  const helped = LEADS.filter(l => l.sold && [3, 9].includes(l.id)).length;
+  ppl.push({n: 'Paola', rol: 'Llamadora', base: per(200), com: 0, bono: 20 * helped, down: 0, v: helped});
+  const neto = ppl.filter(p => p.rol === 'Vendedor').reduce((a, p) => a + p.base + p.com, 0);
+  $('#app').innerHTML = `<h1>¿Cuánto vamos a cobrar?</h1><p class="lead">Anticipa el próximo cheque: salario base prorrateado + comisión (10% del down) de cada vendedor + bono de las llamadoras. Solo cuenta ventas ya registradas.</p>
+   <div class="row" style="margin-bottom:12px"><button class="btn sm" data-off="muestra el cheque anterior.">◀ Cheque anterior</button><b>Pago: viernes 25 dic 2026 · periodo 8–21 dic</b><button class="btn sm" data-off="muestra el cheque siguiente.">Cheque siguiente ▶</button><button class="btn sm" data-off="descarga el resumen en PDF.">⬇ Descargar PDF</button></div>
+   <div class="card goal" style="margin-bottom:14px"><p class="kick">Neto para los vendedores antes de impuestos</p><div class="big">${usd(neto)}</div></div>
+   <div class="pay">${ppl.map(p => `<div class="card"><div class="row between"><h2>${p.n}</h2><span class="pillx">${p.rol}</span></div>
+     <div class="line"><span>Salario base (cheque)</span><span>${usd(p.base)}</span></div>${p.rol === 'Vendedor' ? `<div class="line"><span>Comisión 10%</span><span>${usd(p.com)}</span></div><div class="line"><span>Down cobrado</span><span>${usd(p.down)}</span></div>` : `<div class="line"><span>Bono $20 por cliente que compró</span><span>${usd(p.bono)}</span></div>`}
+     <div class="line"><span>Ventas</span><span>${p.v}</span></div><div class="line b"><span>Total a pagar</span><span>${usd(p.base + p.com + p.bono)}</span></div></div>`).join('')}</div>
+   <div class="card" style="margin-top:14px"><h2>Cómo se calcula</h2><p class="small">Salario mensual × 12 ÷ 26 por cheque (cada dos viernes). Comisión = 10% del down cobrado en el periodo. Llamadora: $20 por cada cliente que trajo y compró.</p></div>`;
+}
+
+/* ===== Data Analytics ===== */
+function viewAnalytics(){
+  const M = [['2026-07', 38, 210, 19, 13, 6, 5, 6, 18400], ['2026-08', 44, 236, 22, 15, 7, 6, 7, 21950], ['2026-09', 41, 228, 20, 14, 6, 6, 6, 19800], ['2026-10', 52, 281, 27, 19, 9, 7, 8, 28600], ['2026-11', 49, 265, 25, 18, 8, 8, 7, 26300], ['2026-12', 14, 96, 9, 5, 4, 1, 1, 15500]];
+  const cur = M[M.length - 1], meta = GOAL.Daniel + GOAL.Andrea;
+  const fun = [['Leads creados', 49, '#2563eb'], ['Citas agendadas', 25, '#7c3aed'], ['Asistieron (show up)', 18, '#0d9488'], ['Compraron', 8, '#16a34a']];
+  $('#app').innerHTML = `<p class="kick">Data Analytics</p><h1>Tu progreso mes a mes</h1><p class="lead">Datos del equipo completo. En la app real eliges vendedor y periodo.</p>
+   <div class="kpis" style="grid-template-columns:1.6fr 1fr 1fr"><div class="card goal"><p class="kick">Down colectado</p><div class="big">${usd(cur[8])}</div><div class="small">de ${usd(meta)}</div><div class="bar"><i style="width:${cur[8] / meta * 100}%"></i></div></div>
+    <div class="card"><p class="kick">Tu bono · 10%</p><div class="big">${usd(cur[8] / 10)}</div></div><div class="card"><p class="kick">Citas abiertas del mes</p><div class="big">4</div><p class="small" style="margin:0">Citas sin resultado registrado.</p></div></div>
+   <div class="card"><h2>Progreso mensual</h2><div class="tw" style="margin-top:10px"><table><thead><tr><th>Mes</th><th class="r">Leads creados</th><th class="r">Llamadas</th><th class="r">Citas generadas</th><th class="r">Citas atendidas</th><th class="r">Compró (ventas)</th><th class="r">No compró</th><th class="r">No llegó</th><th class="r">Down colectado</th></tr></thead><tbody>
+    ${M.map((r, i) => `<tr><td>${r[0]}${i === M.length - 1 ? ' · actual' : ''}</td>${r.slice(1, 8).map(v => `<td class="r">${v}</td>`).join('')}<td class="r">${usd0(r[8])}</td></tr>`).join('')}</tbody></table></div></div>
+   <div class="card" style="margin-top:14px"><h2>🔭 Embudo y proyección · noviembre</h2><div class="funnel">${fun.map((f, i) => `<div><div class="small">${f[0]}: <b>${f[1]}</b>${i ? ` · ${(f[1] / fun[i - 1][1] * 100).toFixed(0)}% de la etapa anterior` : ''}</div><div class="fb" style="width:${Math.max(8, f[1] / fun[0][1] * 100)}%;background:${f[2]}">${f[1]}</div></div>`).join('')}</div>
+    <p class="small">Proyección: con 60 leads al mes y estas tasas saldrían unas ${Math.round(60 * 8 / 49)} ventas y ${usd0(Math.round(60 * 8 / 49) * 3290)} de down. No es un pronóstico: son tus tasas aplicadas a un número de leads.</p></div>`;
+}
+
+function viewPlaceholder(k){
+  const [t, d] = DESC[k];
+  $('#app').innerHTML = `<p><a href="#hoy">← Volver a mi asistente</a></p><h1>${t}</h1><div class="card placeholder"><p style="font-size:15px;max-width:560px;margin:0 auto 10px">${d}</p><p class="small" style="margin:0">Esta pantalla existe en la app real. En la vista de ejemplo mostramos las principales: Hoy, Mi progreso, Reto 100/100, Leads, Citas, Pagos, Data Analytics y Protección de 72 horas.</p></div>`;
+}
+
+/* El reloj de 72 h corre en vivo */
+setInterval(() => { document.querySelectorAll('[data-cd]').forEach(el => { const l = LEADS.find(x => x.id === +el.dataset.cd), r = restante(l); el.textContent = fmtR(r); el.className = 'cd ' + sev(r); }); }, 30000);
+route();
+})();
+</script>
+</body>
+</html>
