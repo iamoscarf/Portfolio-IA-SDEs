@@ -332,6 +332,34 @@ tr.new td{animation:hl 1.6s ease-out}
 .pan.on .f{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 3px rgba(245,213,71,.7)}
 #orbit.tab .ring-a{opacity:0}
 @keyframes hxSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+
+/* ===== Responsive (parte 4) ===== */
+/* 900-1279 px: el escenario se escala con JS (fitStage); debajo de 900 px, columna */
+@media (max-width:899px){
+  .fit{height:auto!important}
+  .stage{width:auto;height:auto;transform:none!important;margin:0!important;display:flex;flex-direction:column;gap:18px;padding:22px 16px 8px}
+  .abs{position:static}
+  .hide-n{display:none!important}
+  .card{rotate:none;width:auto;max-width:560px;margin:0 auto;align-self:stretch}
+  .card>.in{animation:none}
+  .hero{gap:12px}
+  .ttl span{font-size:clamp(40px,12vw,64px)}
+  .ttl em{font-size:clamp(39px,11.6vw,62px)}
+  .sub{font-size:16px}
+  .orbit{width:auto;height:auto;perspective:none}
+  .p3d{position:static}
+  .device,.device.tablet{position:relative;left:auto;top:auto;transform:none;margin:0 auto;transition:none}
+  .device{width:min(300px,100%);height:600px}
+  .device.tablet{width:100%;max-width:560px;height:440px}
+  .chipset button,.grp-chips .g-btn,.i-btn,.again,.device .chips button,.device .s-btn,.device .send,.device .bar input{min-height:44px}
+  .chipset.uses button{min-height:44px}
+  .i-btn{padding:8px 10px}
+  .detail{grid-template-columns:minmax(0,1fr);padding:0 16px 24px}
+}
+@media (prefers-reduced-motion:reduce){
+  .links .pulse{display:none}
+  .device,.ring-a{transition:none}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
@@ -1500,6 +1528,20 @@ function start(){
   else play(it, b, run);
   renderSide();
 }
+/* ---------- Escala del escenario: 1280 x 1100 a tamaño real; entre 900 y 1279 px se escala al ancho ---------- */
+const STAGE_W = 1280, STAGE_H = 1100;
+function fitStage(){
+  const fit = $('#fit'), stage = $('#stage');
+  if (NARROW.matches) { stage.style.transform = ''; stage.style.marginLeft = ''; fit.style.height = ''; return; }
+  const w = fit.clientWidth, s = Math.min(1, w / STAGE_W);
+  stage.style.transform = s < 1 ? `scale(${s})` : '';
+  stage.style.marginLeft = s < 1 ? '0' : '';
+  fit.style.height = Math.ceil(STAGE_H * s) + 'px';
+}
+new ResizeObserver(fitStage).observe($('#fit'));
+NARROW.addEventListener('change', fitStage);
+fitStage();
+
 renderBiz(); renderUses(); renderAreas(); renderCards(); start();
 
 /* En modo incrustado, le dice a la página qué alto necesita */
