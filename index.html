@@ -158,6 +158,8 @@ button{font:inherit;color:inherit}
 .detail h4{margin:0 0 6px;font-size:.9rem;font-weight:600;color:var(--ink)}
 .detail p,.detail li{font-size:.92rem;color:var(--muted)}
 .detail ul{margin:0;padding-left:18px}
+.case-demo{margin:10px 0 4px;font-size:.88rem;color:var(--muted)}
+.case-demo a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:2px;text-underline-offset:3px;margin-right:6px}
 .shot{aspect-ratio:16/10;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--muted);padding:8px}
 .legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px;font-size:.85rem;color:var(--muted)}
 
@@ -836,13 +838,13 @@ const CASES = [
     ia:'IA solo para orientar sobre el daño visible en fotos. Todos los cálculos de dinero son código con pruebas.',
     lim:['El análisis de fotos no sustituye una inspección mecánica.','Tarifas verificadas contra la calculadora del broker; sin ganancias medidas.'],
     learn:'Que el código haga las cuentas y la IA solo mire imágenes permite revisar cada cifra.',
-    shot:'Captura de la calculadora con datos ficticios' },
+    shot:'Captura de la calculadora con datos ficticios', demo:'casos/hoja-de-puja/demo/index.html' },
   { name:'Impulso', desc:'Herramienta que optimiza el trabajo del equipo BDC de un dealer local.',
     st:[['y','Construido','Sí'],['y','En línea','Privado'],['y','En uso','Sí'],['n','Medido','Aún no']],
     ia:'Prioridades, plazos, metas y comisiones funcionan con reglas, sin IA.',
     lim:['El bot de Messenger está en vista previa y no responde a clientes.','Los cambios en anuncios solo se aplican con aprobación de una persona.'],
     learn:'Primero ordenar el seguimiento con reglas claras; la automatización viene después.',
-    shot:'Captura del panel “Mi día” con datos ficticios' },
+    shot:'Captura del panel “Mi día” con datos ficticios', demo:'casos/impulso/demo/index.html' },
 ];
 // Viñetas ilustrativas (datos ficticios) para el panel de cada caso
 const VIG = [
@@ -871,6 +873,7 @@ $('#cases').innerHTML = CASES.map((c,i)=>`
     <h3>${c.name}</h3>
     <p>${c.desc}</p>
     <div class="states">${c.st.map(s=>`<span class="st ${s[0]}"><em>${s[1]}</em><b>${s[2]}</b></span>`).join('')}</div>
+    ${c.demo ? `<p class="case-demo"><a href="${c.demo}" target="_blank" rel="noopener">Ver la interfaz con datos de ejemplo<span class="sr"> de ${c.name} (abre otra pestaña)</span></a> <span>La información real es privada del dueño.</span></p>` : ''}
     <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-${i}"><span class="plus" aria-hidden="true"></span>Ver papel de la IA y límites</button>
     <div class="more" id="more-${i}" role="region" aria-label="Detalle de ${c.name}"><div>
       <div class="detail">
