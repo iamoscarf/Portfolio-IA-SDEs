@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elevation IA</title>
+<link rel="alternate" hreflang="es" href="index.html">
+<link rel="alternate" hreflang="en" href="en.html">
+<script>/* idioma: respeta la elección guardada; si no hay, abre en inglés cuando el navegador está en inglés */
+(function(){try{var p=localStorage.getItem("lang"),here=document.documentElement.lang,nav=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();var want=p||(here==="es"&&nav.indexOf("en")===0?"en":here);if(want!==here)location.replace((want==="en"?"en.html":"index.html")+location.search+location.hash);}catch(e){}})();</script>
 <meta name="description" content="Automatizamos una tarea repetitiva a la vez para negocios de servicios en Dallas–Fort Worth.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +50,13 @@ button{font:inherit;color:inherit}
 .btn-solid{background:var(--ink);color:var(--white)} .btn-solid:hover{background:#0a1826}
 .btn-line{background:transparent;color:var(--ink)} .btn-line:hover{background:var(--mist)}
 .btn-sm{min-height:42px;padding:0 18px;font-size:.92rem}
+.lang{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;font-size:.8rem;font-weight:600;flex:none}
+.lang a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 8px;border-radius:999px;text-decoration:none;color:var(--muted)}
+.lang a[aria-current="true"]{background:var(--ink);color:#fff}
+.top .end{display:flex;align-items:center;gap:10px}
+.mark,.top .btn-sm{white-space:nowrap}
+@media (max-width:420px){.top .wrap{gap:8px}.top .end{gap:6px}.top .btn-sm{padding:0 11px;font-size:.82rem}.lang a{min-width:30px;padding:0 6px}.mark{font-size:.95rem}}
+@media (max-width:350px){.top .btn-sm{padding:0 8px;font-size:.76rem}.mark{font-size:.85rem;gap:6px}.lang a{min-width:26px;padding:0 4px}}
 
 /* ---------- Hero ---------- */
 .hero{padding:clamp(48px,8vw,96px) 0 clamp(56px,8vw,96px)}
@@ -423,7 +434,10 @@ footer a{color:var(--muted)}
       <a href="#casos" data-sec="casos">Casos</a>
       <a href="#trabajos" data-sec="trabajos">Trabajos y demos</a>
     </nav>
-    <a class="btn btn-solid btn-sm" href="#contacto">Agendar reunión</a>
+    <div class="end">
+      <div class="lang" role="group" aria-label="Idioma"><a href="index.html" data-lang="es" hreflang="es" lang="es" aria-current="true">ES<span class="sr"> Español</span></a><a href="en.html" data-lang="en" hreflang="en" lang="en" aria-current="false">EN<span class="sr"> English</span></a></div>
+      <a class="btn btn-solid btn-sm" href="#contacto">Agendar reunión</a>
+    </div>
   </div>
   <div class="read" id="read" aria-hidden="true"></div>
 </header>
@@ -724,6 +738,12 @@ const $ = s => document.querySelector(s);
 /* ---------- Progreso de lectura, nav activa y línea del proceso ---------- */
 const read = $('#read'), fill = $('#fill'), track = $('#track'), stages = [...document.querySelectorAll('#stages li')];
 const links = [...document.querySelectorAll('.nav a')];
+/* ---------- Switch ES | EN: guarda la elección y conserva la sección (#ancla) ---------- */
+document.querySelectorAll('.lang a').forEach(a => a.addEventListener('click', e => {
+  try { localStorage.setItem('lang', a.dataset.lang); } catch(_) {}
+  e.preventDefault(); location.href = a.getAttribute('href') + location.hash;
+}));
+
 function onScroll(){
   const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
   read.style.transform = `scaleX(${max>0? h.scrollTop/max : 0})`;

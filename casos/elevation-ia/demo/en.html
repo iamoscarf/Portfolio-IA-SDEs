@@ -1,0 +1,1582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick your business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* ===== Estilo órbita (opción B: marino + amarillo) ===== */
+:root{--ink:#12263a;--ink2:#1d3a56;--marker:#f5d547;--line:#e6e3dc;--mist:#f1efea;--muted:#6e6d69;--yes:#1f7a4d;--bg:#fbfaf7;--card:#fdfdfc;--chat:#f4f3ef;--me:#12263a;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(0,0,0,.035),0 22px 40px -22px rgba(40,35,25,.28)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:#151515;background:var(--bg)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-banner{background:var(--marker);color:var(--ink);font-size:.86rem;padding:8px 16px;text-align:center}
+.demo-banner a{color:var(--ink);font-weight:700}
+.embed .demo-banner{display:none}
+.embed body{background:transparent}
+.wrap{overflow:hidden}
+
+/* escenario */
+.fit{position:relative;width:100%}
+.stage{position:relative;width:1280px;height:1100px;margin:0 auto;transform-origin:0 0}
+.abs{position:absolute}
+.hero{left:0;right:0;top:40px;display:flex;flex-direction:column;align-items:center;gap:16px;z-index:6;text-align:center}
+.pill{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #ebe9e4;font-size:13px;font-weight:500;color:#3a3936}
+.ttl{margin:0;font-family:Newsreader,Georgia,serif;color:var(--ink);letter-spacing:-.045em}
+.ttl span{display:block;font-weight:500;font-size:74px;line-height:.98}
+.ttl em{display:block;font-style:italic;font-weight:400;font-size:74px;line-height:1.04}
+.sub{margin:0;max-width:520px;font-size:17px;line-height:1.45;color:var(--muted)}
+.ctas{display:flex;gap:14px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.btn-dark,.btn-light{display:inline-flex;align-items:center;gap:10px;height:48px;border-radius:24px;font-size:15px;font-weight:500;text-decoration:none;border:0}
+.btn-dark{padding:0 24px;background:var(--ink);color:#fff;box-shadow:0 10px 24px -12px rgba(18,38,58,.6)}
+.btn-light{padding:0 22px 0 14px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px #ecebe7,0 6px 18px -12px rgba(0,0,0,.18)}
+.btn-light .play{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--ink);align-items:center;justify-content:center}
+
+/* tarjetas flotantes */
+.card{z-index:5}
+.card>.in{padding:22px;border-radius:24px;background:var(--card);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.c1{left:56px;top:430px;width:296px;rotate:-5deg}
+.c2{left:936px;top:262px;width:290px;rotate:5deg}
+.c3{left:928px;top:905px;width:292px;rotate:-3deg}
+.c3>.in{padding:18px 20px;border-radius:22px;gap:10px}
+.kick{margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card h2{margin:0;font-size:19px;font-weight:500;letter-spacing:-.025em;line-height:1.2;color:#151515}
+.chipset{display:flex;flex-wrap:wrap;gap:6px}
+.chipset button{min-height:32px;padding:0 11px;border-radius:999px;border:0;background:var(--mist);color:#2a2926;font-size:12.5px;font-weight:500}
+.chipset button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.chipset button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.card h2.kick{font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--muted)}
+.uses-l{margin:2px 0 0;font-size:12.5px;font-weight:500;color:var(--muted)}
+.chipset.uses button{min-height:28px;font-size:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.chipset.uses button[aria-pressed="true"]{background:#fff8d6;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.count{margin:0;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.groups{display:flex;flex-direction:column;gap:10px}
+.grp-chips .g-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 6px 0 11px;border-radius:999px;border:0;background:var(--mist);color:#2a2926;font-size:12.5px;font-weight:500;text-align:left}
+.g-btn small{flex:none;font-size:10.5px;font-weight:600;border-radius:999px;padding:0 6px;background:#fff;color:var(--muted)}
+.g-btn:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.g-btn[aria-pressed="true"]{background:var(--ink);color:#fff}
+.g-btn[aria-pressed="true"] small{background:rgba(255,255,255,.16);color:#fff}
+.g-items{display:flex;flex-direction:column;gap:2px;padding-left:10px;border-left:2px solid var(--marker)}
+.i-btn{display:block;width:100%;min-height:30px;padding:5px 10px;border-radius:10px;border:0;background:transparent;color:#2a2926;font-size:12.5px;line-height:1.3;text-align:left}
+.i-btn:hover{background:var(--mist)}
+.i-btn[aria-pressed="true"]{background:#fff8d6;color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px rgba(18,38,58,.18)}
+.i-btn .try{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;background:var(--marker);color:var(--ink);padding:0 7px;border-radius:999px;vertical-align:1px}
+.i-btn .have{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.i-btn.has:not([aria-pressed="true"]){color:var(--muted)}
+
+/* lo que hizo */
+.done{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.done li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.35;font-weight:500;color:#151515}
+.done .ck{flex:none;display:inline-flex;width:22px;height:22px;border-radius:999px;background:var(--ink);align-items:center;justify-content:center}
+.done .warn .ck{background:#b7791f}
+.done .wait{color:var(--muted);font-weight:400}
+.done .wait .ck{background:none;border:1.5px dashed #c9c6be}
+.done .new{animation:hxPop .5s cubic-bezier(.2,1.3,.4,1) both}
+
+/* centro (teléfono y anillo; se completan en las partes 2 y 3) */
+.orbit{left:0;top:0;width:1280px;height:1100px;z-index:3;pointer-events:none}
+.device{position:absolute;left:470px;top:410px;width:340px;pointer-events:auto}
+
+/* decoración */
+.links{left:0;top:0;width:1280px;height:1100px;pointer-events:none;z-index:2;overflow:visible}
+.links .base{fill:none;stroke:#cfcdc8;stroke-width:1.1}
+.links .pulse{fill:none;stroke:var(--ink2);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:22 600;animation:hxPulse 5s cubic-bezier(.45,0,.3,1) infinite}
+.seal{left:1120px;top:60px;width:92px;height:92px;z-index:5}
+.seal .ring-t{width:92px;height:92px;animation:hxBadge 22s linear infinite}
+.seal .ring-t text{font-size:8.4px;font-weight:600;letter-spacing:.2em;fill:var(--ink)}
+.seal .star{position:absolute;left:31.5px;top:31.5px;width:29px;height:29px;animation:hxTw 4s ease-in-out infinite}
+.corner{left:70px;top:1010px;z-index:5;display:flex;flex-direction:column;gap:12px;margin:0;font-size:15.5px;line-height:1.3;color:var(--muted)}
+.corner i{width:29px;height:2px;border-radius:1px;background:var(--marker)}
+
+.fa{animation:hxFa 6s ease-in-out infinite}
+.fb{animation:hxFb 6.8s ease-in-out infinite}
+@keyframes hxFa{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes hxFb{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes hxPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes hxPulse{0%{stroke-dashoffset:22;opacity:0}10%{opacity:1}60%{opacity:1}75%,100%{stroke-dashoffset:-300;opacity:0}}
+@keyframes hxBadge{to{transform:rotate(360deg)}}
+@keyframes hxTw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(45deg)}}
+
+/* franja de detalle bajo el escenario */
+.detail{max-width:1120px;margin:8px auto 0;padding:0 24px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 28px;align-items:start}
+.detail:has(#live:empty){grid-template-columns:minmax(0,1fr)}
+.d-head{display:flex;flex-direction:column;gap:6px}
+.d-head h2{margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:30px;line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+.d-head p{margin:0;color:#3a3936;font-size:15px}
+.again{align-self:flex-start;min-height:36px;border:0;background:none;color:var(--ink);font-weight:600;font-size:14px;padding:0;text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:2px;text-underline-offset:3px}
+#live:empty{display:none}
+.detail .ai{margin:10px 0 0}
+.foot{grid-column:1/-1;display:grid;gap:4px;border-top:1px solid var(--line);padding-top:12px}
+.more{font-size:.86rem;color:var(--muted);margin:0}
+.more a{color:var(--ink);font-weight:600}
+.tg{font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.tg.ia{background:#e4ecf7;color:#1d4f91}
+.tg.re{background:#e3e7eb;color:#4a5a69}
+.tg.mx{background:#e9e4f5;color:#5a3d8f}
+.foot{margin-top:16px;display:grid;gap:4px}
+.more{font-size:.86rem;color:var(--muted);margin:0}
+.more a{color:var(--ink);font-weight:600}
+.phone{border:10px solid var(--ink);border-radius:30px;background:var(--chat);overflow:hidden;display:flex;flex-direction:column;height:620px;max-width:390px;width:100%;margin:0 auto}
+@media(max-width:600px){.phone{height:540px}}
+.ph-top{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 12px 12px}
+.ph-av{width:36px;height:36px;border-radius:50%;background:var(--marker);color:var(--ink);display:grid;place-items:center;font-weight:800}
+.ph-top b{display:block;font-size:.95rem;line-height:1.2}
+.ph-top small{opacity:.75;font-size:.76rem}
+.chat{flex:1;overflow-y:auto;padding:14px 10px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.m{max-width:86%;padding:8px 11px;border-radius:12px;font-size:.92rem;line-height:1.38;white-space:pre-line;box-shadow:0 1px 0 rgba(0,0,0,.06);word-wrap:break-word}
+.m.in{background:#fff;align-self:flex-start;border-top-left-radius:4px}
+.m.out{background:var(--me);align-self:flex-end;border-top-right-radius:4px}
+.m.sys{align-self:center;background:rgba(18,38,58,.08);color:var(--muted);font-size:.76rem;padding:3px 10px;box-shadow:none;border-radius:999px;text-align:center}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa7b3;animation:b 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;background:var(--chat);border-top:1px solid rgba(0,0,0,.06)}
+.chips:empty{display:none}
+.chips.row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.chips.row button{flex:none}
+.chips button{border:1px solid var(--ink2);background:#fff;color:var(--ink2);border-radius:999px;padding:6px 12px;font-size:.84rem;font-weight:600;cursor:pointer}
+.chips button:hover{background:var(--ink2);color:#fff}
+.bar{display:flex;gap:6px;padding:8px;background:#fff}
+.bar[hidden]{display:none}
+.bar input{flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:.92rem}
+.send{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:0 16px;font-weight:700;cursor:pointer}
+.side h3{margin:0 0 4px;font-size:1.2rem;line-height:1.25}
+.side .lead{margin:0 0 14px;color:var(--muted);font-size:.94rem}
+.panel{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px 16px;margin-bottom:12px}
+.panel h4{margin:0 0 8px;font-size:.92rem}
+.log{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.log li{display:flex;gap:8px;font-size:.9rem;line-height:1.35}
+.log li::before{content:"";flex:none;width:8px;height:8px;margin-top:6px;border-radius:50%;background:var(--yes)}
+.log li.warn::before{background:#c27c0e}
+.log li.new{animation:hl 1.6s ease-out}
+.log .empty{color:var(--muted)}
+.log .empty::before{background:var(--line)}
+@keyframes hl{from{background:rgba(245,213,71,.55)}to{background:transparent}}
+.agenda{display:grid;gap:4px}
+.slot{display:grid;grid-template-columns:118px 1fr;gap:8px;font-size:.88rem;padding:5px 8px;border-radius:8px}
+.slot.free{color:var(--muted)}
+.slot.free span::after{content:"Free";font-size:.76rem;border:1px dashed var(--muted);border-radius:999px;padding:0 7px}
+.slot.mine{background:rgba(245,213,71,.45);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+@media(min-width:560px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.tile small{display:block;color:var(--muted);font-size:.78rem}
+.tile b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.tile.k{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tile.k small{color:rgba(255,255,255,.75)}
+.tile b.up{animation:hl 1.4s ease-out;border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th{text-align:left;color:var(--muted);font-weight:600;font-size:.78rem;padding:4px 6px;border-bottom:1px solid var(--line)}
+td{padding:6px;border-bottom:1px solid var(--mist);font-variant-numeric:tabular-nums}
+td.n,th.n{text-align:right}
+tr.neg td.n{color:#a3361f}
+tr.new td{animation:hl 1.6s ease-out}
+.ai{border-left:4px solid var(--marker);background:var(--mist);border-radius:0 12px 12px 0;padding:10px 14px;font-size:.88rem;margin-bottom:12px}
+.ai b{display:inline-block;margin:0 6px 4px 0}
+.ai .tg{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;vertical-align:1px}
+.ai p{margin:0}
+.ai p+p{margin-top:6px;color:var(--muted)}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+.status{display:inline-block;font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mist)}
+.status.ok{background:#dcf1e5;color:var(--yes)}
+.status.warn{background:#fbecd0;color:#8a5a06}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* pantallas que no son chat */
+@media(min-width:860px){.stage.wide{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.phone.laptop{border-width:8px;border-radius:14px;max-width:none;height:auto;background:#f6f7f9}
+.phone.laptop .scr{flex:none;overflow:visible}
+@media(max-width:600px){.phone.laptop .scr{overflow-x:auto}}
+.phone.laptop .ph-top{padding:8px 12px}
+.ph-av.dots{width:auto;height:auto;background:none;display:flex;gap:5px}
+.ph-av.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3)}
+.chat[hidden],.scr[hidden]{display:none}
+.scr{flex:1;overflow:auto;background:#f6f7f9;padding:12px;font-size:.86rem;line-height:1.4;display:flex;flex-direction:column;gap:10px}
+.scr p{margin:0}
+.s-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.s-card > b{display:block}
+.s-card small,.scr small{color:var(--muted);font-size:.76rem}
+.s-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.s-title{font-weight:800;font-size:1rem}
+.s-btn{background:var(--ink);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:.86rem}
+.s-btn.alt{background:#fff;color:var(--ink);border:1px solid var(--ink)}
+.s-btn.full{width:100%}
+.hint{animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,213,71,.95)}70%{box-shadow:0 0 0 10px rgba(245,213,71,0)}100%{box-shadow:0 0 0 0 rgba(245,213,71,0)}}
+.chip{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--mist);color:var(--ink2);white-space:nowrap}
+.chip.ok{background:#dcf1e5;color:var(--yes)}.chip.w{background:#fbecd0;color:#8a5a06}.chip.bad{background:#f8dcd5;color:#a3361f}
+.notif{background:var(--ink);color:#fff;border-radius:10px;padding:9px 12px;font-size:.84rem;animation:pop .4s ease-out;white-space:pre-line}
+@keyframes pop{from{transform:scale(.95);opacity:.2}to{transform:none;opacity:1}}
+.pop{animation:pop .45s ease-out}
+.metric{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.metric div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.metric small{display:block}
+.metric b{font-size:1.1rem;font-variant-numeric:tabular-nums}
+.metric.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kan,.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kcol{background:#eceff3;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;min-height:150px}
+.kcol h5{margin:0;font-size:.76rem;color:var(--muted)}
+.hot{border-color:var(--ink);box-shadow:0 0 0 2px var(--marker);animation:pop .4s ease-out}
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;align-items:start}
+@media(max-width:600px){.kan,.grid3,.two{grid-template-columns:1fr}.metric,.metric.four{grid-template-columns:1fr 1fr}}
+.ph-img{height:70px;border-radius:8px;background:linear-gradient(135deg,#1d3a56,#4a7ea6);display:grid;place-items:center;font-size:1.7rem;margin-bottom:6px}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px 10px;cursor:pointer;font-size:.88rem}
+.trow.abs{border-color:#e0a99a;background:#fdf1ee}
+.trow.sel{border-color:var(--ink);background:#fffbe6}
+.lvl{height:6px;border-radius:3px;background:#e3e7eb;margin-top:5px;overflow:hidden}
+.lvl i{display:block;height:100%;background:var(--yes)}
+.lvl i.low{background:#c8502f}
+.map svg{width:100%;height:auto;display:block;border-radius:10px}
+.draw{stroke-dasharray:700;stroke-dashoffset:700;animation:draw 2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stamps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed rgba(255,255,255,.45);display:grid;place-items:center;font-size:.75rem;font-weight:800}
+.stamp.on{border:0;background:var(--marker);color:var(--ink)}
+.stamp.new{animation:pop .6s ease-out}
+.paper{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px;font:12px/1.55 ui-monospace,Consolas,monospace;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.scanbar{position:absolute;left:0;right:0;top:0;height:3px;background:var(--marker);box-shadow:0 0 14px var(--marker);animation:scan 1.3s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 3px)}}
+.field{display:grid;gap:2px;margin-bottom:6px}
+.field span{background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 8px;min-height:32px}
+.field span.ai{border-color:#9db6dd;background:#f1f6fd}
+.bars{display:flex;align-items:flex-end;gap:6px;height:100px;padding-top:4px}
+.bars div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;font-size:.66rem;color:var(--muted)}
+.bars i{display:block;width:100%;background:#a9bed2;border-radius:4px 4px 0 0;transition:height .8s ease-out}
+.bars .today i{background:var(--ink)}
+.sig{height:64px;border-bottom:1px solid var(--muted);background:#fff;border-radius:8px 8px 0 0}
+.big-ok{text-align:center;padding:18px 8px}
+.big-ok b{display:block;font-size:2rem;color:var(--yes);line-height:1}
+.again{border:0;background:none;color:var(--ink2);font-weight:700;font-size:.82rem;cursor:pointer;padding:0;margin:0 0 10px;text-decoration:underline;text-decoration-color:var(--marker);text-decoration-thickness:2px}
+
+/* ===== iPhone en CSS (parte 2) ===== */
+.device{position:absolute;left:490px;top:405px;width:300px;height:620px;pointer-events:auto;transition:left .5s,top .5s,width .5s,height .5s}
+.device .side-b{position:absolute;width:3px;border-radius:2px 0 0 2px;background:#6f6f73}
+.device .s1{left:-3px;top:124px;height:30px}
+.device .s2{left:-3px;top:170px;height:56px}
+.device .s3{right:-3px;top:186px;height:80px;border-radius:0 2px 2px 0}
+.device .frame{position:absolute;inset:0;border-radius:54px;background:linear-gradient(135deg,#9a9a9e 0%,#3b3b3e 18%,#232325 50%,#4a4a4e 82%,#a7a7ab 100%);box-shadow:0 50px 90px -30px rgba(18,38,58,.5),0 20px 30px -20px rgba(18,38,58,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+.device .bezel{position:absolute;inset:4px;border-radius:50px;background:#0b0b0c}
+.device .glass{position:absolute;inset:11px;border-radius:43px;overflow:hidden;background:var(--chat);display:flex;flex-direction:column}
+.device .glare{position:absolute;inset:11px;border-radius:43px;background:linear-gradient(125deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 32%);pointer-events:none}
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600;background:#fff;color:#151515}
+.statusbar .ico{display:inline-flex;gap:4px;align-items:center}
+.statusbar .sig{width:15px;height:9px;border-radius:2px;background:linear-gradient(90deg,#151515 25%,transparent 25% 35%,#151515 35% 60%,transparent 60% 70%,#151515 70%)}
+.statusbar .bat{position:relative;width:22px;height:10px;border-radius:3px;box-shadow:inset 0 0 0 1.2px #151515}
+.statusbar .bat::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:6px;border-radius:1px;background:#151515}
+.island{position:absolute;left:50%;top:10px;width:84px;height:25px;margin-left:-42px;border-radius:999px;background:#0b0b0c;z-index:2}
+.homebar{flex:none;height:22px;display:flex;justify-content:center;align-items:center;background:var(--chat)}
+.homebar i{width:96px;height:4px;border-radius:999px;background:#151515}
+
+/* la pantalla de la automatización dentro del iPhone */
+.device .phone{border:0;border-radius:0;background:var(--chat);height:auto;flex:1;min-height:0;max-width:none;margin:0}
+.device .ph-top{background:#fff;color:#151515;padding:6px 14px 10px;gap:9px;box-shadow:0 1px 0 #ebe9e4}
+.device .ph-av{width:32px;height:32px;font-size:13px;font-weight:600;color:#151515;background:linear-gradient(150deg,#e2fc94,#acdf40)}
+.device .ph-top b{font-size:13.5px;font-weight:600}
+.device .ph-top small{opacity:1;font-size:11px;color:#2f7a3e}
+.device .ph-top small::before{content:"● "}
+.device .chat{padding:12px 10px;gap:7px}
+.device .m{font-size:12.5px;line-height:1.4;padding:8px 11px;max-width:86%}
+.device .m.in{background:#fff;color:#151515;border-radius:15px 15px 15px 4px;box-shadow:0 1px 0 #e3e1db}
+.device .m.out{background:var(--ink);color:#fff;border-radius:15px 15px 4px 15px;box-shadow:none}
+.device .m.sys{font-size:10.5px;color:var(--muted);background:rgba(18,38,58,.06)}
+.device .m.in,.device .m.out{animation:hxPop .4s cubic-bezier(.2,1.3,.4,1) both}
+.device .chips{background:var(--chat);padding:8px 10px;gap:5px}
+.device .chips button{font-size:11.5px;padding:5px 10px;border-color:var(--ink);color:var(--ink)}
+.device .chips button:hover{background:var(--ink);color:#fff}
+.device .bar{padding:6px 8px;background:#fff}
+.device .bar input{font-size:13px;padding:7px 12px}
+.device .send{font-size:12.5px;padding:0 12px}
+.device .scr{font-size:.78rem;padding:10px;gap:8px}
+.device .s-btn{font-size:.8rem;padding:8px 12px}
+.device .metric b{font-size:.98rem}
+
+/* iPad horizontal para las pantallas de computadora */
+.device.tablet{left:356px;top:470px;width:568px;height:410px}
+.device.tablet .frame{border-radius:34px}
+.device.tablet .bezel{border-radius:31px}
+.device.tablet .glass,.device.tablet .glare{inset:12px;border-radius:24px}
+.device.tablet .island{width:8px;height:8px;margin-left:-4px;top:16px}
+.device.tablet .s1{left:auto;right:96px;top:-3px;width:44px;height:3px;border-radius:2px 2px 0 0}
+.device.tablet .s2,.device.tablet .s3{display:none}
+.device.tablet .statusbar{height:26px;font-size:11px;padding:0 18px}
+.device.tablet .homebar{height:14px}
+.device.tablet .homebar i{width:120px}
+.device.tablet .phone.laptop .scr{flex:1;overflow:auto}
+.device.tablet .ph-top{padding:6px 14px}
+.device .ph-av.dots{background:none!important;width:auto;height:auto}
+.device .ph-av.dots i{background:#c9c6be}
+
+/* ===== Anillo 3D (parte 3): todo con CSS, nada de JS por cuadro ===== */
+.orbit{perspective:2600px;perspective-origin:640px 505px}
+.p3d{position:absolute;inset:0;transform-style:preserve-3d}
+.device{transform:translateZ(0)}
+.ring-a{position:absolute;left:640px;top:505px;width:0;height:0;transform-style:preserve-3d;transition:opacity .45s}
+.tilt{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(6deg) rotateZ(-3deg)}
+.spin{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:hxSpin 46s linear infinite}
+.ring-a{--rr:250px;--pw:164px;--ph:48px;--k:1}
+.pan{position:absolute;transform-style:preserve-3d;width:var(--pw);height:var(--ph);left:calc(var(--pw) / -2);top:calc(var(--y) * var(--k) * 1px - var(--ph) / 2)}
+/* cada panel gira alrededor del teléfono pero siempre mira de frente (contrarrota): no se deforma */
+.pan .bb{position:absolute;inset:0;transform-style:preserve-3d;animation:hxFace 46s linear infinite}
+.pan .f{position:absolute;inset:0;border-radius:14px;animation:hxDepth 46s linear infinite}
+.pan .f{background:linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1);box-shadow:inset 0 0 0 1px #fff,inset 0 -14px 24px rgba(0,0,0,.04);overflow:hidden}
+.pan.dark .f{background:linear-gradient(90deg,#12263a,#3d5a78 65%,#d9d9d7)}
+.pan .ic{position:absolute;left:14px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:8px}
+.pan .tt{position:absolute;left:50px;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.pan .tt b{font-size:12.5px;font-weight:600;line-height:1.22;letter-spacing:-.01em;color:#191919;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pan .tt small{font-size:10.5px;color:#6e6d69}
+.pan.on .f{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 3px rgba(245,213,71,.7)}
+#orbit.tab .ring-a{opacity:0}
+@keyframes hxSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes hxDepth{0%,100%{opacity:1;transform:scale(1)}25%,75%{opacity:.7;transform:scale(.92)}50%{opacity:.18;transform:scale(.82)}}
+@keyframes hxFace{from{transform:rotateY(0) rotateZ(3deg) rotateX(-6deg)}to{transform:rotateY(-360deg) rotateZ(3deg) rotateX(-6deg)}}
+
+/* ===== Responsive (parte 4) ===== */
+/* Debajo de 1280 px el escenario completo se escala con JS (fitStage): en celular se ve igual que en computadora, más pequeño.
+   La columna de abajo queda desactivada (max-width:0px) por decisión de Oscar. */
+@media (max-width:0px){
+  .fit{height:auto!important}
+  .stage{width:auto;height:auto;transform:none!important;margin:0!important;display:flex;flex-direction:column;gap:18px;padding:22px 16px 8px}
+  .abs{position:static}
+  .hide-n{display:none!important}
+  .card{rotate:none;width:auto;max-width:560px;margin:0 auto;align-self:stretch}
+  .card>.in{animation:none}
+  .hero{gap:12px}
+  .ttl span{font-size:clamp(40px,12vw,64px)}
+  .ttl em{font-size:clamp(39px,11.6vw,62px)}
+  .sub{font-size:16px}
+  .orbit{width:auto;height:auto;perspective:none}
+  .p3d{position:static}
+  .device,.device.tablet{position:relative;left:auto;top:auto;transform:none;margin:0 auto;transition:none}
+  .device{width:min(300px,100%);height:600px}
+  .device.tablet{width:100%;max-width:560px;height:440px}
+  .chipset button,.grp-chips .g-btn,.i-btn,.again,.device .chips button,.device .s-btn,.device .send,.device .bar input{min-height:44px}
+  .chipset.uses button{min-height:44px}
+  .i-btn{padding:8px 10px}
+  .detail{grid-template-columns:minmax(0,1fr);padding:0 16px 24px}
+  /* celular: misma composición que en computadora, compacta (título, pasos, teléfono con su anillo) */
+  .stage{gap:14px;padding:18px 0 8px}
+  .hero{order:1;padding:0 16px}
+  .c1{order:2}.c2{order:3}.orbit{order:4}.c3{order:5}
+  .ctas{flex-wrap:nowrap;gap:8px;width:100%;justify-content:center}
+  .ctas .btn-dark,.ctas .btn-light{flex:0 1 auto;min-width:0;font-size:13.5px;padding-left:13px;padding-right:13px;gap:8px;white-space:nowrap}
+  .card{margin:0 12px;max-width:none}
+  .card>.in{padding:14px 0 14px 16px;gap:8px;border-radius:20px}
+  .card h2{font-size:17px}
+  .card .kick,.card h2,.count,.uses-l,.g-items{padding-right:16px}
+  .chipset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 16px 4px 0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .chipset::-webkit-scrollbar{display:none}
+  .chipset button,.grp-chips .g-btn{flex:none;white-space:nowrap}
+  .c3>.in{padding:14px 16px}
+  .orbit{position:relative;perspective:1100px;perspective-origin:50% 78px;padding:34px 0 10px}
+  .ring-a{left:50%;top:78px;--rr:124px;--pw:116px;--ph:42px;--k:.8}
+  .ctas svg{flex:none}
+  .pan .ic{left:10px;width:20px;height:20px;margin-top:-10px}
+  .pan .tt{left:38px;right:8px}
+  .pan .tt b{font-size:11px}
+  .pan .tt small{font-size:9.5px}
+  .device{width:min(262px,78vw);height:540px;transform:translateZ(0)}
+}
+/* la franja de detalle (fuera del escenario) sí va en una columna en pantallas angostas */
+@media (max-width:899px){.detail{grid-template-columns:minmax(0,1fr);padding:0 16px 24px}.i-btn,.again{min-height:44px}}
+@media (prefers-reduced-motion:reduce){
+  .links .pulse{display:none}
+  .device,.ring-a{transition:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="demo-banner">Demo with made-up data. The replies are written in advance: there is no AI connected. <a href="../../../en.html#trabajos">Back to the site</a></div>
+<div class="wrap">
+<div class="fit" id="fit">
+<div class="stage" id="stage">
+
+  <header class="abs hero">
+    <span class="pill">Interactive simulator · sample data</span>
+    <h1 class="ttl"><span>Less manual work.</span><em>More time for your business.</em></h1>
+    <p class="sub">We set up automations for service businesses<br>in Dallas–Fort Worth, one process at a time.</p>
+    <div class="ctas">
+      <a class="btn-dark" href="../../../en.html#contacto" target="_top">Book a call <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"/></svg></a>
+      <button type="button" class="btn-light" id="replay"><span class="play" aria-hidden="true"><svg width="8" height="8" viewBox="0 0 8 8"><path d="M1.5 .6v6.8L7 4z" fill="#fff"/></svg></span>Replay demo</button>
+    </div>
+  </header>
+
+  <svg class="abs links hide-n" viewBox="0 0 1280 1100" aria-hidden="true">
+    <path class="base" d="M 346 600 C 410 600 440 640 492 650"/>
+    <path class="base" d="M 940 540 C 880 540 850 575 790 585"/>
+    <path class="base" d="M 930 965 C 880 965 850 930 790 915"/>
+    <path class="pulse" d="M 346 600 C 410 600 440 640 492 650"/>
+    <path class="pulse" style="animation-delay:1.8s" d="M 940 540 C 880 540 850 575 790 585"/>
+    <path class="pulse" style="animation-delay:3.4s" d="M 930 965 C 880 965 850 930 790 915"/>
+  </svg>
+
+  <section class="abs card c1" aria-labelledby="q1"><div class="in fa">
+    <p class="kick">Step 1</p>
+    <h2 id="q1">What's your business?</h2>
+    <div class="chipset" id="biz" role="group" aria-labelledby="q1"></div>
+    <p class="uses-l" id="qu">Already using any software?</p>
+    <div class="chipset uses" id="uses" role="group" aria-labelledby="qu"></div>
+  </div></section>
+
+  <section class="abs card c2" aria-labelledby="q2"><div class="in fb">
+    <p class="kick">Step 2</p>
+    <h2 id="q2">What takes up most of your time?</h2>
+    <p class="count" id="count"></p>
+    <div class="groups" id="areas"></div>
+  </div></section>
+
+  <div class="abs orbit" id="orbit">
+   <div class="p3d">
+    <div class="ring-a" aria-hidden="true"><div class="tilt"><div class="spin" id="ring"></div></div></div>
+    <div class="device" id="device">
+    <span class="side-b s1" aria-hidden="true"></span><span class="side-b s2" aria-hidden="true"></span><span class="side-b s3" aria-hidden="true"></span>
+    <div class="frame" aria-hidden="true"></div><div class="bezel" aria-hidden="true"></div>
+    <div class="glass">
+      <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="ico"><span class="sig"></span><span class="bat"></span></span></div>
+      <span class="island" aria-hidden="true"></span>
+    <div class="phone" id="phone" aria-label="Automation simulation">
+      <div class="ph-top"><div class="ph-av" id="phAv" aria-hidden="true"></div><div><b id="phName"></b><small id="phSub"></small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="scr" id="screen" hidden></div>
+      <div class="chips" id="chips"></div>
+      <form class="bar" id="bar" hidden autocomplete="off">
+        <label class="sr" for="inp">Type a message</label>
+        <input id="inp" maxlength="120">
+        <button class="send">Send</button>
+      </form>
+    </div>
+      <div class="homebar" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="glare" aria-hidden="true"></div>
+    </div>
+   </div>
+  </div>
+
+  <section class="abs card c3" aria-labelledby="qd"><div class="in fa" style="animation-delay:-2s">
+    <h2 class="kick" id="qd">What it did, without you</h2>
+    <ul class="done" id="done"></ul>
+  </div></section>
+
+  <div class="abs seal hide-n" aria-hidden="true">
+    <svg class="ring-t" viewBox="0 0 92 92"><defs><path id="sealCirc" d="M46 46m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"/></defs><text><textPath href="#sealCirc" textLength="228">AUTOMATE • ORGANIZE • GROW —</textPath></text></svg>
+    <svg class="star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" fill="#12263a"/></svg>
+  </div>
+
+  <p class="abs corner hide-n" aria-hidden="true"><i></i><span>Less chaos.<br>More control.</span></p>
+</div>
+</div>
+
+<section class="detail" id="detail" aria-labelledby="dTitle">
+  <div id="dBody"></div>
+  <div id="live"></div>
+  <div class="foot">
+    <p class="more"><b style="color:var(--ink)">You don't have to do it all.</b> In the call we pick the one that eats the most of your time and start there.</p>
+    <p class="note">Names, prices and numbers are examples, not results. For your business it gets set up with your services, your prices and the way you work.</p>
+  </div>
+</section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const $ = s => document.querySelector(s);
+const P = new URLSearchParams(location.search);
+const EMBED = P.get('embed') === '1';
+if (EMBED) document.documentElement.classList.add('embed');
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money = n => '$' + Number(n).toLocaleString('en-US', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2});
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const now12 = () => { const d = new Date(), h = d.getHours(); return `${h % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+const dot = s => /\.$/.test(s) ? s : s + '.';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const QS = 'https://quinterosystem.netlify.app/demos/';
+
+/* =========================================================
+   NEGOCIOS (todo ficticio)
+   ========================================================= */
+const BIZ = {
+  barberia: {
+    label: 'Barbershop', icon: '✂', en: 'a barbershop', name: 'Los Primos Barbershop', owner: 'Jhonny', client: 'Carlos',
+    place: 'Irving, TX', hours: 'Tuesday to Saturday, 10 AM to 8 PM',
+    services: [['Haircut', 25], ['Haircut and beard', 35], ['Beard', 15], ['Kids haircut', 20]],
+    book: 'appointment', bookQ: 'Do you have an opening today?', slots: ['11:30 AM', '3:00 PM', '6:30 PM'],
+    taken: [['10:00 AM', 'Luis R. · Haircut'], ['1:00 PM', 'Andrés V. · Haircut and beard'], ['5:00 PM', 'Kevin M. · Beard']],
+    extra: ['Do you take cards?', 'Yes: card, cash, Zelle and Cash App.'],
+    unit: ['service', 'services'], tips: true, deposit: 10,
+    seed: [['10:00 AM', 'Haircut', 'Cash', 25, 5], ['11:00 AM', 'Haircut and beard', 'Card', 35, 7]],
+    finChips: ['Haircut 25 cash', 'Haircut and beard 35 card tip 5', 'Spent 40 on razors', 'How much so far today?', 'Weekly summary'],
+    week: [['Tue', 410, 60], ['Wed', 380, 0], ['Thu', 455, 85], ['Fri', 620, 40], ['Sat', 780, 120]],
+    reminder: 'cita', portal: 'barberia.html',
+    ad: ['Saw your ad for haircut and beard. Is the promo still on?', 'Yes! Haircut and beard is $35 this week. I have 3:00 and 6:30 PM open today. Want me to hold one?', 'The 6:30', 'Done ✅ Today at 6:30 PM with Jhonny. I will send you a reminder beforehand.'],
+    posts: ['Monday: before and after of a fade. Text: "Due for a cut? Book through the link in our bio."', 'Wednesday: 15-second video of a razor design.', 'Friday: "Saturday fills up. Book your spot today."'],
+    eng: ['Hi, how much for a fade?', 'Hi! A haircut (fade included) is $25, and haircut + beard is $35. Want me to book you today?', 'Yes, 3pm please', 'Done ✅ See you today at 3:00 PM'],
+    quiet: ['Luis', "it's been 6 weeks since your last haircut", 'This week I have room on Thursday and Friday. Want me to hold one for you?', 'Friday afternoon', 'Done ✅ Friday at 4:00 PM'],
+    stock: ['matte pomade', 'beard oil', 'your supply store'],
+    keep: { t: 'Rewards customers who come back', d: 'Keeps count of visits and tells the customer when their reward is due.', tag: 're',
+      s: b => [['sys', 'After they pay'], ['in', 'Thanks, Carlos! You have 5 haircuts with us. The next one is 50% off 🎉'], ['log', "Added the visit to Carlos's loyalty card"], ['out', 'Awesome! 🙌'], ['log', 'The discount applies automatically on his next appointment']] },
+    summary: "Today at Los Primos Barbershop:\n• 18 services: $520\n• Tips: $64\n• Expenses: $40\n• Tomorrow: 14 appointments, the first at 10:00 AM\n• Heads up: only 2 matte pomades left.",
+    nums: [['What was my best day this month?', 'Saturday the 22nd: $840 across 26 services. Saturdays are your best days.'], ['Which barber did the most services?', 'This month: Jhonny 118, El Gocho 97 and Daniel 85.']],
+    receipt: ['$35 + $5 tip, by card', 'Los Primos Barbershop receipt\nHaircut and beard: $35\nTip: $5\nTotal: $40 · card\nThank you, Carlos!'],
+    expense: ['📷 Photo of the supply store receipt: $48', 'Logged: barbershop supplies, $48.\nThis month you are at $412 in supplies and $1,200 in rent. Everything is sorted by category for your accountant.'],
+    review: ['★★★☆☆ "Good haircut, but I waited 20 minutes."', 'Thanks for coming in and for letting us know. You are right: we ran behind on Saturday. We are now leaving more room between appointments. Hope to see you soon.']
+  },
+  detailing: {
+    label: 'Car detailing', icon: '🚗', en: 'a car detailing business', name: 'Brillo Auto Detail', owner: 'Marcos', client: 'Ana',
+    place: 'we come to you in Dallas and Fort Worth', hours: 'Monday to Saturday, 8 AM to 6 PM',
+    services: [['Exterior wash', 60], ['Full interior', 120], ['Full detail', 180], ['Polish and wax', 150], ['Ceramic coating', 450]],
+    book: 'appointment', bookQ: 'Do you have room today?', slots: ['9:00 AM', '1:00 PM', '4:00 PM'],
+    taken: [['8:00 AM', 'Truck · Full detail'], ['11:00 AM', 'Sedan · Full interior']],
+    extra: ['Do you come to us?', 'Yes, we come to your home or office. We just need a place to park.'],
+    unit: ['service', 'services'], tips: true, deposit: 25,
+    seed: [['8:30 AM', 'Full detail', 'Card', 180, 20]],
+    finChips: ['Full interior 120 zelle', 'Exterior wash 60 cash tip 10', 'Spent 35 on chemicals', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 360, 45], ['Tue', 300, 0], ['Wed', 480, 60], ['Thu', 240, 0], ['Fri', 540, 90]],
+    reminder: 'cita', portal: null,
+    ad: ['Saw your ad for the full detail. How much for an SUV?', 'Hi! The full detail for an SUV is $180 and we come to your home. Tomorrow I have 9:00 AM or 1:00 PM. Which one works?', 'The 1 PM', 'Done ✅ Tomorrow at 1:00 PM. Can you share the address?'],
+    posts: ['Monday: before and after video of a stained interior.', 'Wednesday: carousel "3 mistakes that damage your car paint".', 'Friday: "This weekend we come to your home. Book your spot."'],
+    eng: ['Hi, do you do ceramic coating?', 'Hi! Yes. Ceramic coating starts at $450 and takes about one day. Want me to check availability?', 'Yes, next week', 'I have Tuesday or Thursday at 9:00 AM. Which one works?'],
+    quiet: ['Roberto', "it's been 2 months since your last wash", 'This week we are in your area on Wednesday. Want me to hold a spot for you?', 'Yes, Wednesday', 'Done ✅ Wednesday at 9:00 AM'],
+    stock: ['car shampoo', 'microfiber towels', 'your supplier'],
+    keep: { t: 'Tells you when the next service is due', d: 'Knows which service each customer had and texts them when it is a good time to repeat it.', tag: 're',
+      s: b => [['sys', '3 months after the polish'], ['in', 'Hi, Ana. It has been 3 months since your polish and wax. It is a good time to repeat it before the wear starts to show. Want me to hold a spot?'], ['log', 'Checked which customers are 3 months past their last polish'], ['out', 'Yes, Saturday'], ['in', 'Done ✅ Saturday at 9:00 AM'], ['log', 'Booked the appointment on the Saturday route']] },
+    summary: "Today at Brillo Auto Detail:\n• 4 services: $540\n• Tips: $45\n• Expenses: $97 (gas and chemicals)\n• Tomorrow: 3 services, the first at 9:00 AM in Irving.",
+    nums: [['Which service earns me the most?', 'The full detail: $180 each, and it was booked 22 times this month.'], ['Which area has the most customers?', 'Irving and Grand Prairie: 6 out of every 10 services this month.']],
+    receipt: ['$180 + $20 tip, by card', 'Brillo Auto Detail receipt\nFull detail (SUV): $180\nTip: $20\nTotal: $200 · card\nThank you, Ana!'],
+    expense: ['📷 Photo of the gas receipt: $62', 'Logged: gas, $62.\nThis month you are at $318 in gas and $240 in chemicals. Everything is sorted by category for your accountant.'],
+    review: ['★★★★☆ "Great work, they just arrived a little late."', 'Thanks, Ana. We are glad you liked the result. And you are right about the time: now we let you know when we are on the way so you know exactly when we arrive.']
+  },
+  academia: {
+    label: 'Classes or tutoring', icon: '⚽', en: 'a sports academy', name: 'Norte Soccer Academy', owner: 'Coach Ramírez', client: 'Mrs. Pérez',
+    place: 'Grand Prairie, TX', hours: 'training Monday to Thursday at 5 PM and Saturdays at 9 AM',
+    services: [['Monthly fee, 2 days', 90], ['Monthly fee, 3 days', 120], ['Uniform', 35]],
+    book: 'trial class', bookQ: 'Can I bring my son to try it out?', slots: ['Tuesday 5:00 PM', 'Thursday 5:00 PM', 'Saturday 9:00 AM'],
+    taken: [['Monday 5:00 PM', 'Ages 8–10 group · full']],
+    extra: ['What ages do you accept?', 'Ages 5 to 15, in groups by age. The first class is free.'],
+    unit: ['payment', 'payments'], tips: false,
+    seed: [['9:10 AM', "Sofía's monthly fee", 'Zelle', 90, 0]],
+    debts: [['Valentina', 90, '12 days ago'], ['Thiago', 120, '5 days ago'], ['Emiliano', 90, '3 days ago']],
+    finChips: ["Collected Valentina's monthly fee 90 zelle", 'Uniform 35 cash', 'Paid 60 for the field', 'Who owes me?', 'How much so far today?'],
+    week: [['Mon', 270, 60], ['Tue', 90, 0], ['Wed', 210, 0], ['Thu', 120, 35]],
+    reminder: 'cobro', portal: 'academia.html',
+    ad: ['Saw the free class offer. My son is 8 years old', 'Great! For 8 years old we have the Tuesday and Thursday group at 5:00 PM. Will you bring him this Tuesday for the trial class?', 'Yes, Tuesday', 'Done ✅ Tuesday 5:00 PM. He should bring cleats, water and comfortable clothes.'],
+    posts: ['Monday: goal of the week (only with the parents permission).', 'Wednesday: "Enrollment is open for January. The first class is free."', 'Friday: team photo after the game.'],
+    eng: ['Hi, do you have classes for 6 year olds?', 'Hi! Yes, our 5–7 group trains Tuesdays and Thursdays at 5 PM. The first class is free. Want to book it?', 'Yes, Thursday', 'Great ✅ See you Thursday at 5 PM'],
+    quiet: ['Mrs. Gómez', "Diego hasn't been to the field since October", 'We are opening a new group in January and Diego has a spot. Want us to hold it?', 'Yes, hold it', 'Done ✅ Diego is in the January group.'],
+    keep: { t: 'Wishes each student a happy birthday', d: "Has each student's birthday on file and sends the family a greeting that day.", tag: 're',
+      s: b => [['sys', 'December 12, 8:00 AM'], ['in', 'Happy birthday, Mateo! 🎂⚽ The whole Norte Soccer Academy team wishes you a great day. See you on the field!'], ['log', "Checked today's birthdays"], ['out', 'Thank you! He is so happy 😊'], ['log', 'Reminded the coach to congratulate him at practice']] },
+    summary: "Today at Norte Soccer Academy:\n• Collected: $390 (4 monthly fees and 2 uniforms)\n• Pending: 3 families, $300\n• Attendance: 41 of 46 students\n• Tomorrow: practice at 5:00 PM, groups of 5–7 and 11–13.",
+    nums: [['How many active students do I have?', '64 active students. 7 joined this month and 2 left.'], ['Which group is the fullest?', 'The 8 to 10 group: 22 of 24 spots.']],
+    receipt: ['$90 by Zelle', "Norte Soccer Academy receipt\nMateo's December monthly fee: $90\nPaid by Zelle\nMateo is paid up through December 31."],
+    expense: ['📷 Photo of the soccer ball receipt: $135', 'Logged: sports equipment, $135.\nThis month you are at $600 in field rental and $135 in equipment. Everything is sorted by category for your accountant.'],
+    review: ['★★★★★ "My son is so happy, the coaches are very patient."', 'Thank you so much for your trust. It is a pleasure to have your son at the academy. See you on the field!']
+  },
+  general: {
+    label: 'Other service business', icon: '🧰', en: 'a service business', name: 'Your Business', owner: 'the owner', client: 'María',
+    place: 'Dallas, TX', hours: 'Monday to Friday, 9 AM to 6 PM',
+    services: [['Basic service', 50], ['Full service', 90], ['Home visit', 70]],
+    book: 'appointment', bookQ: 'Do you have room this week?', slots: ['tomorrow 10:00 AM', 'tomorrow 2:00 PM', 'Thursday 11:00 AM'],
+    taken: [['today 9:00 AM', 'María G. · Full service'], ['today 3:00 PM', 'José R. · Home visit']],
+    extra: ['Do you give estimates?', 'Yes, at no cost. Send us a photo or a description and we will reply the same day.'],
+    unit: ['servicio', 'servicios'], tips: false, deposit: 20,
+    seed: [['9:40 AM', 'Full service', 'Card', 90, 0]],
+    finChips: ['Basic service 50 cash', 'Home visit 70 zelle', 'Spent 25 on gas', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 230, 40], ['Tue', 310, 25], ['Wed', 180, 0], ['Thu', 260, 30]],
+    reminder: 'cita', portal: 'general.html',
+    ad: ['Saw your ad. How much do you charge?', 'Hi! The basic service is $50 and the full one is $90. If you tell me what you need, I will tell you which one fits. When do you want it?', 'For tomorrow', 'Tomorrow I have 10:00 AM or 2:00 PM. Which one should I hold?'],
+    posts: ['Monday: before and after photo of a finished job.', 'Wednesday: short video answering the question you get asked the most.', 'Friday: "3 spots left for next week."'],
+    eng: ['Hi, do you offer free estimates?', 'Yes! Estimates are free. Send us a photo or a short description and we will reply today.', 'Ok, sending a photo', 'Thanks! We will get back to you shortly.'],
+    quiet: ['Pedro', "it's been 4 months since your last service", 'This week we have room on Wednesday and Thursday. Want me to hold one for you?', 'Thursday', 'Done ✅ Thursday at 11:00 AM'],
+    stock: ['work supplies', 'basic spare parts', 'your supplier'],
+    keep: { t: 'Asks how the job turned out', d: 'The next day it messages the customer. If something went wrong, it tells you first.', tag: 'mx',
+      ai: 'The message goes out by itself the next day (fixed rule). The AI understands if the customer mentions a problem and hands it to you.', need: 'Your list of jobs with each customer phone number.',
+      s: b => [['sys', 'One day after the service'], ['in', 'Hi, María. How did everything turn out after the service yesterday? If anything is not right, reply here.'], ['out', 'All good, but there is a small stain on the wall'], ['logw', 'The AI understood there is a problem and told you, not the next customer'], ['in', 'Thanks for letting us know. The owner will message you today to come by and fix it at no cost.']] },
+    summary: "Today at Your Business:\n• 5 services: $380\n• Expenses: $25\n• You are owed: $160 (2 customers)\n• Tomorrow: 3 services, the first at 10:00 AM",
+    nums: [['Which service was booked the most this month?', 'The full service: 31 times. The home visit is next with 18.'], ['How much did I sell this month compared to last month?', 'This month: $6,240. Last month: $5,710. You are $530 ahead.']],
+    receipt: ['$90 by card', 'Your Business receipt\nFull service: $90\nTotal: $90 · card\nThank you, María!'],
+    expense: ['📷 Photo of the gas receipt: $40', 'Logged: gas, $40.\nThis month you are at $210 in gas and $380 in materials. Everything is sorted by category for your accountant.'],
+    review: ['★★☆☆☆ "They showed up late and did not let me know."', 'Thanks for telling us, María. You are right and we are sorry. Starting this week we send a message when we are on the way. We would like to make it up to you on your next service.'],
+    quotes: [['Pedro R.', 'Home visit and materials', 240, '4 days ago'], ['Sandra T.', '3 full services', 270, '6 days ago'], ['Raúl M.', 'Full service', 90, '9 days ago']],
+    owed: [['María G.', 'Full service', 90, '12 days ago'], ['José R.', 'Home visit', 70, '8 days ago']],
+    tools: ['citas', 'trabajos', 'conta']
+  },
+  construccion: {
+    label: 'Construction & remodeling', icon: '🔨', en: 'a construction and remodeling business', name: 'Norte Remodeling', owner: 'Rogelio', client: 'Karen',
+    place: 'we work all over Dallas–Fort Worth', hours: 'Monday to Saturday, 7 AM to 5 PM',
+    services: [['Estimate visit', 0], ['Interior painting (per room)', 350], ['Laminate flooring installed (per sq ft)', 4.5], ['Bathroom remodel (starting at)', 8500]],
+    book: 'estimate visit', bookQ: 'Can you come take a look at a job?', slots: ['9:00 AM', '1:00 PM', '4:00 PM'],
+    taken: [['7:30 AM', "Mr. Thompson's kitchen · day 3 of 5"], ['11:00 AM', 'Visit · bathroom in Garland']],
+    extra: ['Are you insured?', 'Yes, we carry liability insurance and we will send you the certificate if you need it.'],
+    unit: ['payment', 'payments'], tips: false, ld: ['With visit', 'Ended in a visit'],
+    seed: [['8:15 AM', 'Painting deposit', 'Zelle', 700, 0]],
+    finChips: ['Got paid 1500 deposit for the kitchen zelle', 'Spent 320 on materials', 'Paid 600 to the helpers', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 1500, 420], ['Tue', 0, 180], ['Wed', 2200, 650], ['Thu', 700, 90], ['Fri', 3100, 1200]],
+    reminder: 'cita', portal: null,
+    ad: ['Saw your ad. How much do you charge to paint a house?', 'Hi! It depends on the size and the condition of the walls. The visit to measure and give you the exact price is free. Tomorrow I have 9:00 AM or 1:00 PM. Which one works?', 'The 1 PM one', 'Done ✅ Tomorrow at 1:00 PM. Rogelio will stop by to measure. Can you share the address?'],
+    posts: ['Monday: before and after of a finished kitchen.', 'Wednesday: 20-second video of the new floor going in even and flat.', 'Friday: "Book your estimate visit, free of charge."'],
+    eng: ['Hi, do you do bathroom remodels?', 'Hi! Yes. Bathroom remodels start at $8,500, depending on size and materials. The estimate visit is free. Want me to book it?', 'Yes, this week', 'I have Thursday at 9:00 AM or 1:00 PM. Which one works?'],
+    quiet: ['Mr. Ramírez', "it's been a year since we painted your house", 'Before summer is a good time to check the exterior. Want me to send Rogelio to take a look at no cost?', 'Yes, send him', 'Done ✅ Rogelio will stop by Thursday at 9:00 AM'],
+    ago: ['1 year ago', '1 year ago', '14 months ago', '18 months ago', '2 years ago', '2 years ago'],
+    keep: { t: 'Asks for referrals when the job is done', d: 'When each job closes, it sends the customer your card to share. If someone writes in, you know who referred them.', tag: 're',
+      s: b => [['sys', 'When the job is finished'], ['in', 'Thank you, Karen. It was a pleasure working on your kitchen. If you know someone who needs something, here is our card to share: [card]'], ['log', 'Sent the card to share'], ['out', 'Sure, I will pass it to my neighbor'], ['log', 'If the neighbor writes in, it will be noted that Karen referred her']] },
+    nums: [['Which type of job earns me the most?', 'Kitchens: you keep 38% after materials and helpers. On floors, 24%.'], ['How much am I owed right now?', '$4,300 across 3 jobs. The oldest: Mr. Thompson, $2,100 for 20 days.']],
+    receipt: ['$2,100 by Zelle', 'Norte Remodeling invoice\nKitchen · payment 2 of 3: $2,100\nPaid by Zelle\nBalance due: $2,100\nThank you, Karen!'],
+    review: ['★★★★☆ "Good work, but it took one day longer than they said."', 'Thanks, Karen. You are right: the material arrived late and we should have told you sooner. Now we let you know every time a date changes. We are glad you like your kitchen.'],
+    quotes: [['Karen L.', 'Kitchen: cabinets and countertop', 12400, '5 days ago'], ['Mr. Ortiz', 'Laminate flooring, 600 sq ft', 2700, '8 days ago'], ['Linda P.', 'Exterior painting', 4800, '12 days ago']],
+    owed: [['Mr. Thompson', 'Kitchen · payment 2 of 3', 2100, '20 days ago'], ['Mike R.', 'Roof repair', 1450, '9 days ago'], ['Ana G.', 'Painting of 2 rooms', 750, '4 days ago']],
+    crew: {a: 'Chuy', b: 'Toño', ja: [['7:30 AM', 'Mr. Thompson · Plano', 'Kitchen, day 3'], ['2:00 PM', 'Karen L. · Allen', 'Measure kitchen']], jb: [['8:00 AM', 'Ana G. · Garland', 'Painting of 2 rooms']]},
+    tools: ['trabajos', 'conta'],
+    dash: {hoy: 2200, n: ['Payments', 2], k2: ['You are owed', '$4,300'], gastos: 650, man: '2 jobs and 1 estimate visit, the first at 7:30 AM', ojo: '3 estimates without a reply this week'},
+    doc: {store: 'MATERIALS STORE', amt: 320, cat: 'Materials', lines: [['Paint 5 gal x2', 220], ['Rollers and tape', 100]], cats: [['Materials', 4800], ['Helpers', 3600], ['Gas', 420], ['Tools', 310]]}
+  },
+  limpieza: {
+    label: 'House & office cleaning', icon: '🧽', en: 'a cleaning business', name: 'Casa Limpia DFW', owner: 'Rosa', client: 'Jennifer',
+    place: 'we go to homes and offices in Dallas, Plano and Frisco', hours: 'Monday to Saturday, 8 AM to 6 PM',
+    services: [['Regular cleaning (3 rooms)', 140], ['Deep cleaning', 260], ['Move-in / move-out', 320], ['Small office', 180]],
+    book: 'cleaning', bookQ: 'Do you have room this week?', slots: ['9:00 AM', '12:30 PM', '3:00 PM'],
+    taken: [['8:00 AM', 'House in Plano · regular'], ['11:00 AM', 'Office in Richardson']],
+    extra: ['Do you bring your own products?', 'Yes, we bring products and equipment. If you prefer we use yours, just let us know.'],
+    unit: ['service', 'services'], tips: true, deposit: 30,
+    seed: [['9:30 AM', 'Regular cleaning (3 rooms)', 'Zelle', 140, 0]],
+    finChips: ['Deep cleaning 260 zelle', 'Office 180 card tip 20', 'Spent 45 on supplies', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 420, 0], ['Tue', 560, 45], ['Wed', 380, 0], ['Thu', 600, 60], ['Fri', 700, 30]],
+    reminder: 'cita', portal: null,
+    ad: ['Saw your ad. How much to clean a 3-bedroom house?', 'Hi! Regular cleaning for 3 bedrooms is $140 and deep cleaning is $260. On Thursday I have 9:00 AM or 12:30 PM. Want me to hold one?', 'Thursday at 9', 'Done ✅ Thursday at 9:00 AM. Can you share the address?'],
+    posts: ['Monday: before and after of a greasy stove.', 'Wednesday: video "this is what we clean in a deep clean".', 'Friday: "2 spots left for next week."'],
+    eng: ['Hi, how much for a deep clean, 3 bedrooms?', 'Hi! A deep clean for 3 bedrooms is $260, and we bring all the supplies. Want me to book it?', 'Yes, Thursday', 'I have Thursday at 9:00 AM or 12:30 PM. Which one works?'],
+    quiet: ['Tom', "it's been 2 months since your last cleaning", 'On Thursday we are in your area. Want me to hold a spot for you?', 'Yes, Thursday', 'Done ✅ Thursday at 12:30 PM'],
+    ago: ['2 months ago', '2 months ago', '10 weeks ago', '3 months ago', '3 months ago', '4 months ago'],
+    keep: { t: 'Offers a fixed day every 2 weeks', d: 'After the first cleaning, it offers the customer a fixed day. That way you fill your week with customers who repeat.', tag: 're',
+      s: b => [['sys', 'Two days after the first cleaning'], ['in', 'Hi, Jennifer. How did you like the cleaning? If you want, we can set you up with a fixed day every 2 weeks: Thursdays at 9:00 AM.'], ['log', 'Offered a fixed day'], ['out', 'Yes, every 2 weeks works'], ['in', 'Done ✅ You are set for Thursdays, every 2 weeks. We will remind you a day before.'], ['log', 'Booked the upcoming cleanings with their reminders']] },
+    nums: [['How many regular customers do I have?', '22 regular customers: 14 every 2 weeks and 8 every week.'], ['Which day am I most open?', 'Tuesdays: this week you have 3 open spots.']],
+    receipt: ['$260 by Zelle', 'Casa Limpia DFW receipt\nDeep cleaning: $260\nPaid by Zelle\nThank you, Jennifer!'],
+    review: ['★★★★☆ "Everything came out very clean, but they forgot the guest bathroom."', 'Thanks for letting us know, Jennifer. You are right and we are sorry. Rosa is coming by this week to clean it at no cost, and we already added it to your home checklist.'],
+    stock: ['all-purpose cleaner', 'trash bags', 'your supplier'],
+    quotes: [['Ruiz Office', 'Office, twice a week (per month)', 1440, '4 days ago'], ['Brenda K.', 'Move-out cleaning', 320, '6 days ago'], ['Tom H.', 'Deep cleaning', 260, '9 days ago']],
+    owed: [['Ruiz Office', 'November', 720, '15 days ago'], ['Brenda K.', 'Deep cleaning', 260, '6 days ago'], ['Tom H.', 'Regular cleaning', 140, '3 days ago']],
+    crew: {a: 'Lupe', b: 'Carmen', ja: [['8:00 AM', 'Sandra · Plano', 'Regular cleaning'], ['12:30 PM', 'Jennifer · Frisco', 'Deep cleaning']], jb: [['11:00 AM', 'Ruiz Office · Richardson', 'Small office']]},
+    route: [['9:00 AM', 'Jennifer · Frisco', 'Deep cleaning'], ['12:30 PM', 'Tom · Plano', 'Regular cleaning'], ['3:00 PM', 'Brenda · Allen', 'Move-out cleaning']],
+    tools: ['citas', 'trabajos', 'conta'],
+    dash: {hoy: 700, n: ['Cleanings', 4], k2: ['Tips', '$55'], gastos: 30, man: '5 cleanings tomorrow, the first at 8:00 AM in Plano', ojo: '2 boxes of trash bags left'},
+    doc: {store: 'CLEANING SUPPLY STORE', amt: 45, cat: 'Supplies', lines: [['All-purpose x6', 27], ['Bags x2', 18]], cats: [['Supplies', 310], ['Gas', 280], ['Advertising', 150], ['Other', 40]]},
+    stockOk: ['Gloves', 'Microfiber cloths']
+  },
+  jardineria: {
+    label: 'Lawn care & landscaping', icon: '🌿', en: 'a lawn care business', name: 'El Roble Lawn Care', owner: 'Beto', client: 'Laura',
+    place: 'we work in Arlington, Mansfield and Grand Prairie', hours: 'Monday to Saturday, 7 AM to 5 PM',
+    services: [['Weekly lawn mowing', 45], ['Yard cleanup', 180], ['Shrub trimming', 120], ['Mulch and plants (starting at)', 350]],
+    book: 'visit', bookQ: 'Can you come this week?', slots: ['8:00 AM', '11:00 AM', '2:00 PM'],
+    taken: [['7:00 AM', 'Mowing route · 9 homes in Arlington'], ['1:00 PM', 'Trimming · Mansfield']],
+    extra: ['Do you haul away the yard waste?', 'Yes, we take away branches, grass and leaves. It is already included in the price.'],
+    unit: ['servicio', 'servicios'], tips: false,
+    seed: [['8:40 AM', 'Weekly lawn mowing', 'Zelle', 45, 0]],
+    finChips: ['Lawn mowing 45 zelle', 'Yard cleanup 180 cash', 'Spent 60 on gas', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 540, 60], ['Tue', 620, 0], ['Wed', 480, 140], ['Thu', 590, 60], ['Fri', 710, 0]],
+    reminder: 'cita', portal: null,
+    ad: ['Saw your ad. How much to mow the lawn every week?', 'Hi! Weekly mowing starts at $45 for a standard home. If you send me the address, I will confirm the price. Want us to start this week?', 'Yes, Thursday', 'Done ✅ Thursday morning. We will let you know when we are on the way.'],
+    posts: ['Monday: before and after of a yard cleanup.', 'Wednesday: video "how often to mow in summer".', 'Friday: "We are opening weekly mowing spots in your area."'],
+    eng: ['Hi, how much for weekly mowing?', 'Hi! Weekly mowing starts at $45 for a standard lot. Send me your address and I will confirm the price. Want to start this week?', 'Yes, please', 'Great! We can start Thursday morning.'],
+    quiet: ['Laura', 'you stopped weekly mowing in November', 'Spring is coming and the grass will start growing again. Want us to put you back on the Thursday route?', 'Yes, starting in March', 'Done ✅ You are on the Thursday route starting in March.'],
+    ago: ['4 months ago', '4 months ago', '4 months ago', '5 months ago', '5 months ago', '6 months ago'],
+    keep: { t: 'Offers each season\'s service', d: 'Before each season, it writes to each customer with what is due: trimming, mulch or leaf cleanup.', tag: 'mx',
+      ai: 'The rule picks who to write to and when (by season). The AI writes the message so it does not sound like a robot.', need: 'Your customer list with the services already done.',
+      s: b => [['sys', 'End of February'], ['in', 'Hi, Laura. Spring is coming: it is a good time to trim the shrubs and put down fresh mulch. Want me to send you the price?'], ['log', 'Picked the customers who have not had trimming this year'], ['out', 'Yes, send it to me'], ['in', 'Beto will stop by Thursday with the mowing, take a look, and give you the exact price right there.'], ['logw', 'The final price is given by Beto in person, not by the system']] },
+    nums: [['How many weekly mowing customers do I have?', '38 weekly mowing customers: 21 in Arlington and 17 in Mansfield.'], ['Which service earns me the most per hour?', 'Trimming: $60 per hour of work. Mowing: $38.']],
+    receipt: ['$180 in cash', 'El Roble Lawn Care receipt\nYard cleanup: $180\nPaid in cash\nThank you, Laura!'],
+    review: ['★★★★★ "On time and they leave everything clean."', 'Thank you so much, Laura. It is a pleasure to take care of your yard. See you Thursday!'],
+    quotes: [['Laura M.', 'Trimming and mulch', 280, '3 days ago'], ['Las Brisas HOA', 'Common areas (per month)', 1600, '7 days ago'], ['Kevin S.', 'Yard cleanup', 180, '10 days ago']],
+    owed: [['Las Brisas HOA', 'November', 1600, '18 days ago'], ['Kevin S.', 'Yard cleanup', 180, '7 days ago'], ['Martha D.', '4 mowings in November', 180, '5 days ago']],
+    crew: {a: 'Memo', b: 'Rubén', ja: [['7:00 AM', 'Martha · Arlington', 'Lawn mowing'], ['1:00 PM', 'Laura · Mansfield', 'Shrub trimming']], jb: [['8:00 AM', 'Kevin · Grand Prairie', 'Yard cleanup']]},
+    route: [['8:00 AM', 'Laura · Arlington', 'Lawn mowing'], ['11:00 AM', 'Kevin · Grand Prairie', 'Yard cleanup'], ['2:00 PM', 'Martha · Mansfield', 'Shrub trimming']],
+    tools: ['trabajos', 'conta'],
+    dash: {hoy: 710, n: ['Jobs', 12], k2: ['You are owed', '$1,960'], gastos: 0, man: 'Arlington route tomorrow: 9 homes starting at 7:00 AM', ojo: 'Las Brisas HOA is 18 days past due'},
+    doc: {store: 'GAS STATION', amt: 60, cat: 'Gas', lines: [['Gasoline 17.4 gal', 60]], cats: [['Gas', 520], ['Plants and mulch', 410], ['Equipment and repairs', 260], ['Other', 60]]}
+  },
+  restaurante: {
+    label: 'Restaurant or food', icon: '🌮', en: 'a restaurant', name: 'La Esquina Taqueria', owner: 'Doña Lety', client: 'Carlos',
+    place: 'Oak Cliff, Dallas', hours: 'every day, 11 AM to 10 PM',
+    services: [['Order of 3 tacos', 9], ['Quesadilla', 8], ['Torta', 11], ['Fajita plate', 16]],
+    book: 'pickup order', bookQ: 'Can I order for pickup?', slots: ['12:30 PM', '1:00 PM', '7:30 PM'], pickup: true,
+    taken: [['12:00 PM', 'Order #41 · 2 tortas']],
+    extra: ['Do you do catering for parties?', 'Yes, we do taco catering for 20 people or more. Send us the date and how many people and we will give you the price.'],
+    unit: ['sale', 'sales'], tips: true, ld: ['To confirm', 'Asked for catering'],
+    seed: [['11:20 AM', 'Order of 3 tacos', 'Card', 9, 2]],
+    finChips: ['Lunch sales 640 card', 'Cash 310', 'Spent 180 on meat', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 1240, 380], ['Tue', 1180, 0], ['Wed', 1320, 420], ['Thu', 1410, 0], ['Fri', 2050, 610]],
+    reminder: 'cita', portal: null,
+    ad: ['Saw your catering ad. How much for 40 people?', 'Hi! Catering for 40 people starts at $520, with 3 stews, tortillas, salsas and rice. What date do you need it for?', 'For Saturday the 14th', 'Noted. Doña Lety will confirm today if that day is open and the final price.'],
+    posts: ['Monday: photo of the weekly special.', 'Wednesday: 15-second video of the trompo.', 'Friday: "This weekend: 3 tacos and a drink for $10."'],
+    eng: ['Hi, are you open now? Any vegetarian options?', 'Hi! Yes, we are open until 10 PM. We have veggie quesadillas and bean and cheese tacos. Want to order for pickup?', 'Yes, 2 veggie quesadillas', 'Got it ✅ Ready in 15 minutes. See you soon!'],
+    quiet: ['Carlos', "we haven't seen you in a month", 'This Tuesday it is 2-for-1 on al pastor tacos. We hope to see you!', "I'll be there!", 'See you then! 🌮'],
+    ago: ['1 month ago', '5 weeks ago', '5 weeks ago', '6 weeks ago', '2 months ago', '2 months ago'],
+    keep: { t: 'Rewards frequent customers', d: 'Keeps count of visits by phone number and tells the customer when they earn their reward.', tag: 're',
+      s: b => [['sys', 'After they pay'], ['in', 'Thanks, Carlos! You have 9 visits. On your 10th, your order of tacos is on the house 🌮'], ['log', "Added the visit to Carlos's card"], ['out', 'Awesome, thanks!'], ['log', 'The reward applies automatically on his next visit']] },
+    nums: [['Which dish do I sell the most?', 'Al pastor tacos: 1,240 orders this month. Tortas come next, with 410.'], ['What is my busiest hour?', 'From 12:00 to 2:00 PM: that is where 38% of what you sell in a day comes in.']],
+    receipt: ['$18 + $3 tip, by card', 'La Esquina Taqueria receipt\n2 orders of 3 tacos: $18\nTip: $3\nTotal: $21 · card\nThank you for visiting!'],
+    review: ['★★★☆☆ "The tacos are delicious, but my pickup order took 25 minutes."', 'Thanks for telling us. You are right: on Friday too many orders piled up at once. We have now put one person on pickup orders only. We hope to see you soon!'],
+    stock: ['corn tortillas', 'avocado', 'your supplier'],
+    tools: ['caja', 'conta'],
+    dash: {hoy: 2050, n: ['Sales', 164], k2: ['Tips', '$118'], gastos: 610, man: 'Tomorrow: catering for 40 people at 2:00 PM', ojo: 'You run out of avocado tomorrow'},
+    doc: {store: 'BUTCHER SHOP', amt: 180, cat: 'Ingredients', lines: [['Al pastor meat 30 lb', 150], ['Chorizo 6 lb', 30]], cats: [['Ingredients', 6400], ['Rent', 2800], ['Disposables', 540], ['Gas', 310]]},
+    stockOk: ['Onion', 'Cilantro']
+  },
+  taller: {
+    label: 'Auto repair shop', icon: '🔧', en: 'an auto repair shop', name: 'Rivas Brothers Auto Repair', owner: 'Javier', client: 'Luis',
+    place: 'Garland, TX', hours: 'Monday to Saturday, 8 AM to 6 PM',
+    services: [['Oil change', 45], ['Diagnostic', 80], ['Front brakes', 180], ['Alignment', 90]],
+    book: 'appointment', bookQ: 'Do you have room today?', slots: ['10:00 AM', '1:30 PM', '4:00 PM'],
+    taken: [['8:00 AM', '2016 Camry · Brakes'], ['9:00 AM', 'F-150 · Diagnostic']],
+    extra: ['Will you give me the price before fixing it?', 'Yes. We inspect it first and send you the price. Nothing is done without your approval.'],
+    unit: ['servicio', 'servicios'], tips: false,
+    seed: [['8:50 AM', 'Oil change', 'Card', 45, 0]],
+    finChips: ['Front brakes 180 card', 'Oil change 45 cash', 'Spent 220 on parts', 'How much so far today?', 'Weekly summary'],
+    week: [['Mon', 860, 310], ['Tue', 720, 180], ['Wed', 940, 420], ['Thu', 610, 150], ['Fri', 1180, 390]],
+    reminder: 'cita', portal: null,
+    ad: ['Saw your oil change ad. Is it still $45?', 'Yes! Oil change for $45 this week. Today I have 1:30 PM and 4:00 PM. Want me to hold one?', 'The 4 PM', 'Done ✅ Today at 4:00 PM. What car are you bringing?'],
+    posts: ['Monday: "5 noises you should not ignore in your car".', 'Wednesday: short video replacing some brake pads.', 'Friday: "Oil change for $45 this Saturday."'],
+    eng: ['Hi, my check engine light is on. Can you check it today?', 'Hi! Yes. The diagnostic is $80, and we can see you today at 1:30 or 4:00 PM. Want me to book it?', '1:30 please', 'Done ✅ See you today at 1:30 PM'],
+    quiet: ['Luis', "it's been 6 months since your last oil change", 'This week I have room on Thursday and Friday. Want me to hold one for you?', 'Friday', 'Done ✅ Friday at 10:00 AM'],
+    ago: ['6 months ago', '6 months ago', '7 months ago', '7 months ago', '8 months ago', '1 year ago'],
+    keep: { t: 'Asks how the car is running', d: 'A few days after the service it messages the customer. If something is not right, it tells you first.', tag: 'mx',
+      ai: 'The message goes out by itself (fixed rule). The AI understands if the customer mentions a problem and hands it to you.', need: 'Your list of services with each customer phone number.',
+      s: b => [['sys', '3 days after the service'], ['in', 'Hi, Luis. How do the brakes feel after the repair? If you notice anything odd, reply here.'], ['out', 'Good, but they squeak a little in the morning'], ['logw', 'The AI understood there is a problem and told Javier'], ['in', 'Thanks for letting us know. Javier will message you today so you can bring it by and we will check it at no cost.']] },
+    nums: [['Which job earns me the most?', 'Brakes: you keep $95 on average on each one, and 18 were done this month.'], ['How many cars did we see this week?', '46 cars. The busiest day was Friday, with 12.']],
+    receipt: ['$180 by card', 'Rivas Brothers Auto Repair invoice\nFront brakes: $180\nTotal: $180 · card\nWarranty: 12 months\nThank you, Luis!'],
+    review: ['★★★★☆ "Good work and a fair price, but they did not let me know when it was ready."', 'Thanks, Luis. You are right. Starting this week we send you a message as soon as the car is ready, with the total. Thanks for your trust!'],
+    stock: ['5W-30 oil', 'oil filters', 'your parts supplier'],
+    quotes: [['Luis R.', 'Brakes and rotation', 225, '2 days ago'], ['Patty G.', 'Water pump', 420, '5 days ago'], ['Ken W.', 'Complete clutch', 1150, '9 days ago']],
+    owed: [['Pérez Moving', 'Fleet · 3 vans', 690, '25 days ago'], ['Patty G.', 'Water pump', 420, '6 days ago'], ['Ken W.', 'Diagnostic', 80, '3 days ago']],
+    tools: ['taller', 'conta'],
+    dash: {hoy: 1180, n: ['Cars', 12], k2: ['To approve', '2'], gastos: 390, man: '9 appointments tomorrow, the first at 8:00 AM', ojo: '3 quarts of 5W-30 oil left'},
+    doc: {store: 'AUTO PARTS STORE', amt: 220, cat: 'Parts', lines: [['Front brake pads x2', 140], ['Oil filters x8', 80]], cats: [['Parts', 4200], ['Rent', 2400], ['Tools', 380], ['Other', 120]]},
+    stockOk: ['Brake pads', 'Antifreeze']
+  }
+};
+/* Orden de los botones: primero los sectores más comunes entre los negocios hispanos de DFW (criterio, no medición) */
+const ORDER = ['construccion', 'limpieza', 'jardineria', 'restaurante', 'barberia', 'taller', 'detailing', 'academia', 'general'];
+/* Lo que el dueño ya puede tener. "has" = lo que ese tipo de programa SUELE traer; no se afirma nada de una marca en particular */
+const TOOLS = {
+  citas: {l: 'A booking app', ej: 'like Booksy, Vagaro or Square', s: 'your booking app', has: ['deposit', 'rec', 'wait', 'receipt']},
+  trabajos: {l: 'A jobs and invoicing program', ej: 'like Jobber or Housecall Pro', s: 'your jobs program', has: ['rec', 'receipt', 'team', 'route', 'qfollow', 'owed']},
+  caja: {l: 'A point-of-sale (POS) system', ej: 'like Toast, Square or Clover', s: 'your POS system', has: ['receipt', 'summary']},
+  taller: {l: 'A shop management program', ej: 'like Shopmonkey or Tekmetric', s: 'your shop program', has: ['rec', 'receipt', 'ready']},
+  inscr: {l: 'An enrollment app', ej: 'like LeagueApps or TeamSnap', s: 'your enrollment app', has: ['enroll', 'recp', 'group', 'attend']},
+  conta: {l: 'An accounting program', ej: 'like QuickBooks', s: 'your accounting program', has: ['books', 'receipt']}
+};
+
+/* =========================================================
+   CATÁLOGO DE AUTOMATIZACIONES
+   kind: bot | fin | rec = interactivas · play = ejemplo que se reproduce
+   tag: ia (con IA) · mx (IA + reglas) · re (sin IA)
+   ========================================================= */
+/* Datos extra para las pantallas que no son chat */
+const EXTRA = {
+  barberia: { dash: {hoy: 520, n: ['Services', 18], k2: ['Tips', '$64'], gastos: 40, man: '14 appointments tomorrow, the first at 10:00 AM', ojo: 'Only 2 matte pomades left'},
+    doc: {store: 'SUPPLY STORE', amt: 48, cat: 'Supplies', lines: [['Matte pomade x6', 30], ['Blades x2', 18]], cats: [['Rent', 1200], ['Supplies', 412], ['Advertising', 150], ['Other', 85]]},
+    stockOk: ['Razors', 'Talc'], tools: ['citas', 'caja', 'conta'] },
+  detailing: { dash: {hoy: 540, n: ['Services', 4], k2: ['Tips', '$45'], gastos: 97, man: '3 services tomorrow, the first at 9:00 AM in Irving', ojo: 'You have 2 car shampoos left'},
+    doc: {store: 'GAS STATION', amt: 62, cat: 'Gas', lines: [['Gasoline 18.2 gal', 62]], cats: [['Gas', 318], ['Chemicals', 240], ['Advertising', 200], ['Other', 60]]},
+    stockOk: ['Wax', 'Glass cleaner'], tools: ['citas', 'trabajos', 'conta'],
+    route: [['9:00 AM', 'Ana · Irving', 'Full detail'], ['1:00 PM', 'Luis · Las Colinas', 'Full interior'], ['4:00 PM', 'Carla · Grand Prairie', 'Exterior wash']] },
+  academia: { dash: {hoy: 390, n: ['Payments', 6], k2: ['To collect', '$300'], gastos: 0, man: 'Practice at 5:00 PM, groups of 5–7 and 11–13', ojo: '3 families with a late payment'},
+    doc: {store: 'SPORTS STORE', amt: 135, cat: 'Sports equipment', lines: [['Soccer balls No. 4 x5', 100], ['Cones x20', 35]], cats: [['Field rental', 600], ['Uniforms', 280], ['Sports equipment', 135], ['Other', 40]]},
+    stockOk: [], tools: ['inscr', 'conta'] },
+  general: { dash: {hoy: 380, n: ['Services', 5], k2: ['You are owed', '$160'], gastos: 25, man: '3 services tomorrow, the first at 10:00 AM', ojo: '2 customers with a pending payment'},
+    doc: {store: 'GAS STATION', amt: 40, cat: 'Gas', lines: [['Gasoline 11.8 gal', 40]], cats: [['Materials', 380], ['Gas', 210], ['Advertising', 120], ['Other', 55]]},
+    stockOk: ['Gloves', 'Bags'],
+    crew: {a: 'José', b: 'Ana', ja: [['9:00 AM', 'María G. · Oak Cliff', 'Full service'], ['3:00 PM', 'Pedro R. · Irving', 'Home visit']], jb: [['10:30 AM', 'Luis T. · Garland', 'Basic service']]} }
+};
+Object.entries(EXTRA).forEach(([k, v]) => Object.assign(BIZ[k], v));
+BIZ.barberia.keep = {...BIZ.barberia.keep, kind: 'screen', screen: 'loyalty'};
+
+const TAG = { ia: 'Uses AI', mx: 'AI + rules', re: 'No AI' };
+const GROUPS = [
+  ['atender', '💬', 'Answer messages and calls'], ['agendar', '📅', 'Book appointments'], ['cobrar', '💵', 'Get paid'],
+  ['dia', '🧾', 'Books and day to day'], ['atraer', '📣', 'Get customers'], ['volver', '⭐', 'Bring them back and get referrals'],
+  ['dueno', '📊', 'See how your business is doing']
+];
+const groupName = g => g[0] === 'agendar' && bizId === 'academia' ? 'Enrollment'
+  : g[0] === 'cobrar' && itemsFor(bizId).some(i => i.id === 'quote') ? 'Estimates and payments' : g[2];
+const SERV = ['barberia', 'detailing', 'general'];
+const DEPOSIT = [...SERV, 'limpieza'];
+const REMIND = [...SERV, 'limpieza', 'jardineria', 'construccion', 'taller'];
+const QUOTES = ['construccion', 'limpieza', 'jardineria', 'taller', 'general'];
+const STOCK = [...SERV, 'limpieza', 'restaurante', 'taller'];
+const CREW = ['general', 'construccion', 'limpieza', 'jardineria'];
+const ITEMS = [
+  /* conseguir clientes */
+  { id: 'leads', g: 'atraer', tag: 'ia', kind: 'play', chat: 'cliente',
+    t: 'Replies instantly to anyone who messages from an ad',
+    d: 'The person who writes in from your Facebook or Instagram ad gets a reply in seconds, at any hour, and ends up with an appointment.',
+    ai: 'Understands what the person is asking. Prices and hours come from your data.', need: 'Your Meta ads and your WhatsApp Business or Instagram account.',
+    s: b => [['sys', 'Message from your Instagram ad · 11:48 PM'], ['out', b.ad[0]], ['in', b.ad[1]], ['log', 'Replied in seconds, even though it was almost midnight'], ['out', b.ad[2]], ['in', b.ad[3]], ['log', 'Saved the customer and which ad they came from'], ['log', 'Now you know which ad brings you customers, not just messages']] },
+  { id: 'posts', g: 'atraer', tag: 'ia', kind: 'play', chat: 'dueno',
+    t: 'Ideas and captions for your social media every week',
+    d: 'Every Monday it suggests what to post, with the text ready. You approve, change or discard.',
+    ai: 'Writes the ideas and the captions. Nothing is posted without your approval.', need: 'Your photos and videos of real jobs.',
+    s: b => [['sys', 'Monday, 8:00 AM'], ['in', 'Good morning. These are the 3 posts I suggest for this week:\n\n1. ' + b.posts[0] + '\n2. ' + b.posts[1] + '\n3. ' + b.posts[2]], ['log', 'Suggested 3 posts with the text ready'], ['out', 'I like them. Change number 3 to a promo'], ['in', 'Done. Number 3 now reads: "This Friday only: 10% off if you book by message." Should I schedule it?'], ['out', 'Yes'], ['log', 'Scheduled the posts after your approval']] },
+  { id: 'react', g: 'atraer', tag: 'mx', kind: 'play', chat: 'cliente',
+    t: 'Writes to customers who stopped coming',
+    d: 'Finds the people who have not been back in a while and sends them a personal message so they return.',
+    ai: 'The rule finds who to write to (time since their last visit). The AI writes a message that does not sound like a robot.', need: 'Your customer list with the date of their last visit.',
+    s: b => [['sys', 'Tuesday, 10:00 AM'], ['log', 'Looked for customers who have not been in a while'], ['in', `Hi, ${b.quiet[0]} 👋 ${b.quiet[1].charAt(0).toUpperCase() + b.quiet[1].slice(1)}. ${b.quiet[2]}`], ['out', b.quiet[3]], ['in', b.quiet[4]], ['log', 'Booked it and marked the customer as won back']] },
+
+  /* atender */
+  { id: 'bot', g: 'atender', tag: 'ia', kind: 'bot', chat: 'cliente',
+    t: 'An assistant that answers your messages',
+    d: 'Answers prices and hours, books appointments and hands you the special cases. Tap the replies as if you were a customer.',
+    ai: 'Understands what the customer writes. Prices, hours and the schedule are fixed business data: the AI does not make them up. Anything that is not routine is handled by a person.', need: 'WhatsApp Business or Instagram, your price list and your schedule.' },
+  { id: 'missed', g: 'atender', tag: 're', kind: 'play', chat: 'sms',
+    t: 'If you miss a call, it texts the customer',
+    d: 'When you are busy working and cannot pick up, the customer gets a message right away instead of calling the business next door.',
+    ai: 'Not needed here: it is an automatic message when a call is missed. If the customer replies, the assistant can take it from there.', need: 'A business number that allows automatic messages.',
+    s: b => [['sys', 'Missed call · 2:14 PM (you were with a customer)'], ['in', `Hi, this is ${b.name}. We are with a customer and could not pick up. How can we help? You can text us here.`], ['log', 'Sent the message seconds after the missed call'], ['out', b.bookQ], ['in', `Of course! I have ${b.slots[0]} or ${b.slots[1]}. Which one should I hold?`], ['log', 'The customer continued by text instead of calling another business']] },
+  { id: 'eng', g: 'atender', tag: 'ia', kind: 'play', chat: 'cliente',
+    t: 'Handles customers in English and Spanish',
+    d: 'If the customer writes in English, it replies in English. If they write in Spanish, it replies in Spanish. You read it all in the language you prefer.',
+    ai: 'Detects the language and replies in the same one. Prices and hours still come from your data.', need: 'The same as the messaging assistant.',
+    s: b => [['out', b.eng[0]], ['log', 'Detected that the customer is writing in English'], ['in', b.eng[1]], ['out', b.eng[2]], ['in', b.eng[3]], ['log', 'Left you the conversation translated so you can read it in your language']] },
+
+  /* agendar */
+  { id: 'deposit', g: 'agendar', tag: 're', only: DEPOSIT, kind: 'play', chat: 'cliente',
+    t: 'Online booking with a deposit',
+    d: 'The customer picks the time themselves and leaves a deposit. If they do not show up, you apply your policy without arguing.',
+    ai: 'Not needed here: it is a booking page connected to your schedule and a card payment.', need: 'An online schedule and an account to take card payments.',
+    s: b => [['out', 'I want to book for Saturday'], ['in', `Of course! Pick your time here: [booking link]. To confirm, a deposit of ${money(b.deposit)} is charged and it is deducted from the total.`], ['sys', `${b.client} picked Saturday 11:00 AM · paid ${money(b.deposit)}`], ['log', 'The customer picked the time without writing to you'], ['log', `Charged the ${money(b.deposit)} deposit by card`], ['in', `Done, ${b.client} ✅ Saturday 11:00 AM. Your deposit is deducted when you pay.`], ['log', 'If they do not show up, the deposit is handled according to your policy']] },
+  { id: 'rec', g: 'agendar', tag: 're', only: REMIND, kind: 'rec', chat: 'cliente',
+    t: 'Reminders that confirm themselves',
+    d: 'Reminds the customer of the appointment, confirms it or reschedules it, and then asks for a review. Tap the replies as if you were the customer.',
+    ai: 'Not needed here: these are scheduled messages with buttons. It is regular software, set up well.', need: 'Your schedule and WhatsApp Business or text messages.' },
+  { id: 'wait', g: 'agendar', tag: 're', only: SERV, kind: 'play', chat: 'cliente',
+    t: 'Fills the gaps when someone cancels',
+    d: 'When an appointment is canceled, it messages the waitlist. The first person to reply gets the spot.',
+    ai: 'Not needed here: it is an ordered list and an automatic message.', need: 'Your schedule and a waitlist.',
+    s: b => [['sys', `Kevin canceled the ${b.slots[1]} appointment`], ['log', 'Detected the open spot'], ['in', `Hi, Pedro. A spot just opened up at ${b.slots[1]}. Do you want it?`], ['log', 'Messaged the first person on the waitlist'], ['out', 'Yes, I will take it!'], ['in', 'It is yours ✅ See you then.'], ['log', `Booked Pedro and let ${b.owner} know`]] },
+  { id: 'enroll', g: 'agendar', tag: 'mx', only: ['academia'], kind: 'play', chat: 'cliente',
+    t: 'Full enrollment by message',
+    d: 'The parent enrolls the child from their phone: details, group by age, signed permission and payment.',
+    ai: 'The AI understands the details the parent types. The group, the permission and the payment follow fixed rules.', need: 'Your groups by age, your medical permission form and a way to take payments.',
+    s: b => [['out', 'I want to enroll my son'], ['in', 'Happy to help! What is his name and how old is he?'], ['out', 'Mateo, 8 years old'], ['in', 'Mateo goes in the 8 to 10 group: Tuesdays and Thursdays at 5:00 PM.\nI am sending you the medical permission to sign and the link to pay the enrollment fee ($40).'], ['log', 'Assigned the group by age'], ['sys', 'Signed the permission · paid $40'], ['in', 'All set! Mateo starts Tuesday. He should bring cleats, water and comfortable clothes ⚽'], ['log', 'Saved the signed permission and the payment'], ['log', 'Added Mateo to the coach list']] },
+
+  /* cobrar */
+  { id: 'recp', g: 'cobrar', tag: 're', only: ['academia'], kind: 'rec', chat: 'cliente',
+    t: 'Payment reminders',
+    d: 'Warns before the monthly fee is due and tells you who already paid, so you do not have to chase anyone. Tap the replies as if you were the mom.',
+    ai: 'Not needed here: these are scheduled messages. Special payment arrangements are decided by a person.', need: 'Your student list with their monthly fee.' },
+  { id: 'quote', g: 'cobrar', tag: 'mx', only: ['detailing', ...QUOTES], kind: 'play', chat: 'cliente',
+    t: 'Estimates from a photo',
+    d: 'The customer sends a photo and gets a recommendation with the price from your list. You review the doubtful cases.',
+    ai: 'The AI describes what it sees in the photo and suggests the service. The price comes from your list, it does not make it up. If it is not sure, it hands it to you.', need: 'Your service list with prices.',
+    s: b => [['out', '📷 [photo]  How much would you charge for this?'], ['log', 'The AI looked at the photo'], ['in', `Thanks. From what I can see, I recommend ${b.services[1][0]} (${money(b.services[1][1])}). If it needs something more once it is seen in person, ${b.owner} will confirm before starting.`], ['log', 'Took the price from your service list'], ['out', 'Ok, when can you come?'], ['in', `I have ${b.slots[0]} or ${b.slots[2]}.`], ['logw', `If the photo is not clear, it hands it to ${b.owner} instead of guessing`]] },
+  { id: 'qfollow', g: 'cobrar', tag: 'mx', only: QUOTES, kind: 'screen', screen: 'qfollow',
+    t: 'Follows up on estimates that got no reply',
+    d: 'Writes to each customer who received an estimate and did not respond. When someone wants to move forward, it hands them to you.',
+    ai: 'The rule decides when to write (days without a reply). The AI writes a personal message. You close the deal: the system does not negotiate prices.', need: 'Your list of estimates sent, with each customer phone number.' },
+  { id: 'owed', g: 'cobrar', tag: 're', only: QUOTES, kind: 'screen', screen: 'owed',
+    t: 'Collect what you are owed without chasing anyone',
+    d: 'See who owes you and since when. With one tap, each customer gets a friendly reminder with the link to pay.',
+    ai: 'Not needed here: these are scheduled reminders with a payment link. You decide on special arrangements.', need: 'Your invoices with each customer phone number and a way to take payments online.' },
+  { id: 'receipt', g: 'cobrar', tag: 're', kind: 'play', chat: 'cliente',
+    t: 'Automatic receipt when you get paid',
+    d: 'Every payment generates its receipt and it is sent to the customer. No more doing it by hand.',
+    ai: 'Not needed here: the receipt comes from the payment, with fixed rules.', need: 'A connected way to get paid (card, Zelle or cash you log).',
+    s: b => [['sys', 'Payment received: ' + b.receipt[0]], ['in', b.receipt[1]], ['log', 'Generated the receipt with what was collected'], ['log', 'Added it to the day\'s books']] },
+  { id: 'payroll', g: 'cobrar', tag: 're', only: ['barberia'], kind: 'play', chat: 'dueno',
+    t: 'Calculates what each barber is owed',
+    d: 'Adds up the services, tips and commissions for each barber. No more doing the math by hand on Saturday night.',
+    ai: 'Not needed here: these are sums with your percentages. That is why they always add up.', need: 'The logged services and each barber\'s percentage.',
+    s: b => [['out', 'How much does each barber get this week?'], ['in', 'Week of Nov 23–29 (50% commission + tips):\n\n• Jhonny: 41 services · $1,120 → $560 + $148 tips = $708\n• El Gocho: 33 services · $905 → $452 + $96 = $548\n• Daniel: 29 services · $760 → $380 + $81 = $461'], ['log', 'Added up the services and tips for each barber'], ['out', 'Send it to each one'], ['in', 'Done. Each barber received only their own share.'], ['log', 'Sent each barber their own summary separately']] },
+
+  /* día a día */
+  { id: 'fin', g: 'dia', tag: 'mx', kind: 'fin', chat: 'dueno',
+    t: 'Your books through WhatsApp',
+    d: 'You text it what you collected or spent and it keeps the books. No need to open any program. Type as if you were the owner.',
+    ai: 'Only in understanding what you type. The sums are done by the system with fixed rules, not by the AI, so the number always adds up.', need: 'Nothing else: your WhatsApp.' },
+  { id: 'ready', g: 'dia', tag: 're', only: ['taller'], kind: 'play', chat: 'cliente',
+    t: 'Asks for approval with a photo and tells you when the car is ready',
+    d: 'The customer sees the photo of the problem, approves by message and knows when to pick up their car. No more "is it done yet?" calls.',
+    ai: 'Not needed here: these are messages with the photo the mechanic takes and a reply to approve.', need: 'A phone in the shop and your price list.',
+    s: b => [['sys', 'The mechanic inspected the Camry for Luis'], ['in', 'Hi, Luis. We checked your Camry: the front brake pads are almost worn out. 📷 [photo]\nReplacing them costs $180. Do you approve?'], ['log', 'Sent the photo and the price before doing the work'], ['out', 'Yes, go ahead'], ['log', 'Saved the approval in writing'], ['sys', '3:40 PM'], ['in', 'Your Camry is ready ✅ Total: $180. You can pay here: [link] or when you pick it up. We close at 6:00 PM.'], ['log', 'Notified them as soon as the mechanic marked it ready']] },
+  { id: 'stock', g: 'dia', tag: 're', only: STOCK, kind: 'play', chat: 'dueno',
+    t: 'Warns you before you run out of supplies',
+    d: 'Keeps count of what you use or sell and warns you in time, with the order ready for your supplier.',
+    ai: 'Not needed here: it is a count with a minimum that you set.', need: 'Your product list with the minimum quantity of each.',
+    s: b => [['sys', 'Tuesday, 6:00 PM'], ['in', `Heads up: only 2 ${b.stock[0]} and 1 ${b.stock[1]} left. At the rate you use them each week, they run out Thursday.\nWant me to put together the order for ${b.stock[2]}?`], ['log', 'Compared what is left with your minimum'], ['out', 'Yes, the usual'], ['in', `Order ready: 6 ${b.stock[0]} and 4 ${b.stock[1]}. I will leave it for you to send with one tap.`], ['log', 'Put together the order with the usual quantities']] },
+  { id: 'route', g: 'dia', tag: 're', only: ['detailing', 'limpieza', 'jardineria'], kind: 'play', chat: 'dueno',
+    t: 'Plans the day\'s route and notifies customers when you are on the way',
+    d: 'Orders the jobs so you drive less and tells each customer when you are about to arrive.',
+    ai: 'Not needed here: it is the schedule with a map. Regular software.', need: 'Your schedule with each customer address.',
+    s: b => [['sys', 'Night before, 8:00 PM'], ['in', 'Your route for tomorrow, ordered so you drive less:\n1. 9:00 AM · Ana · Irving · Full detail\n2. 1:00 PM · Luis · Las Colinas · Full interior\n3. 4:00 PM · Carla · Grand Prairie · Exterior wash'], ['log', 'Ordered the jobs by distance'], ['sys', 'Tomorrow, 8:35 AM · message to Ana'], ['in', 'Hi, Ana. Marcos is on the way and will arrive in about 20 minutes 🚗'], ['log', 'Let the customer know when you left']] },
+  { id: 'attend', g: 'dia', tag: 're', only: ['academia'], kind: 'play', chat: 'dueno',
+    t: 'Takes attendance from your phone',
+    d: 'The coach marks who showed up and the parents of those who were absent get a message.',
+    ai: 'Not needed here: it is a list and an automatic message.', need: 'Your student list by group.',
+    s: b => [['sys', 'Practice 5:00 PM · group of ages 8 to 10'], ['out', 'Diego and Sofía were absent'], ['in', 'Noted: 20 of 22. I will message their parents.'], ['log', 'Saved the day\'s attendance'], ['sys', 'Message to Diego\'s mom'], ['in', 'Hi. Diego did not make it to practice today. Is everything okay? 🙂'], ['log', 'Notified the families of those who were absent']] },
+  { id: 'group', g: 'dia', tag: 'mx', only: ['academia'], kind: 'play', chat: 'dueno',
+    t: 'Notices to all families in one message',
+    d: 'Rain cancellation, schedule change or tournament: you say it in one sentence and it reaches every family.',
+    ai: 'The AI writes the notice from what you say. You approve it and the system sends it.', need: 'The families phone numbers.',
+    s: b => [['out', 'Cancel practice today because of rain and let the families know'], ['in', 'Here is the notice:\n\n"Hi, families ⚽ Because of the rain, there is no practice today. See you Thursday at the usual time. Thank you!"\n\nShould I send it to all 64 families?'], ['log', 'The AI wrote the notice'], ['out', 'Yes'], ['sys', 'Sent to 64 families'], ['log', 'Sent it only after your approval'], ['log', 'Tells you who has not read it']] },
+  { id: 'team', g: 'dia', tag: 're', only: CREW, kind: 'play', chat: 'dueno',
+    t: 'Assigns jobs to your team',
+    d: 'Each person on the team receives their jobs for the day. When they finish, they report it and the customer gets their receipt.',
+    ai: 'Not needed here: it is the schedule split by person.', need: 'Your schedule and your team phone numbers.',
+    s: b => [['sys', 'Message to José (team) · 7:30 AM'], ['in', 'Good morning, José. Today you have:\n1. 9:00 AM · María G. · Full service · Oak Cliff\n2. 3:00 PM · Pedro R. · Home visit · Irving'], ['log', 'Split up the day\'s jobs'], ['out', 'Finished María\'s'], ['log', 'Let María know the job is done'], ['log', 'Sent the receipt and added it to the books']] },
+
+  /* que vuelvan */
+  { id: 'reviews', g: 'volver', tag: 're', kind: 'play', chat: 'cliente',
+    t: 'Asks for Google reviews after every service',
+    d: 'Each customer gets a message with the direct link to leave their review. More reviews, more customers who find you.',
+    ai: 'Not needed here: it is a scheduled message. It is sent to everyone equally, because Google does not allow asking only the happy ones.', need: 'Your Google business profile.',
+    s: b => [['sys', 'One hour after the service'], ['in', `Thanks for coming in, ${b.client}. If you liked it, would you leave us a Google review? It takes 30 seconds: [link]`], ['log', 'Sent the direct link to your Google profile'], ['out', 'Sure! I just left it ⭐'], ['log', 'It is asked of every customer equally']] },
+  { id: 'reply', g: 'volver', tag: 'ia', kind: 'play', chat: 'dueno',
+    t: 'Helps you reply to reviews',
+    d: 'When a review comes in, it suggests a kind, professional reply. You decide whether to post it.',
+    ai: 'The AI writes the reply. Nothing is posted without your approval.', need: 'Your Google business profile.',
+    s: b => [['sys', 'New Google review'], ['in', `You got this review:\n${b.review[0]}\n\nI suggest replying:\n"${b.review[1]}"\n\nShould I post it?`], ['log', 'The AI wrote a reply'], ['out', 'Yes, post it'], ['in', 'Posted ✅'], ['log', 'Posted it only after your approval']] },
+  { id: 'keep', g: 'volver', kind: 'play', chat: 'cliente', fromBiz: 'keep',
+    ai: 'Not needed here: these are dates and counts with fixed rules.', need: 'Your customer list with their visits or dates.' },
+
+  /* dueño */
+  { id: 'summary', g: 'dueno', tag: 're', kind: 'play', chat: 'dueno',
+    t: 'Sends you the daily summary',
+    d: 'Every night you get one message with what came in, what went out and what is coming tomorrow.',
+    ai: 'Not needed here: the numbers come from your records with fixed rules.', need: 'That sales and the schedule are logged (for example, with the WhatsApp books).',
+    s: b => [['sys', 'Today, 9:00 PM'], ['in', b.summary], ['log', 'Put sales, expenses and schedule into a single message'], ['out', '👍'], ['log', 'Sends itself every night']] },
+  { id: 'ask', g: 'dueno', tag: 'mx', kind: 'play', chat: 'dueno',
+    t: 'Ask your numbers in your own words',
+    d: 'You ask it like you would ask a person and it answers with your own data. No spreadsheets.',
+    ai: 'The AI understands the question and looks it up in your data. The math is done by the system, not the AI.', need: 'Your sales and your schedule logged.',
+    s: b => [['out', b.nums[0][0]], ['in', b.nums[0][1]], ['log', 'Looked through this month\'s sales'], ['out', b.nums[1][0]], ['in', b.nums[1][1]], ['log', 'Answered with your data, not an internet average']] },
+  { id: 'books', g: 'dueno', tag: 'mx', kind: 'play', chat: 'dueno',
+    t: 'Sorts your expenses for the accountant',
+    d: 'You send a photo of the receipt and it gets logged and sorted by category. At the end of the year you hand it to your accountant.',
+    ai: 'The AI reads the receipt and suggests the category. The sums follow fixed rules. It does not replace your accountant: it makes the work easier.', need: 'Nothing else: your WhatsApp and photos of your receipts.',
+    s: b => [['out', b.expense[0]], ['log', 'The AI read the amount and type of expense from the receipt'], ['in', b.expense[1]], ['log', 'Saved it with the photo of the receipt'], ['out', 'Send the monthly summary to my accountant'], ['in', 'Done. I sent the November summary with all the receipts.'], ['log', 'Sent the summary only when you asked']] }
+];
+/* Cada automatización se muestra con la pantalla que de verdad tendría */
+const SCREEN_OF = { leads: 'leads', posts: 'posts', react: 'react', deposit: 'deposit', wait: 'wait', enroll: 'enroll', receipt: 'receipt',
+  payroll: 'payroll', stock: 'stock', route: 'route', attend: 'attend', team: 'team', reviews: 'reviews', reply: 'reply', summary: 'summary', books: 'books' };
+ITEMS.forEach(i => { if (SCREEN_OF[i.id]) { i.kind = 'screen'; i.screen = SCREEN_OF[i.id]; } });
+const itemsFor = id => ITEMS.filter(i => !i.only || i.only.includes(id)).map(i => i.fromBiz ? {...i, ...BIZ[id][i.fromBiz]} : i);
+
+let bizId = BIZ[P.get('n')] ? P.get('n') : 'detailing';
+let itemId = P.get('d') || 'bot';
+let uses = new Set((P.get('u') || '').split(',').filter(k => TOOLS[k] && BIZ[bizId].tools.includes(k)));
+let RUN = 0, st = {}, busy = false;
+const cur = () => itemsFor(bizId).find(i => i.id === itemId) || itemsFor(bizId).find(i => i.id === 'bot');
+/* ¿Lo trae algo que el dueño ya usa? Devuelve el programa o null */
+const hasIt = i => { for (const k of uses) if (TOOLS[k].has.includes(i.id)) return TOOLS[k]; return null; };
+/* Lo que ya suele tener va al final de cada área */
+const ordered = list => list.filter(i => !hasIt(i)).concat(list.filter(hasIt));
+
+/* ---------- Paso 1: negocio (y lo que ya usa) ---------- */
+const interactive = i => ['bot', 'fin', 'rec'].includes(i.kind) || (i.kind === 'screen' && !!SCR[i.screen].on);
+function renderBiz(){
+  $('#biz').innerHTML = ORDER.map(id => `<button type="button" data-b="${id}" aria-pressed="${id === bizId}">${esc(BIZ[id].label)}</button>`).join('');
+}
+function renderUses(){
+  const b = BIZ[bizId];
+  $('#uses').innerHTML = `<button type="button" data-u="" aria-pressed="${!uses.size}" title="WhatsApp, notebook and memory">Nothing yet</button>` +
+    b.tools.map(k => `<button type="button" data-u="${k}" aria-pressed="${uses.has(k)}" title="${esc(TOOLS[k].ej)}">${esc(TOOLS[k].l)}</button>`).join('');
+}
+/* ---------- Paso 2: grupos y, dentro del elegido, sus automatizaciones ---------- */
+function renderAreas(){
+  const b = BIZ[bizId], list = itemsFor(bizId), it = cur(), k = list.filter(hasIt).length;
+  $('#count').textContent = k
+    ? `${list.length} things that can be automated in ${b.en}. ${k} ${k === 1 ? 'usually comes' : 'usually come'} with what you already use.`
+    : `${list.length} things that can be automated in ${b.en}.`;
+  const gsel = GROUPS.find(gr => gr[0] === it.g);
+  const items = ordered(list.filter(i => i.g === it.g)).map(i => { const h = hasIt(i);
+    return `<button type="button" class="i-btn ${h ? 'has' : ''}" data-i="${i.id}" aria-pressed="${i.id === it.id}">${esc(i.t)}${interactive(i) && !h ? '<span class="try">Try it</span>' : ''}${h ? `<span class="have">Usually included in ${esc(h.s)}</span>` : ''}</button>`; }).join('');
+  $('#areas').innerHTML = `<div class="chipset grp-chips" role="group" aria-label="Areas of the business">` + GROUPS.map(gr => {
+    const n = list.filter(i => i.g === gr[0]).length; if (!n) return '';
+    return `<button type="button" class="g-btn" data-a="${gr[0]}" aria-pressed="${gr[0] === it.g}">${esc(groupName(gr))}<small>${n}</small></button>`;
+  }).join('') + `</div><div class="g-items" role="group" aria-label="${esc(groupName(gsel))}">${items}</div>`;
+}
+/* ---------- Anillo 3D: automatizaciones del negocio elegido (decorativo) ---------- */
+/* 6 paneles cada 60°, siempre de frente, con alturas alternas para que ninguno choque */
+const PHONE = matchMedia('(max-width: 0px)');
+function renderRing(){
+  const RING_N = PHONE.matches ? 4 : 6;
+  const list = itemsFor(bizId), it = cur(), pick = [it];
+  GROUPS.forEach(g => { const x = list.find(i => i.g === g[0] && !pick.includes(i)); if (x) pick.push(x); });
+  list.forEach(i => { if (pick.length < RING_N && !pick.includes(i)) pick.push(i); });
+  $('#ring').innerHTML = pick.slice(0, RING_N).map((i, n) => {
+    const a = n * 360 / RING_N, y = n % 2 ? 30 : -30, dl = (-a / 360 * 46).toFixed(2);
+    return `<div class="pan ${i.id === it.id ? 'on' : ''}" style="--y:${y};transform:rotateY(${a}deg) translateZ(var(--rr)) rotateY(${-a}deg)"><div class="bb"><div class="f" style="animation-delay:${dl}s"><span class="ic" style="background:${GRADS[n % GRADS.length]}"></span><span class="tt"><b>${esc(i.t)}</b><small>${TAG[i.tag] || 'With your data'}</small></span></div></div></div>`;
+  }).join('');
+}
+/* ---------- Franja de detalle: qué es, dónde está la IA, qué se necesita ---------- */
+function renderCards(){
+  renderRing();
+  const it = cur(), h = hasIt(it);
+  $('#dBody').innerHTML = `<div class="d-head"><p class="kick">${esc(groupName(GROUPS.find(g => g[0] === it.g)))}</p><h2 id="dTitle">${esc(it.t)}</h2><p>${esc(it.d)}</p>
+    <button type="button" class="again" data-again="1">Watch from the start</button></div>
+    <div class="ai"><b>Where the AI is</b><span class="tg ${it.tag}">${TAG[it.tag]}</span><p>${esc(it.ai)}</p><p>What you need: ${esc(it.need)}</p>
+    ${h ? `<p class="have-note">This usually comes with ${esc(h.s)}. If yours already does it, you don't pay twice: we work with what you already have.</p>` : ''}</div>`;
+}
+/* En celular (columna) se muestra el teléfono al elegir; en computadora todo está a la vista */
+const NARROW = matchMedia('(max-width: 0px)'); /* columna desactivada: siempre se escala el escenario */
+function reveal(el){
+  if (!el || !NARROW.matches) return;
+  if (EMBED && parent !== window) parent.postMessage({type: 'asistentes-scroll', y: el.getBoundingClientRect().top + scrollY}, '*');
+  else { const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * .5) el.scrollIntoView({behavior: REDUCED ? 'auto' : 'smooth', block: 'start'}); }
+}
+function choose(id){ itemId = id; renderAreas(); renderCards(); start(); }
+$('#biz').addEventListener('click', e => {
+  const x = e.target.closest('[data-b]'); if (!x) return;
+  const g = cur().g; bizId = x.dataset.b;
+  uses = new Set([...uses].filter(k => BIZ[bizId].tools.includes(k)));
+  const list = itemsFor(bizId), same = list.find(i => i.id === itemId) || list.find(i => i.g === g) || list[0];
+  renderBiz(); renderUses(); choose(same.id);
+});
+$('#uses').addEventListener('click', e => {
+  const x = e.target.closest('[data-u]'); if (!x) return;
+  const k = x.dataset.u;
+  if (!k) uses.clear(); else if (uses.has(k)) uses.delete(k); else uses.add(k);
+  renderUses();
+  /* Si lo abierto ya lo trae su programa, abre lo primero que sí le sumamos */
+  const it = cur();
+  if (hasIt(it)) { const alt = ordered(itemsFor(bizId).filter(i => i.g === it.g))[0]; if (alt.id !== it.id) return choose(alt.id); }
+  renderAreas(); renderCards(); renderSide();
+});
+$('#areas').addEventListener('click', e => {
+  const a = e.target.closest('[data-a]'), i = e.target.closest('[data-i]');
+  if (i) { if (i.dataset.i === itemId) start(); else choose(i.dataset.i); return reveal($('#device')); }
+  if (a) { if (a.dataset.a === cur().g) return; choose(ordered(itemsFor(bizId).filter(x => x.g === a.dataset.a))[0].id); reveal($('#device')); }
+});
+$('#detail').addEventListener('click', e => { if (e.target.closest('[data-again]')) { start(); reveal($('#device')); } });
+$('#replay').addEventListener('click', () => start());
+
+
+/* ---------- chat ---------- */
+const wait = ms => new Promise(r => setTimeout(r, REDUCED ? 0 : ms));
+function add(cls, text){ const el = document.createElement('div'); el.className = 'm ' + cls; el.textContent = text; $('#chat').appendChild(el); $('#chat').scrollTop = 1e6; return el; }
+async function say(lines, run){
+  for (const line of lines){
+    const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>'; t.setAttribute('aria-hidden', 'true');
+    $('#chat').appendChild(t); $('#chat').scrollTop = 1e6;
+    await wait(Math.min(1300, 450 + line.length * 7));
+    t.remove(); if (run !== RUN) return false;
+    if (line.startsWith('§')) add('sys', line.slice(1)); else add('in', line);
+    await wait(180);
+  }
+  return true;
+}
+function chips(list, onPick){
+  const box = $('#chips'); box.innerHTML = '';
+  list.forEach(([label, data]) => { const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = label; btn.onclick = () => onPick(label, data); box.appendChild(btn); });
+}
+function log(text, warn){ st.log.push({text, warn, fresh: true}); }
+function renderLog(){ return ''; } /* el registro se muestra en la tarjeta "Lo que hizo, sin ti" */
+function renderDone(){
+  const last = st.log.slice(-4);
+  $('#done').innerHTML = last.length
+    ? last.map(l => `<li class="${l.warn ? 'warn' : ''} ${l.fresh ? 'new' : ''}"><span class="ck" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span>${esc(l.text)}</span></li>`).join('')
+    : '<li class="wait"><span class="ck" aria-hidden="true"></span><span>Watch the simulation…</span></li><li class="wait"><span class="ck" aria-hidden="true"></span><span>Each step gets checked off here</span></li>';
+  st.log.forEach(l => l.fresh = false);
+}
+
+/* ---------- motor de conversaciones con botones ---------- */
+async function go(flow, id, run){
+  if (run !== RUN) return;
+  if (id === '__reset') return start();
+  const n = flow[id];
+  n.fx && n.fx();
+  $('#chips').innerHTML = '';
+  const ok = await say(typeof n.say === 'function' ? n.say() : n.say, run);
+  if (!ok) return;
+  (typeof n.log === 'function' ? n.log() : n.log || []).forEach(l => Array.isArray(l) ? log(l[0], l[1]) : log(l));
+  renderSide();
+  const c = typeof n.chips === 'function' ? n.chips() : n.chips;
+  chips(c, (label, next) => {
+    add('out', label);
+    if (next.startsWith('slot:')) { st.slot = next.slice(5); next = 'nombre'; }
+    else if (next.startsWith('n:')) { st.name = next.slice(2); next = 'confirma'; }
+    go(flow, next, run);
+  });
+}
+
+/* Ejemplo que se reproduce solo */
+async function play(item, b, run){
+  for (const [k, txt] of item.s(b)){
+    if (run !== RUN) return;
+    if (k === 'log' || k === 'logw') { log(txt, k === 'logw'); renderSide(); await wait(350); continue; }
+    if (k === 'sys') { await wait(350); if (run !== RUN) return; add('sys', txt); continue; }
+    if (k === 'out') { await wait(700); if (run !== RUN) return; add('out', txt); await wait(250); continue; }
+    if (!(await say([txt], run))) return;
+  }
+  if (run !== RUN) return;
+  renderSide();
+  chips([['Watch again', 'r']], () => start());
+}
+
+/* Asistente de mensajes */
+function botFlow(b){
+  const B = b.book, list = b.services.map(([s, p]) => `• ${s}: ${p ? money(p) : 'free'}`).join('\n');
+  return {
+    start: { say: [`Hi! 👋 I am the assistant for ${b.name}. How can I help?`],
+      chips: [['How much does it cost?', 'precios'], [b.bookQ, 'agenda'], [b.extra[0], 'extra'], ['I want to talk to someone', 'humano']] },
+    precios: { say: [`Here are our prices:\n${list}`, `Want me to set up your ${B}?`],
+      log: ['Replied with the business price list'],
+      chips: [['Yes, book it', 'agenda'], ['Where are you located?', 'ubic'], ['I was just asking', 'fin']] },
+    agenda: { say: () => [`${b.pickup ? 'We can have it ready at these times:' : 'I checked the schedule. I have these open:'}\n${st.free.map(s => '• ' + s).join('\n')}`, 'Which one works better for you?'],
+      log: ['Checked the schedule in real time'],
+      chips: () => st.free.map(s => [s, 'slot:' + s]).concat([['None of these work for me', 'humano']]) },
+    nombre: { say: ['Perfect. What name should I put it under?'], chips: [['Carlos', 'n:Carlos'], ['María', 'n:María']] },
+    confirma: { fx: () => { st.free = st.free.filter(s => s !== st.slot); st.mine = st.slot; },
+      say: () => [b.pickup ? `Done, ${st.name} ✅\nYour pickup order is set for ${st.slot}.\nTell me here what you would like and I will pass it to the kitchen.` : `Done, ${st.name} ✅\nYour ${B}: ${st.slot}.\nI will send you a reminder beforehand so it does not slip your mind.`],
+      log: () => b.pickup ? [`Held the ${st.slot} order under ${st.name}`, 'Left it ready to pass to the kitchen'] : [`Booked ${st.slot} under ${st.name}`, 'Scheduled the reminder', `Let ${b.owner} know`],
+      chips: [['Thanks!', 'fin'], ['I want to talk to someone', 'humano']] },
+    extra: { say: [b.extra[1]], log: ['Answered a frequently asked question'], chips: [['I want to book', 'agenda'], ['How much does it cost?', 'precios']] },
+    ubic: { say: [`Where to find us: ${b.place}. Hours: ${b.hours}.`], log: ['Answered location and hours'], chips: [['I want to book', 'agenda'], ['Thanks', 'fin']] },
+    humano: { say: [`Of course. I will let ${b.owner} know and they will message you in a few minutes.`],
+      log: [[`Handed the conversation to ${b.owner}, with everything discussed`, true], ['Stopped replying in this chat so it does not get in the way', true]],
+      chips: [['Start over', '__reset']] },
+    fin: { say: ['You are welcome! We are here for whatever you need.'], chips: [['Start over', '__reset']] }
+  };
+}
+function sideBot(b){
+  const rows = b.taken.map(([h, w]) => ({h, w, k: ''}))
+    .concat(b.slots.map(h => ({h, w: st.mine === h ? `${st.name} · new ${b.book}` : '', k: st.mine === h ? 'mine' : (st.free.includes(h) ? 'free' : '')})));
+  return `<div class="panel"><h4>${b.pickup ? 'Pickup orders' : 'Schedule'}</h4><div class="agenda">${rows.map(r => `<div class="slot ${r.k}"><b>${esc(r.h)}</b><span>${esc(r.w)}</span></div>`).join('')}</div></div>` + renderLog();
+}
+
+/* Cuentas por WhatsApp */
+function startFin(b, run){
+  st.led = b.seed.map(([h, c, m, a, t]) => ({h, c, m, a, t, exp: false}));
+  st.debts = (b.debts || []).map(d => [...d]);
+  $('#bar').hidden = false;
+  $('#inp').placeholder = 'E.g.: ' + b.finChips[0];
+  $('#chips').classList.add('row');
+  say(['Hi. Text me what you collect or spend, the way you would tell a person. I keep the books.', `Example: "${b.finChips[0]}". You can also tap a suggestion.`], run);
+  chips(b.finChips.map(c => [c, c]), label => finSend(label));
+}
+function totals(){
+  const inc = st.led.filter(x => !x.exp), exp = st.led.filter(x => x.exp);
+  const v = inc.reduce((s, x) => s + x.a, 0), t = inc.reduce((s, x) => s + (x.t || 0), 0), g = exp.reduce((s, x) => s + x.a, 0);
+  const ef = inc.filter(x => x.m === 'Cash').reduce((s, x) => s + x.a + (x.t || 0), 0) - exp.filter(x => x.m === 'Cash').reduce((s, x) => s + x.a, 0);
+  return {v, t, g, q: v + t - g, n: inc.length, ef};
+}
+function finReply(raw){
+  const b = BIZ[bizId], t = norm(raw), T = totals();
+  if (/\b(undo|delete|remove|erase|oops|my bad|mistake)\b/.test(t)) { const x = st.led.pop(); return x ? `Done, I removed "${x.c} ${money(x.a)}".` : 'There is nothing to remove.'; }
+  if (/\b(owe|owes|owed|pending|overdue|late|unpaid|outstanding)\b/.test(t)) {
+    if (!st.debts.length) return 'Nobody owes you. Everything is up to date ✅';
+    log('Checked who has pending payments');
+    return `You are owed ${money(st.debts.reduce((s, d) => s + d[1], 0))}:\n` + st.debts.map(d => `• ${d[0]}: ${money(d[1])} (was due ${d[2]})`).join('\n') + '\nWant me to send them a friendly reminder?';
+  }
+  if (/week/.test(t)) {
+  const w = b.week.concat([['Today', T.v + T.t, T.g]]), v = w.reduce((s, x) => s + x[1], 0), g = w.reduce((s, x) => s + x[2], 0), best = w.reduce((a, x) => x[1] > a[1] ? x : a);
+    log('Put together the weekly summary');
+    return `This week:\nCollected: ${money(v)}\nExpenses: ${money(g)}\nYou keep: ${money(v - g)}\nYour best day: ${best[0]} (${money(best[1])}).`;
+  }
+  if (!/\d/.test(t) && /(how much|total|so far|summary|how am i|closing|register|drawer)/.test(t)) {
+    log('Calculated the daily summary');
+    return `So far today:\n${T.n} ${T.n === 1 ? b.unit[0] : b.unit[1]} · ${money(T.v)}${T.t ? `\nTips: ${money(T.t)}` : ''}\nExpenses: ${money(T.g)}\nYou keep: ${money(T.q)}\n\nCash that should be in the register: ${money(T.ef)}.`;
+  }
+  let tip = 0;
+  const s = t.replace(/(?:\+|\band\b|\bwith\b)?\s*\btips?\b\s*(?:of)?\s*\$?\s*(\d+(?:[.,]\d+)?)/, (m, a) => { tip = +a.replace(',', '.'); return ' '; })
+             .replace(/\$?\s*(\d+(?:[.,]\d+)?)\s*(?:in\s+)?\btips?\b/, (m, a) => { tip = +a.replace(',', '.'); return ' '; });
+  const method = /cash ?app/.test(s) ? 'Cash App' : /venmo/.test(s) ? 'Venmo' : /zelle/.test(s) ? 'Zelle' : /(card|debit|credit)/.test(s) ? 'Card' : /\bcash\b/.test(s) ? 'Cash' : '';
+  const exp = /\b(spent|spend|paid|pay|bought|buy|rent|gas|gasoline)\b/.test(s) && !/\b(paid me|they paid|got paid|was paid|pay me|paid us)\b/.test(s);
+  const m = s.match(/\$?\s*(\d+(?:[.,]\d{1,2})?)/);
+  let amt = m ? +m[1].replace(',', '.') : 0;
+  const clean = x => x.replace(/\$?\s*\d+(?:[.,]\d+)?/g, ' ').replace(/cash ?app|venmo|zelle|card|debit|credit|cash|\btips?\b/g, ' ')
+                      .replace(/\b(collected|charged|got|they|me|paid|spent|spend|bought|on|in|of|the|for|to|a|an|and|with|today|my)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  let concept = clean(s), svc = null;
+  b.services.forEach(([n, p]) => { if (s.includes(norm(n)) && (!svc || n.length > svc[0].length)) svc = [n, p]; });
+  if (!amt && svc && !exp) amt = svc[1];
+  if (!amt) return 'I could not find the amount 🤔 Try it like this: "' + b.finChips[0] + '" or "spent 20 on supplies".';
+  if (amt > 100000) return 'That amount looks very high. Can you double-check it?';
+  concept = svc && !exp ? svc[0] : concept ? concept.charAt(0).toUpperCase() + concept.slice(1) : (exp ? 'Expense' : 'Sale');
+  let paid = '';
+  if (!exp && st.debts.length) { const i = st.debts.findIndex(d => s.includes(norm(d[0]))); if (i > -1) { paid = st.debts[i][0]; st.debts.splice(i, 1); if (/monthly/.test(s)) concept = `${paid}'s monthly fee`; } }
+  const e = {h: now12(), c: concept.slice(0, 40), m: method || (exp ? 'Cash' : 'Not specified'), a: amt, t: exp ? 0 : tip, exp, fresh: true};
+  st.led.push(e);
+  const N = totals();
+  if (exp) { log(`Logged an expense: ${e.c} ${money(amt)}`); return `Logged the expense: ${e.c}, ${money(amt)}.\nAfter expenses you have ${money(N.q)} left today.`; }
+  log(`Logged ${e.c} ${money(amt)}${tip ? ' + tip ' + money(tip) : ''} (${e.m})`);
+  if (paid) log(`Removed ${paid} from pending payments`);
+  return `Logged ✅ ${e.c}: ${money(amt)}${tip ? ` + ${money(tip)} tip` : ''} · ${e.m}.` +
+    (paid ? `\n${paid} no longer shows as pending.` : '') +
+    `\nSo far today you have ${money(N.v)} across ${N.n} ${N.n === 1 ? b.unit[0] : b.unit[1]}.` +
+    (method ? '' : '\n(Next time tell me if it was cash, card or Zelle and I will separate it.)');
+}
+async function finSend(text){
+  if (busy || !text.trim()) return; busy = true;
+  const run = RUN;
+  add('out', text);
+  const r = finReply(text);
+  await say([r], run);
+  busy = false;
+  if (run === RUN) renderSide(true);
+}
+$('#bar').addEventListener('submit', e => { e.preventDefault(); const v = $('#inp').value; $('#inp').value = ''; finSend(v); });
+function sideFin(b, bump){
+  const T = totals(), up = bump ? 'up' : '';
+  const rows = st.led.slice().reverse().map(x => `<tr class="${x.exp ? 'neg' : ''} ${x.fresh ? 'new' : ''}"><td>${esc(x.h)}</td><td>${esc(x.c)}</td><td>${esc(x.m)}</td><td class="n">${x.exp ? '−' : ''}${money(x.a)}${x.t ? `<br><small>+${money(x.t)} tip</small>` : ''}</td></tr>`).join('');
+  st.led.forEach(x => x.fresh = false);
+  const debts = b.debts ? `<div class="panel"><h4>Pending payments</h4><ul class="log">${st.debts.length ? st.debts.map(d => `<li class="warn">${esc(d[0])}: ${money(d[1])}, was due ${esc(d[2])}</li>`).join('') : '<li>All paid up</li>'}</ul></div>` : '';
+  return `<div class="tiles"><div class="tile"><small>Collected today</small><b class="${up}">${money(T.v)}</b></div><div class="tile"><small>Tips</small><b class="${up}">${money(T.t)}</b></div><div class="tile"><small>Expenses</small><b class="${up}">${money(T.g)}</b></div><div class="tile k"><small>You keep</small><b class="${up}">${money(T.q)}</b></div></div>
+    ${debts}
+    <div class="panel"><h4>Today's activity</h4><table><thead><tr><th>Time</th><th>What</th><th>How</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* Recordatorios */
+function recFlow(b){
+  if (b.reminder === 'cobro') return {
+    start: { fx: () => st.status = ['Due soon', 'warn'], say: ['§Monday, 9:00 AM', `Hi, Mrs. Pérez 👋 A reminder that Mateo's December monthly fee (${money(b.services[0][1])}) is due this Friday.`, 'You can pay by Zelle or in cash at the field.'],
+      log: ['Sent the reminder 4 days before it is due'],
+      chips: [['I already paid', 'pague'], ['I will pay Friday', 'viernes'], ['Can I pay in two parts?', 'humano']] },
+    pague: { fx: () => st.status = ['Paid', 'ok'], say: ['Thank you! As soon as the coach sees it, I will confirm here.', '§Monday, 11:20 AM', 'Payment received ✅ Mateo is paid up through December 31.'],
+      log: ['Flagged the payment for the coach to review', 'The coach confirmed it with one tap', 'Sent the receipt to the mom'],
+      chips: [['Thanks', 'fin']] },
+    viernes: { fx: () => st.status = ['Reminder scheduled', 'warn'], say: ['Perfect. If the payment does not show up on Friday, I will message you again in the morning.'],
+      log: ['Scheduled another reminder for Friday', 'Did not notify the coach: not needed yet'],
+      chips: [['Start over', '__reset']] },
+    humano: { fx: () => st.status = ['Coach reviewing', 'warn'], say: [`${b.owner} will decide that directly. I already passed along your message and you will hear back today.`],
+      log: [[`Handed the case to ${b.owner}: payment arrangements are decided by a person`, true]],
+      chips: [['Start over', '__reset']] },
+    fin: { say: ['You are welcome! See you at the field ⚽'], chips: [['Start over', '__reset']] }
+  };
+  const svc = b.services[0][0], hora = b.slots[1];
+  return {
+    start: { fx: () => { st.status = ['Scheduled', '']; st.when = hora; }, say: ['§Yesterday, 6:10 PM', dot(`Hi, ${b.client} 👋 Confirming your appointment at ${b.name}: ${svc}, at ${hora}`), '§Today, 10:00 AM', dot(`Reminder: your appointment is today at ${hora}`) + ' See you then?'],
+      log: ['Sent the confirmation when it was booked', 'Sent the reminder the same day'],
+      chips: [['Yes, I will be there', 'si'], ['I need to change the time', 'cambiar'], ['I cannot make it', 'no']] },
+    si: { fx: () => st.status = ['Confirmed', 'ok'], say: ['Perfect! We will see you then.'], log: ['Marked the appointment as confirmed'], chips: [['(A few hours pass…)', 'resena']] },
+    cambiar: { say: ['No problem. I have these open:\n• ' + b.slots[2] + '\n• tomorrow at the same time'], chips: [[b.slots[2], 'cambiado'], ['Tomorrow', 'cambiado2']] },
+    cambiado: { fx: () => { st.status = ['Changed', 'ok']; st.when = b.slots[2]; }, say: [`Done, I moved you to ${b.slots[2]} ✅`],
+      log: [`Moved the appointment to ${b.slots[2]}`, `Freed up the ${hora} spot for another customer`, `Let ${b.owner} know`], chips: [['(A few hours pass…)', 'resena']] },
+    cambiado2: { fx: () => { st.status = ['Changed', 'ok']; st.when = 'tomorrow, ' + hora; }, say: ['Done, I moved you to tomorrow at the same time ✅'],
+      log: ['Moved the appointment to tomorrow', `Freed up today's ${hora} spot`, `Let ${b.owner} know`], chips: [['(A few hours pass…)', 'resena']] },
+    no: { fx: () => st.status = ['Canceled', 'warn'], say: ['Thanks for letting us know. Want me to book another day?'], log: [[`Let ${b.owner} know: the ${hora} spot is now free`, true]],
+      chips: [['Yes, another day', 'cambiado2'], ['No, thank you', 'fin']] },
+    resena: { say: ['§Later today', `Thanks for coming in, ${b.client}. If you liked the service, would you leave us a Google review? It takes 30 seconds.`], log: ['Asked for a review after the service'],
+      chips: [['Leave a review ⭐', 'gracias'], ['Not now', 'fin']] },
+    gracias: { say: ['Thank you so much! 🙌'], log: ['The customer opened the review link'], chips: [['Start over', '__reset']] },
+    fin: { say: ['You are welcome! We are here.'], chips: [['Start over', '__reset']] }
+  };
+}
+function sideRec(b){
+  const s = st.status || ['', ''];
+  const what = b.reminder === 'cobro' ? `Mateo's monthly fee · ${money(b.services[0][1])}` : `${b.client} · ${b.services[0][0]} · ${st.when || ''}`;
+  return `<div class="panel"><h4>${b.reminder === 'cobro' ? 'Payment' : 'Appointment'}</h4><p style="margin:0 0 6px">${esc(what)}</p><span class="status ${s[1]}">${esc(s[0])}</span></div>` + renderLog();
+}
+
+/* =========================================================
+   PANTALLAS (no todo es un chat)
+   frame: phone | laptop · view(b, s) → HTML · on: acciones de botones · auto: pasos que se animan solos
+   Los manejadores llaman log() y pueden devolver más pasos [[ms, fn], ...]
+   ========================================================= */
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const btn = (act, label, o = {}) => `<button type="button" class="s-btn ${o.alt ? 'alt' : ''} ${o.full ? 'full' : ''} ${o.hint ? 'hint' : ''}" data-act="${act}"${o.arg != null ? ` data-arg="${o.arg}"` : ''}>${label}</button>`;
+const SCR = {
+  leads: { frame: 'laptop', head: () => ['Leads from your ads', ''], init: () => ({k: 0}),
+    view: (b, s) => {
+      const lead = `<div class="s-card hot"><b>Laura M. <span class="chip">Instagram</span></b><small>${s.k < 3 ? 'A few seconds ago' : '1 minute ago'}</small>
+        <p style="margin-top:6px">"${esc(s.k >= 2 ? b.ad[2] : b.ad[0])}"</p>${s.k >= 1 ? `<p style="margin-top:6px;color:var(--ink2)">↳ ${esc(s.k >= 3 ? b.ad[3] : b.ad[1])}</p>` : ''}</div>`;
+      const old = (n, t) => `<div class="s-card"><b>${n}</b><small>${t}</small></div>`;
+      const ld = b.ld || ['Booked', 'Ended in a booking'];
+      return `<div class="metric"><div><small>Messages from ads this month</small><b>${34 + 1}</b></div><div><small>Unanswered</small><b>0</b></div><div><small>${ld[1]}</small><b>${21 + (s.k >= 3 ? 1 : 0)}</b></div></div>
+        <div class="kan"><div class="kcol"><h5>New</h5>${s.k === 0 ? lead : ''}${old('Pedro S.', 'Facebook · 2 h ago')}</div>
+        <div class="kcol"><h5>Replied</h5>${s.k === 1 || s.k === 2 ? lead : ''}${old('Mónica R.', 'Instagram · yesterday')}</div>
+        <div class="kcol"><h5>${ld[0]}</h5>${s.k === 3 ? lead : ''}${old('Jorge L.', 'Facebook · yesterday')}</div></div>`;
+    },
+    auto: [[1300, s => { s.k = 1; log('Replied in seconds, even though it was 11:48 PM'); }], [1700, s => { s.k = 2; log('The person replied'); }],
+           [1500, (s, b) => { const ld = (b.ld || ['Booked'])[0]; s.k = 3; log(b.pickup ? `Moved it to "${ld}" and let you know: you confirm availability and price` : `Moved it to "${ld}" and put it on your schedule`); log('Noted which ad it came from: so you know which one brings you customers'); }]] },
+
+  posts: { frame: 'laptop', head: () => ['Posts for the week', ''], init: () => ({st: [0, 0, 0], alt: [0, 0, 0]}),
+    view: (b, s) => {
+      const days = ['Monday', 'Wednesday', 'Friday'], first = s.st.indexOf(0);
+      return `<p class="s-title">I suggest 3 posts. You decide.</p><div class="grid3">${b.posts.map((p, i) => {
+        const txt = s.alt[i] ? 'This Friday only: 10% off if you book by message.' : p.replace(/^[^:]+:\s*/, '');
+        return `<div class="s-card ${s.alt[i] === 1 ? 'pop' : ''}"><div class="ph-img" aria-hidden="true">${b.icon}</div><b>${days[i]} · 6:00 PM</b><p style="margin:4px 0 8px;font-size:.8rem">${esc(txt)}</p>
+          ${s.st[i] ? '<span class="chip ok">Scheduled ✓</span>' : `<div class="s-row">${btn('ok', 'Approve', {arg: i, hint: i === first})}${s.alt[i] ? '' : btn('alt', 'Change', {arg: i, alt: 1})}</div>`}</div>`;
+      }).join('')}</div>${first < 0 ? '<div class="notif">Done: all 3 posts are scheduled. Nothing is posted without your approval.</div>' : ''}`;
+    },
+    on: { ok: (s, i) => { s.st[i] = 1; s.alt[i] = s.alt[i] ? 2 : 0; log(`Scheduled the ${['Monday', 'Wednesday', 'Friday'][i]} post`); },
+          alt: (s, i) => { s.alt[i] = 1; log('The AI rewrote it as a promotion'); } } },
+
+  react: { frame: 'laptop', head: () => ['Customers who have not been back', ''], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const N = [b.quiet[0], 'Mario G.', 'Pedro S.', 'Ana T.', 'Jorge L.', 'Rosa M.'], L = b.ago || ['6 weeks ago', '6 weeks ago', '7 weeks ago', '2 months ago', '2 months ago', '3 months ago'];
+      const st = i => s.ph === 0 ? '<span class="chip">Not contacted</span>' : s.ph === 1 ? '<span class="chip">Sent</span>' :
+        i === 0 || i === 3 ? '<span class="chip ok">Replied ✓</span>' : i < 5 ? '<span class="chip w">Read</span>' : '<span class="chip">Sent</span>';
+      return `<div class="two"><div class="s-card" style="padding:6px"><table><thead><tr><th>Customer</th><th>Last visit</th><th>Status</th></tr></thead><tbody>
+        ${N.map((n, i) => `<tr><td>${esc(n)}</td><td>${L[i]}</td><td>${st(i)}</td></tr>`).join('')}</tbody></table></div>
+        <div style="display:grid;gap:8px"><div class="s-card"><small>This is how it reaches each one, with their name:</small><p style="margin-top:4px">Hi, ${esc(b.quiet[0])} 👋 ${esc(cap(b.quiet[1]))}. ${esc(b.quiet[2])}</p></div>
+        ${s.ph === 0 ? btn('send', 'Send to all 6', {full: 1, hint: 1}) : s.ph === 2 ? '<div class="notif">2 customers already replied. Those who do not reply are not nudged more than once.</div>' : '<span class="chip">Sending…</span>'}</div></div>`;
+    },
+    on: { send: s => { s.ph = 1; log('Found the customers who have gone a while without coming back'); log('Wrote to all 6, each one with their name'); return [[1700, s => { s.ph = 2; log('2 customers replied'); }]]; } } },
+
+  deposit: { frame: 'phone', head: b => [b.name, 'Booking page'], init: () => ({step: 0}),
+    view: (b, s) => {
+      if (s.step === 0) return `<p class="s-title">What service do you want?</p>${b.services.slice(0, 4).map(([n, p], i) => `<button type="button" class="trow ${i === 0 ? 'hint' : ''}" data-act="svc" data-arg="${i}"><span>${esc(n)}</span><b>${money(p)}</b></button>`).join('')}`;
+      const svc = b.services[s.svc];
+      if (s.step === 1) return `<p class="s-title">${esc(svc[0])} · pick a time</p><small>Saturday. You only see open spots.</small>${b.slots.map((h, i) => `<button type="button" class="trow ${i === 0 ? 'hint' : ''}" data-act="slot" data-arg="${i}"><span>${esc(h)}</span><span class="chip ok">Open</span></button>`).join('')}`;
+      if (s.step === 2) return `<p class="s-title">Confirm your booking</p><div class="s-card"><b>${esc(svc[0])}</b><small>Saturday, ${esc(b.slots[s.slot])}</small>
+        <div class="s-row" style="margin-top:8px"><span>Service total</span><b>${money(svc[1])}</b></div><div class="s-row"><span>Deposit today</span><b>${money(b.deposit)}</b></div><small>The deposit is deducted from the total.</small></div>
+        <div class="field"><small>Card</small><span>•••• •••• •••• 4242</span></div>${btn('pay', `Pay ${money(b.deposit)} deposit`, {full: 1, hint: 1})}`;
+      return `<div class="big-ok pop"><b>✓</b><p class="s-title" style="margin-top:8px">All set, ${esc(b.client)}!</p><p>${esc(b.services[s.svc][0])} · Saturday, ${esc(b.slots[s.slot])}</p></div>
+        <div class="s-card"><span class="chip ok">Deposit paid</span> <span class="chip">Reminder scheduled</span></div>`;
+    },
+    on: { svc: (s, i) => { s.svc = +i; s.step = 1; log('The customer picked the service without writing to you'); },
+          slot: (s, i) => { s.slot = +i; s.step = 2; log('Picked the time from the open spots on your schedule'); },
+          pay: s => { s.step = 3; log('Charged the deposit by card'); log('The appointment is on your schedule and the reminder is set'); log('If the customer does not show up, the deposit is handled according to your policy', true); } } },
+
+  wait: { frame: 'phone', head: () => ["Today's schedule", 'Owner view'], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const row = (h, who, chip) => `<div class="trow" style="cursor:default"><span><b>${esc(h)}</b><br><small>${who}</small></span>${chip}</div>`;
+      const target = s.ph === 0 ? row(b.slots[1], 'Kevin M.', '<span class="chip">Confirmed</span>') : s.ph < 3 ? row(b.slots[1], 'Kevin M.', '<span class="chip bad">Canceled</span>') : `<div class="trow hot" style="cursor:default"><span><b>${esc(b.slots[1])}</b><br><small>Pedro S. · from the waitlist</small></span><span class="chip ok">Full again</span></div>`;
+      return b.taken.slice(0, 2).map(([h, w]) => row(h, esc(w), '<span class="chip">Confirmed</span>')).join('') + target +
+        (s.ph >= 2 ? `<div class="s-card pop"><b>Waitlist</b><small>1. Pedro S. ${s.ph === 2 ? '← writing to him…' : '✓ accepted'}<br>2. Mario G.<br>3. Luis R.</small></div>` : '');
+    },
+    auto: [[1300, s => { s.ph = 1; log('Kevin canceled by message'); }], [1300, s => { s.ph = 2; log('Wrote to the first person on the waitlist'); }],
+           [1800, s => { s.ph = 3; log('Pedro accepted and the spot filled up again'); log('You did not have to do anything'); }]] },
+
+  enroll: { frame: 'phone', head: b => [b.name, 'Online enrollment'], init: () => ({step: 0, signed: 0}),
+    view: (b, s) => {
+      if (s.step === 0) return `<p class="s-title">Enroll your child</p>${[['Child name', 'Mateo Pérez'], ['Age', '8 years old'], ['Mom or dad', 'Laura Pérez'], ['Phone', '(214) 555-0147']].map(([l, v]) => `<div class="field"><small>${l}</small><span>${v}</span></div>`).join('')}${btn('next', 'Continue', {full: 1, hint: 1})}`;
+      if (s.step === 1) return `<p class="s-title">Assigned group</p><div class="s-card pop"><b>8 to 10 years old</b><small>Tuesdays and Thursdays, 5:00 PM · 2 spots left</small></div><small>It was assigned automatically, by age.</small>${btn('next', 'Continue', {full: 1, hint: 1})}`;
+      if (s.step === 2) return `<p class="s-title">Medical permission</p><small>I authorize Mateo to take part in practices and, in case of emergency, to receive medical care.</small>
+        <div class="sig">${s.signed ? '<svg viewBox="0 0 300 64" width="100%" height="64" aria-label="Signature"><path class="draw" d="M20 44 C40 10, 55 60, 75 30 S105 20, 120 42 S160 15, 175 38 S215 50, 240 22" fill="none" stroke="#12263a" stroke-width="2.5" stroke-linecap="round"/></svg>' : ''}</div>
+        ${s.signed ? btn('pay', 'Pay enrollment ($40)', {full: 1, hint: 1}) : btn('sign', 'Sign here', {full: 1, hint: 1, alt: 1})}`;
+      return `<div class="big-ok pop"><b>✓</b><p class="s-title" style="margin-top:8px">Mateo starts Tuesday</p><p>He should bring cleats, water and comfortable clothes.</p></div><div class="s-card"><span class="chip ok">Permission signed</span> <span class="chip ok">Enrollment paid</span> <span class="chip">On the coach list</span></div>`;
+    },
+    on: { next: s => { s.step++; log(s.step === 1 ? 'Checked that the details are complete' : 'Assigned the group by age'); },
+          sign: s => { s.signed = 1; log('Saved the signed permission'); },
+          pay: s => { s.step = 3; log('Collected the enrollment fee'); log('Added Mateo to the coach list and notified them'); } } },
+
+  receipt: { frame: 'phone', head: b => [b.name, 'Payment'], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const lines = b.receipt[1].split('\n');
+      return (s.ph >= 1 ? `<div class="notif">💳 Payment received: ${esc(b.receipt[0])}</div>` : '<small>Waiting for payment…</small>') +
+        (s.ph >= 2 ? `<div class="paper pop"><b>${esc(lines[0])}</b><br>${lines.slice(1).map(esc).join('<br>')}<br><br><small>${new Date().toLocaleDateString('en-US')}</small></div>` : '') +
+        (s.ph >= 3 ? '<div class="s-card"><span class="chip ok">Sent to the customer by message</span> <span class="chip ok">Added to the day\'s books</span></div>' : '');
+    },
+    auto: [[900, s => { s.ph = 1; log('Detected the payment'); }], [1100, s => { s.ph = 2; log('Generated the receipt with what was collected'); }], [1100, s => { s.ph = 3; log('Sent it to the customer and added it to your books'); }]] },
+
+  payroll: { frame: 'laptop', head: () => ['Team pay · week of Nov 23–29', ''], init: () => ({calc: 0, sent: 0}),
+    view: (b, s) => {
+      const R = [['Jhonny', 41, 1120, 148], ['El Gocho', 33, 905, 96], ['Daniel', 29, 760, 81]];
+      const v = x => s.calc ? x : '—';
+      return `<p class="s-title">50% commission + tips</p><div class="s-card" style="padding:6px"><table><thead><tr><th>Barber</th><th class="n">Services</th><th class="n">Sold</th><th class="n">Commission</th><th class="n">Tips</th><th class="n">To pay</th></tr></thead><tbody>
+        ${R.map(r => `<tr class="${s.calc === 1 ? 'new' : ''}"><td>${r[0]}${s.sent ? ' <span class="chip ok">Sent</span>' : ''}</td><td class="n">${r[1]}</td><td class="n">${money(r[2])}</td><td class="n">${v(money(r[2] / 2))}</td><td class="n">${v(money(r[3]))}</td><td class="n"><b>${v(money(r[2] / 2 + r[3]))}</b></td></tr>`).join('')}</tbody></table></div>
+        ${!s.calc ? btn('calc', 'Calculate the week', {hint: 1}) : !s.sent ? btn('send', 'Send each one their share', {hint: 1}) : '<div class="notif">Each barber received only their share, with the details of their services.</div>'}`;
+    },
+    on: { calc: s => { s.calc = 1; log('Added up the services, commissions and tips for each barber'); return [[1600, s => { s.calc = 2; }]]; },
+          send: s => { s.sent = 1; log('Sent each barber only their share'); } } },
+
+  stock: { frame: 'phone', head: () => ['Inventory', 'Owner view'], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const items = [[b.stock[0], 2, 4], [b.stock[1], 1, 3], [b.stockOk[0], 12, 4], [b.stockOk[1], 8, 3]];
+      if (s.ph === 0) return `<p class="s-title">What you have left</p>${items.map(([n, q, m]) => `<div class="s-card"><div class="s-row"><b>${esc(cap(n))}</b>${q < m ? '<span class="chip bad">Running low</span>' : '<span class="chip ok">Good</span>'}</div><small>${q} left · minimum ${m}</small><div class="lvl"><i class="${q < m ? 'low' : ''}" style="width:${Math.min(100, q / (m * 3) * 100)}%"></i></div></div>`).join('')}${btn('order', 'Build the order', {full: 1, hint: 1})}`;
+      const order = items.filter(([, q, m]) => q < m).map(([n, q, m]) => `<div class="s-row"><span>${esc(cap(n))}</span><b>${m * 3 - q} units</b></div>`).join('');
+      return `<p class="s-title">Order for ${esc(b.stock[2])}</p><div class="s-card pop">${order}</div><small>The quantities come from what you use each week.</small>
+        ${s.ph === 1 ? btn('send', 'Send order', {full: 1, hint: 1}) : `<div class="notif">Order sent to ${esc(b.stock[2])}.</div>`}`;
+    },
+    on: { order: s => { s.ph = 1; log('Found 2 products below the minimum'); log('Calculated how much to order based on what you use'); },
+          send: s => { s.ph = 2; log('Sent the order once you approved it'); } } },
+
+  route: { frame: 'phone', head: b => ["Tomorrow's route", cap(b.owner) + "'s view"], init: () => ({go: 0}),
+    view: (b, s) => {
+      const pins = [[70, 150, '1'], [170, 70, '2'], [250, 135, '3']];
+      return `<div class="map"><svg viewBox="0 0 300 200" role="img" aria-label="Map with the 3-stop route"><rect width="300" height="200" fill="#e7eee4"/>
+        <path d="M0 110 H300 M120 0 V200 M0 40 L300 180 M210 0 L260 200" stroke="#fff" stroke-width="9" fill="none"/>
+        <path class="${s.go ? '' : 'draw'}" d="M25 185 L70 150 L170 70 L250 135" stroke="#12263a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${s.go ? '0' : '700'}"/>
+        <circle cx="25" cy="185" r="7" fill="#5b6b7b"/>${pins.map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="12" fill="#f5d547" stroke="#12263a" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#12263a">${n}</text>`).join('')}</svg></div>
+        ${b.route.map(([h, w, sv], i) => `<div class="s-card"><b>${i + 1}. ${h} · ${esc(w)}</b><small>${esc(sv)}</small></div>`).join('')}
+        ${s.go ? `<div class="notif">Message to ${esc(b.route[0][1].split(' · ')[0])}: "${esc(b.owner)} is on the way and will arrive in about 20 minutes 🚗"</div>` : btn('go', 'Head to the first stop', {full: 1, hint: 1})}`;
+    },
+    auto: [[500, () => log('Ordered tomorrow\'s 3 jobs so you drive less')]],
+    on: { go: (s, a, b) => { s.go = 1; log(`Let ${b.route[0][1].split(' · ')[0]} know you are on the way, with the arrival time`); } } },
+
+  attend: { frame: 'phone', head: () => ['Attendance', 'Group ages 8–10 · today 5:00 PM'], init: () => ({abs: {}, saved: 0}),
+    view: (b, s) => {
+      const N = ['Mateo', 'Diego', 'Sofía', 'Thiago', 'Valentina', 'Emiliano', 'Lucas', 'Camila'], any = Object.values(s.abs).some(Boolean);
+      if (s.saved) { const a = N.filter((n, i) => s.abs[i]); return `<div class="big-ok pop"><b>✓</b><p class="s-title" style="margin-top:8px">Attendance saved: ${N.length - a.length} of ${N.length}</p></div>${a.length ? `<div class="notif">Notice sent to the family of ${a.join(' and ')}: "Did not make it to practice today. Is everything okay? 🙂"</div>` : ''}`; }
+      return `<small>Tap the ones who were absent.</small>${N.map((n, i) => `<button type="button" class="trow ${s.abs[i] ? 'abs' : ''} ${i === 1 && !any ? 'hint' : ''}" data-act="t" data-arg="${i}"><span>${n}</span>${s.abs[i] ? '<span class="chip bad">Absent</span>' : '<span class="chip ok">Present</span>'}</button>`).join('')}${btn('save', 'Save attendance', {full: 1, hint: any})}`;
+    },
+    on: { t: (s, i) => { s.abs[i] = !s.abs[i]; },
+          save: s => { s.saved = 1; const n = Object.values(s.abs).filter(Boolean).length; log("Saved the day's attendance"); if (n) log(`Messaged ${n === 1 ? 'the family of the absent student' : `the ${n} families of the absent students`}`); } } },
+
+  team: { frame: 'laptop', head: () => ["Today's jobs by person", ''], init: () => ({j: 0, a: 0}),
+    view: (b, s) => {
+      const st = ['<span class="chip">Pending</span>', '<span class="chip w">On the way</span>', '<span class="chip w">Working</span>', '<span class="chip ok">Done ✓</span>'];
+      const c = b.crew, job = ([h, w, sv], k) => `<div class="s-card ${k === 3 ? 'hot' : ''}"><div class="s-row"><b>${h}</b>${st[k]}</div><small>${esc(w)} · ${esc(sv)}</small></div>`;
+      return `<div class="kan" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kcol"><h5>${c.a}</h5>${job(c.ja[0], s.j)}${job(c.ja[1], 0)}</div>
+        <div class="kcol"><h5>${c.b}</h5>${job(c.jb[0], s.a)}</div></div>${s.j === 3 ? `<div class="notif">${esc(c.ja[0][1].split(' · ')[0])} got the "job done" notice.</div>` : ''}`;
+    },
+    auto: [[600, () => log('Sent each person their jobs for the day at 7:30 AM')], [1100, (s, b) => { s.j = 1; log(`${b.crew.a} marked "on the way" and the customer got the notice`); }], [1300, s => { s.j = 2; s.a = 1; }],
+           [1500, (s, b) => { s.j = 3; log(`${b.crew.a} marked the job as done`); log('Notified the customer and added it to the books'); }]] },
+
+  reviews: { frame: 'phone', head: b => ['Your Google profile', b.name], init: () => ({ph: 0, n: 0}),
+    view: (b, s) => {
+      const R = ['★★★★★ "Excellent service, very friendly."', '★★★★★ "Fast and well done. I recommend it."'];
+      const C = [b.client, 'Luis R.', 'Mónica P.', 'Jorge L.', 'Rosa M.'];
+      return `<div class="s-card"><div class="s-row"><b style="font-size:1.05rem">${esc(b.name)}</b><b>4.8 ★</b></div><small>${87 + s.n} Google reviews</small></div>
+        ${R.slice(0, s.n).map(r => `<div class="s-card hot"><small>New review</small><p>${esc(r)}</p></div>`).join('')}
+        <div class="s-card"><b>Requested today</b>${C.map(c => `<div class="s-row"><small>${esc(c)}</small>${s.ph ? '<span class="chip">Message sent</span>' : '<span class="chip">Pending</span>'}</div>`).join('')}</div>`;
+    },
+    auto: [[1000, s => { s.ph = 1; log('Asked all 5 of today\'s customers for a review, everyone equally'); }], [1700, s => { s.n = 1; log('A new review came in'); }], [1500, s => { s.n = 2; log('Another one came in'); log('Google does not allow asking only the happy ones: that is why everyone is asked', true); }]] },
+
+  reply: { frame: 'laptop', head: () => ['Google reviews', ''], init: () => ({pub: 0, short: 0}),
+    view: (b, s) => {
+      const full = b.review[1], short = full.split('. ')[0] + '. Thanks for your review!', txt = s.short ? short : full;
+      return `<div class="s-card"><small>New review · 10 minutes ago</small><p style="margin-top:4px">${esc(b.review[0])}</p>
+        ${s.pub ? `<div class="s-card pop" style="margin-top:8px;background:var(--mist)"><small>Owner reply</small><p>${esc(txt)}</p></div>` : ''}</div>
+        ${s.pub ? '<div class="notif">Reply posted.</div>' : `<div class="s-card" style="border-color:#9db6dd;background:#f1f6fd"><small>Reply the AI suggests</small><p style="margin-top:4px">${esc(txt)}</p></div>
+        <div class="s-row" style="justify-content:flex-start">${btn('pub', 'Post', {hint: 1})}${s.short ? '' : btn('short', 'Make it shorter', {alt: 1})}</div>`}`;
+    },
+    auto: [[500, () => log('A review came in and the AI prepared a reply')]],
+    on: { pub: s => { s.pub = 1; log('Posted it only once you approved'); }, short: s => { s.short = 1; log('The AI rewrote it shorter'); } } },
+
+  loyalty: { frame: 'phone', head: b => [b.name, 'Loyalty card'], init: () => ({n: 4, msg: 0}),
+    view: (b, s) => `<div class="s-card" style="background:var(--ink);color:#fff;border:0"><small style="color:rgba(255,255,255,.7)">${esc(b.client)}'s card</small><b style="display:block;font-size:1.05rem">${esc(b.name)}</b>
+      <div class="stamps">${[1, 2, 3, 4, 5, 6].map(i => i === 6 ? `<div class="stamp" style="border-color:var(--marker);color:var(--marker)">50%</div>` : `<div class="stamp ${i <= s.n ? 'on' : ''} ${i === 5 && s.n === 5 ? 'new' : ''}">${i <= s.n ? '✂' : ''}</div>`).join('')}</div>
+      <small style="color:rgba(255,255,255,.8)">Every 6th haircut is 50% off.</small></div>
+      ${s.msg ? '<div class="notif">Message to Carlos: "Just 1 more! Your next haircut is 50% off 🎉"</div>' : ''}`,
+    auto: [[1100, s => { s.n = 5; log('Added today\'s visit to Carlos\'s card'); }], [1200, s => { s.msg = 1; log('Let Carlos know his next haircut has a reward'); log('The discount applies automatically on his next appointment'); }]] },
+
+  qfollow: { frame: 'laptop', head: () => ['Estimates sent', ''], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const Q = b.quotes, fn = n => n.replace(/ [A-Z]\.$/, ''), total = Q.reduce((t, q) => t + q[2], 0);
+      const stt = i => s.ph === 0 ? '<span class="chip w">No reply</span>' : s.ph === 1 ? '<span class="chip">Message sent</span>' :
+        i === 0 ? '<span class="chip ok">Wants to move forward</span>' : i === 1 ? '<span class="chip w">Read</span>' : '<span class="chip">"Not right now"</span>';
+      return `<div class="metric"><div><small>Estimates with no reply</small><b>${s.ph < 2 ? Q.length : Q.length - 2}</b></div><div><small>Total value</small><b>${money(total)}</b></div><div><small>Want to talk to you</small><b>${s.ph >= 2 ? 1 : 0}</b></div></div>
+        <div class="s-card" style="padding:6px"><table><thead><tr><th>Customer</th><th>Job</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>
+        ${Q.map((q, i) => `<tr class="${s.ph >= 2 && i === 0 ? 'new' : ''}"><td>${esc(q[0])}<br><small>${esc(q[3])}</small></td><td>${esc(q[1])}</td><td class="n">${money(q[2])}</td><td>${stt(i)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="two" style="align-items:center"><div class="s-card"><small>This is how it reaches each one, with their estimate:</small><p style="margin-top:4px">Hi, ${esc(fn(Q[0][0]))}. Were you able to review the estimate for "${esc(Q[0][1])}" (${money(Q[0][2])})? If you have questions or want to adjust something, we are happy to go over it.</p></div><div style="display:grid;gap:8px">
+        ${s.ph === 0 ? btn('send', `Follow up on all ${Q.length}`, {full: 1, hint: 1}) : s.ph === 1 ? '<span class="chip">Sending…</span>'
+          : s.ph === 2 ? `<div class="notif">${esc(fn(Q[0][0]))} wants to move forward. You close the deal.</div>${btn('open', `Open the conversation with ${esc(fn(Q[0][0]))}`, {full: 1, hint: 1})}`
+          : `<div class="notif">You are now talking with ${esc(fn(Q[0][0]))}. The system stopped writing to them so it does not get in the way.</div>`}</div></div>`;
+    },
+    on: { send: s => { s.ph = 1; log('Found the estimates with no reply after 3 days'); log('The AI wrote a personal message for each customer');
+            return [[1800, (s, b) => { s.ph = 2; log(`${b.quotes[0][0]} replied that they want to move forward`); log('Handed it to you: the system does not negotiate prices', true); }]]; },
+          open: s => { s.ph = 3; log('You took over the conversation'); } } },
+
+  owed: { frame: 'laptop', head: () => ['To collect', ''], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const O = b.owed, last = O.length - 1, fn = n => n.replace(/ [A-Z]\.$/, '');
+      const total = O.reduce((t, o, i) => t + (s.ph >= 2 && i === last ? 0 : o[2]), 0);
+      const stt = (o, i) => s.ph === 0 ? (parseInt(o[3].replace(/\D/g, '')) > 10 ? '<span class="chip bad">Overdue</span>' : '<span class="chip w">Pending</span>') : s.ph === 1 ? '<span class="chip">Reminder sent</span>' :
+        i === last ? '<span class="chip ok">Paid ✓</span>' : i === 0 ? '<span class="chip w">Asks to pay in 2 parts</span>' : '<span class="chip w">Read</span>';
+      return `<div class="metric"><div><small>You are owed</small><b>${money(total)}</b></div><div><small>Customers</small><b>${s.ph >= 2 ? O.length - 1 : O.length}</b></div><div><small>Most overdue payment</small><b style="font-size:.95rem">${esc(O[0][3])}</b></div></div>
+        <div class="s-card" style="padding:6px"><table><thead><tr><th>Customer</th><th>What</th><th class="n">Amount</th><th>Status</th></tr></thead><tbody>
+        ${O.map((o, i) => `<tr class="${s.ph >= 2 && i === last ? 'new' : ''}"><td>${esc(o[0])}<br><small>${esc(o[3])}</small></td><td>${esc(o[1])}</td><td class="n">${money(o[2])}</td><td>${stt(o, i)}</td></tr>`).join('')}</tbody></table></div>
+        <div class="two" style="align-items:center"><div class="s-card"><small>This is how it reaches each one:</small><p style="margin-top:4px">Hi, ${esc(fn(O[0][0]))}. A reminder about the payment for "${esc(O[0][1])}" (${money(O[0][2])}). You can pay here: [link]. Thank you!</p></div><div style="display:grid;gap:8px">
+        ${s.ph === 0 ? btn('send', 'Send a friendly reminder', {full: 1, hint: 1}) : s.ph === 1 ? '<span class="chip">Sending…</span>'
+          : `<div class="notif">${esc(fn(O[last][0]))} already paid through the link. ${esc(fn(O[0][0]))} asked to pay in 2 parts: that is for you to decide.</div>`}</div></div>`;
+    },
+    on: { send: s => { s.ph = 1; log('Sent everyone a friendly reminder with the link to pay');
+            return [[1800, (s, b) => { s.ph = 2; log(`${b.owed[b.owed.length - 1][0]} paid and came off the list`); log('Sent the receipt and added it to your books'); log(`Passed you the message from ${b.owed[0][0]}: payment arrangements are for you to decide`, true); }]]; } } },
+
+  summary: { frame: 'laptop', head: () => ['How your business is doing · today', ''], init: () => ({show: 0, msg: 0}),
+    view: (b, s) => {
+      const d = b.dash, w = b.week.concat([['Today', d.hoy]]), max = Math.max(...w.map(x => x[1]));
+      return `<div class="metric four"><div><small>Sold today</small><b>${money(d.hoy)}</b></div><div><small>${d.n[0]}</small><b>${d.n[1]}</b></div><div><small>${d.k2[0]}</small><b>${d.k2[1]}</b></div><div><small>Expenses</small><b>${money(d.gastos)}</b></div></div>
+        <div class="two"><div class="s-card"><b>This week</b><div class="bars">${w.map((x, i) => `<div class="${i === w.length - 1 ? 'today' : ''}"><small>${money(x[1])}</small><i style="height:${s.show ? Math.round(x[1] / max * 70) : 2}px"></i>${x[0]}</div>`).join('')}</div></div>
+        <div style="display:grid;gap:8px"><div class="s-card"><b>Tomorrow</b><small>${esc(d.man)}</small></div><div class="s-card"><span class="chip w">Heads up</span> <small>${esc(d.ojo)}</small></div></div></div>
+        ${s.msg ? '<div class="notif">📲 This same summary reaches you on WhatsApp every night at 9:00 PM.</div>' : ''}`;
+    },
+    auto: [[300, s => { s.show = 1; log('Put sales, expenses and schedule on a single screen'); }], [1400, s => { s.msg = 1; log('Sends you the summary on WhatsApp every night'); }]] },
+
+  books: { frame: 'laptop', head: () => ['Expenses for the accountant', ''], init: () => ({ph: 0}),
+    view: (b, s) => {
+      const D = b.doc, f = (l, v, ai) => `<div class="field"><small>${l}</small><span class="${ai && s.ph ? 'ai' : ''}">${s.ph ? v : ''}</span></div>`;
+      return `<div class="two"><div><small>Photo of the receipt you sent</small><div class="paper">${s.ph === 0 ? '<div class="scanbar"></div>' : ''}<b>${esc(D.store)}</b><br>11/28/2026<br>${'-'.repeat(24)}<br>${D.lines.map(([n, a]) => `${esc(n)} ... ${money(a)}`).join('<br>')}<br>${'-'.repeat(24)}<br><b>TOTAL ${money(D.amt)}</b></div></div>
+        <div>${f('Store', esc(cap(D.store.toLowerCase())))}${f('Date', 'Nov 28, 2026')}${f('Amount', money(D.amt))}${f('Category (suggested by the AI)', esc(D.cat), 1)}</div></div>
+        ${s.ph >= 2 ? `<div class="s-card pop" style="padding:6px"><table><thead><tr><th>November · by category</th><th class="n">Total</th></tr></thead><tbody>${D.cats.map(([c, a]) => `<tr class="${c === D.cat ? 'new' : ''}"><td>${esc(c)}</td><td class="n">${money(a)}</td></tr>`).join('')}</tbody></table></div>
+        ${s.ph === 2 ? btn('send', 'Send the summary to my accountant', {hint: 1}) : '<div class="notif">Sent: November summary with all the receipt photos.</div>'}` : ''}`;
+    },
+    auto: [[1700, s => { s.ph = 1; log('The AI read the store, date and amount from the receipt'); }], [1000, s => { s.ph = 2; log('Saved it in its category, with the photo'); }]],
+    on: { send: s => { s.ph = 3; log('Sent the summary to your accountant when you asked'); log('It does not replace your accountant: it saves them the work of sorting', true); } } }
+};
+
+let SS = null, SC = null;
+function scRender(){ const el = $('#screen'); if (SC) el.innerHTML = SC.view(BIZ[bizId], SS); }
+async function runSteps(steps, run){
+  for (const [ms, fn] of steps){
+    await wait(ms); if (run !== RUN) return;
+    fn(SS, BIZ[bizId]); scRender(); renderSide();
+  }
+}
+$('#screen').addEventListener('click', e => {
+  const x = e.target.closest('[data-act]'); if (!x || !SC || !SC.on) return;
+  const more = SC.on[x.dataset.act](SS, x.dataset.arg, BIZ[bizId]);
+  scRender(); renderSide();
+  if (more) runSteps(more, RUN);
+});
+function startScreen(it, b, run){
+  SC = SCR[it.screen]; SS = SC.init(b);
+  $('#chat').hidden = true; $('#screen').hidden = false;
+  scRender();
+  if (SC.auto) runSteps(SC.auto, run);
+}
+
+/* ---------- panel lateral y arranque ---------- */
+function renderSide(bump){
+  const b = BIZ[bizId], it = cur(), live = $('#live'); if (!live) return;
+  live.innerHTML = it.kind === 'bot' ? sideBot(b) : it.kind === 'fin' ? sideFin(b, bump) : it.kind === 'rec' ? sideRec(b) : '';
+  renderDone();
+}
+const GRADS = ['linear-gradient(150deg,#e2fc94,#acdf40)', 'linear-gradient(150deg,#d2c3ff,#9c84f4)', 'linear-gradient(150deg,#ffc996,#ff964a)', 'linear-gradient(150deg,#b9d4ff,#5e8ff0)', 'linear-gradient(150deg,#ffc0d2,#ef6f98)', 'linear-gradient(150deg,#a8f0de,#38c4a2)'];
+const HEAD = {
+  cliente: b => [b.name, 'Replies instantly'],
+  sms: b => [b.name, 'Text message'],
+  dueno: b => ['Business assistant', "Owner's private chat"]
+};
+function start(){
+  const run = ++RUN, b = BIZ[bizId], it = cur();
+  busy = false; st = {log: []};
+  $('#chat').innerHTML = ''; $('#chips').innerHTML = ''; $('#chips').classList.remove('row'); $('#bar').hidden = true;
+  SC = null; $('#screen').hidden = true; $('#screen').innerHTML = ''; $('#chat').hidden = false;
+  const sc = it.kind === 'screen' ? SCR[it.screen] : null, laptop = sc && sc.frame === 'laptop';
+  $('#phone').classList.toggle('laptop', !!laptop); $('#stage').classList.toggle('wide', !!laptop); $('#device').classList.toggle('tablet', !!laptop); $('#orbit').classList.toggle('tab', !!laptop);
+  $('#phAv').style.background = laptop ? '' : GRADS[ORDER.indexOf(bizId) % GRADS.length];
+  const h = sc ? sc.head(b) : HEAD[it.chat](b);
+  $('#phAv').className = 'ph-av' + (laptop ? ' dots' : '');
+  if (laptop) $('#phAv').innerHTML = '<i></i><i></i><i></i>'; else $('#phAv').textContent = h[0].charAt(0);
+  $('#phName').textContent = h[0]; $('#phSub').textContent = h[1];
+  if (sc) startScreen(it, b, run);
+  else if (it.kind === 'bot') { st.free = [...b.slots]; st.mine = null; go(botFlow(b), 'start', run); }
+  else if (it.kind === 'fin') startFin(b, run);
+  else if (it.kind === 'rec') go(recFlow(b), 'start', run);
+  else play(it, b, run);
+  renderSide();
+}
+/* ---------- Escala del escenario: 1280 x 1100 a tamaño real; entre 900 y 1279 px se escala al ancho ---------- */
+const STAGE_W = 1280, STAGE_H = 1100;
+function fitStage(){
+  const fit = $('#fit'), stage = $('#stage');
+  if (NARROW.matches) { stage.style.transform = ''; stage.style.marginLeft = ''; fit.style.height = ''; return; }
+  /* en pantallas angostas se recorta el margen vacío de los lados (x 40 a 1250) para ganar tamaño */
+  const w = fit.clientWidth, crop = w < 900, x0 = crop ? 40 : 0, cw = crop ? 1210 : STAGE_W, s = Math.min(1, w / cw);
+  stage.style.transform = s < 1 ? `scale(${s})` : '';
+  stage.style.marginLeft = s < 1 ? `${-x0 * s}px` : '';
+  fit.style.height = Math.ceil(STAGE_H * s) + 'px';
+}
+new ResizeObserver(fitStage).observe($('#fit'));
+NARROW.addEventListener('change', () => { fitStage(); renderRing(); });
+fitStage();
+
+renderBiz(); renderUses(); renderAreas(); renderCards(); start();
+
+/* En modo incrustado, le dice a la página qué alto necesita */
+if (EMBED && parent !== window) {
+  const send = () => parent.postMessage({type: 'asistentes-h', h: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); /* alto del contenido: puede bajar sin dejar huecos */
+  new ResizeObserver(send).observe(document.body); send();
+}
+})();
+</script>
+</body>
+</html>
