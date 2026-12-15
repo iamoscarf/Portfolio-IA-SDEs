@@ -25,3 +25,6 @@ venv/
 Thumbs.db
 .vscode/
 .idea/
+
+# Notas internas para Claude Code: no se publican
+CLAUDE.md
