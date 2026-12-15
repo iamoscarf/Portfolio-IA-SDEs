@@ -13,6 +13,7 @@ Las ventas, el inventario y las comisiones vivían en archivos distintos. Para s
 - **Reporte para la gerencia** con un clic.
 
 ## Resultado
+
 | Antes | Después |
 |---|---|
 | Sumar a mano varias hojas para saber cómo va el mes | Un solo panel que se arma al subir el Excel |

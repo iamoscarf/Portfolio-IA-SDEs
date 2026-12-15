@@ -11,6 +11,7 @@
 - [Pieza 3]
 
 ## Resultado
+
 | Antes | Después |
 |---|---|
 | [ej. 5 h/semana cobrando] | [ej. 30 min/semana] |

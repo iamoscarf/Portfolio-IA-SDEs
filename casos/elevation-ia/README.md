@@ -14,6 +14,7 @@ Cuando un dueño escucha "IA para tu negocio", no se imagina nada concreto. Le c
 - **Formulario para pedir una reunión:** el objetivo es elegir un solo proceso para empezar, no venderlo todo.
 
 ## Resultado
+
 | Antes | Después |
 |---|---|
 | Explicar con palabras qué es "automatizar con IA" | El dueño lo ve funcionando con un negocio como el suyo |
