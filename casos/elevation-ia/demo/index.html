@@ -312,6 +312,26 @@ tr.new td{animation:hl 1.6s ease-out}
 .device.tablet .ph-top{padding:6px 14px}
 .device .ph-av.dots{background:none!important;width:auto;height:auto}
 .device .ph-av.dots i{background:#c9c6be}
+
+/* ===== Anillo 3D (parte 3): todo con CSS, nada de JS por cuadro ===== */
+.orbit{perspective:1800px;perspective-origin:640px 715px}
+.p3d{position:absolute;inset:0;transform-style:preserve-3d}
+.device{transform:translateZ(0)}
+.ring-a{position:absolute;left:640px;top:715px;width:0;height:0;transform-style:preserve-3d;transition:opacity .45s}
+.tilt{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(14deg) rotateZ(-3deg)}
+.spin{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:hxSpin 46s linear infinite}
+.pan{position:absolute;transform-style:preserve-3d}
+.pan .f,.pan .bk{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pan .f{background:linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1);box-shadow:inset 0 0 0 1px #fff,inset 0 -14px 24px rgba(0,0,0,.04);overflow:hidden}
+.pan.dark .f{background:linear-gradient(90deg,#12263a,#3d5a78 65%,#d9d9d7)}
+.pan .bk{transform:rotateY(180deg);background:#ebebe9}
+.pan .ic{position:absolute;left:14px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:8px}
+.pan .tt{position:absolute;left:50px;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px}
+.pan .tt b{font-size:12.5px;font-weight:600;line-height:1.22;letter-spacing:-.01em;color:#191919;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pan .tt small{font-size:10.5px;color:#6e6d69}
+.pan.on .f{box-shadow:inset 0 0 0 2px var(--ink),0 0 0 3px rgba(245,213,71,.7)}
+#orbit.tab .ring-a{opacity:0}
+@keyframes hxSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
@@ -356,6 +376,8 @@ tr.new td{animation:hl 1.6s ease-out}
   </div></section>
 
   <div class="abs orbit" id="orbit">
+   <div class="p3d">
+    <div class="ring-a hide-n" aria-hidden="true"><div class="tilt"><div class="spin" id="ring"></div></div></div>
     <div class="device" id="device">
     <span class="side-b s1" aria-hidden="true"></span><span class="side-b s2" aria-hidden="true"></span><span class="side-b s3" aria-hidden="true"></span>
     <div class="frame" aria-hidden="true"></div><div class="bezel" aria-hidden="true"></div>
@@ -377,6 +399,7 @@ tr.new td{animation:hl 1.6s ease-out}
     </div>
     <div class="glare" aria-hidden="true"></div>
     </div>
+   </div>
   </div>
 
   <section class="abs card c3" aria-labelledby="qd"><div class="in fa" style="animation-delay:-2s">
@@ -922,8 +945,23 @@ function renderAreas(){
   }).join('') + `</div><div class="g-items" role="group" aria-label="${esc(groupName(gsel))}">${items}</div>`;
   $('#more').innerHTML = b.portal ? `¿Prefieres ver todo junto en un panel? <a href="${QS + b.portal}" target="_blank" rel="noopener">Abrir el panel completo<span class="sr"> (abre otra pestaña)</span></a>. Por ahora está en bolívares: la versión en dólares está en preparación.` : '';
 }
+/* ---------- Anillo 3D: automatizaciones del negocio elegido (decorativo) ---------- */
+const RING = [ /* ángulo, altura, ancho, alto, tipo: t = con texto, g = vidrio, d = oscuro */
+  [-20, -40, 206, 76, 't'], [-4, 100, 196, 70, 't'], [46, 40, 206, 74, 't'], [-44, 88, 120, 80, 'g'], [92, 150, 150, 66, 'g'],
+  [-104, -30, 200, 80, 't'], [114, -20, 130, 84, 'd'], [152, -34, 206, 78, 't'], [-150, 60, 140, 90, 'g'], [-178, 140, 200, 66, 't']];
+function renderRing(){
+  const list = itemsFor(bizId), it = cur();
+  const pick = [it].concat(GROUPS.map(g => list.find(i => i.g === g[0] && i.id !== it.id && i.g !== it.g)).filter(Boolean)).slice(0, 6);
+  let k = 0;
+  $('#ring').innerHTML = RING.map(([phi, y, w, h, t]) => {
+    const i = t === 't' ? pick[k++] : null, n = k - 1;
+    const face = i ? `<span class="ic" style="background:${GRADS[n % GRADS.length]}"></span><span class="tt"><b>${esc(i.t)}</b><small>${TAG[i.tag] || 'Con tus datos'}</small></span>` : '';
+    return `<div class="pan ${t === 'd' ? 'dark' : ''} ${i && i.id === it.id ? 'on' : ''}" style="left:${-w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;transform:rotateY(${phi}deg) translateZ(300px)"><div class="f">${face}</div><div class="bk"></div></div>`;
+  }).join('');
+}
 /* ---------- Franja de detalle: qué es, dónde está la IA, qué se necesita ---------- */
 function renderCards(){
+  renderRing();
   const it = cur(), h = hasIt(it);
   $('#dBody').innerHTML = `<div class="d-head"><p class="kick">${esc(groupName(GROUPS.find(g => g[0] === it.g)))}</p><h2 id="dTitle">${esc(it.t)}</h2><p>${esc(it.d)}</p>
     <button type="button" class="again" data-again="1">Ver desde el principio</button></div>
@@ -1449,7 +1487,7 @@ function start(){
   $('#chat').innerHTML = ''; $('#chips').innerHTML = ''; $('#chips').classList.remove('row'); $('#bar').hidden = true;
   SC = null; $('#screen').hidden = true; $('#screen').innerHTML = ''; $('#chat').hidden = false;
   const sc = it.kind === 'screen' ? SCR[it.screen] : null, laptop = sc && sc.frame === 'laptop';
-  $('#phone').classList.toggle('laptop', !!laptop); $('#stage').classList.toggle('wide', !!laptop); $('#device').classList.toggle('tablet', !!laptop);
+  $('#phone').classList.toggle('laptop', !!laptop); $('#stage').classList.toggle('wide', !!laptop); $('#device').classList.toggle('tablet', !!laptop); $('#orbit').classList.toggle('tab', !!laptop);
   $('#phAv').style.background = laptop ? '' : GRADS[ORDER.indexOf(bizId) % GRADS.length];
   const h = sc ? sc.head(b) : HEAD[it.chat](b);
   $('#phAv').className = 'ph-av' + (laptop ? ' dots' : '');
