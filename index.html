@@ -471,29 +471,12 @@ footer a{color:var(--muted)}
     <div class="hah-bar" id="hah-bar">
       <h2 class="hah-head" id="h-ex">
         <span class="hah-line"><span data-line>¿Dónde se va el tiempo en tu negocio?</span></span>
-        <span class="hah-line"><span data-line class="hah-sub">Toca una tarea para ver qué haríamos, o <a class="hah-u" data-u href="#contacto">agenda una reunión</a>.</span></span>
+        <span class="hah-line"><span data-line class="hah-sub">Toca una tarea y pruébalo en la demo de arriba, o <a class="hah-u" data-u href="#contacto">agenda una reunión</a>.</span></span>
       </h2>
       <div class="hah-stats">
         <div class="hah-stat" data-s data-v="24"><b>24</b><small>tareas de ejemplo</small></div>
         <div class="hah-stat" data-s data-v="4"><b>4</b><small>tipos de negocio</small></div>
         <div class="hah-stat" data-s data-v="1"><b>1</b><small>proceso a la vez</small></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPLORADOR -->
-  <section class="section" id="explorar-box" aria-label="Explorador de procesos">
-    <div class="wrap">
-      <p class="fine" style="margin-bottom:20px">Ejemplos ilustrativos de negocios de servicios. Nos reunimos con el dueño o encargado, en persona en Dallas–Fort Worth o por videollamada.</p>
-      <div class="explorer" aria-labelledby="ex-title">
-        <div class="ex-head">
-          <p id="ex-title">Elige un negocio y mira dónde se va el tiempo. Toca cualquier paso para ver qué haríamos.</p>
-          <div class="chips" role="group" aria-label="Tipo de negocio" id="chips"></div>
-        </div>
-        <div class="ex-body">
-          <ol class="steps" id="steps" aria-live="polite"></ol>
-          <div class="fix" id="fix" aria-live="polite"></div>
-        </div>
       </div>
     </div>
   </section>
@@ -737,68 +720,6 @@ footer a{color:var(--muted)}
 <script>
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
-
-/* ---------- Explorador de procesos (ejemplos ilustrativos) ---------- */
-const BIZ = [
-  { id:'taller', name:'Taller mecánico', hot:1, steps:[
-    ['Llega el cliente o llama','Describe la falla como puede'],
-    ['Se anota el vehículo y la falla a mano','En libreta o papel, a veces dos veces'],
-    ['Se cotiza piezas y mano de obra','Llamadas a proveedores, cálculo manual'],
-    ['Se avisa cuando está listo','Mensaje uno por uno'] ],
-    fix:{ t:'Ficha de recepción que se llena una sola vez', d:'Un formulario en tablet o teléfono crea la orden con los datos del vehículo y deja lista la base de la cotización.', tag:'rule' } },
-  { id:'clinica', name:'Consultorio', hot:1, steps:[
-    ['El paciente pide una cita','Por teléfono o mensaje'],
-    ['Se confirma cada cita llamando','Uno por uno, el día anterior'],
-    ['Se atiende al paciente','Lo que importa'],
-    ['Seguimiento y próxima cita','Si alguien se acuerda'] ],
-    fix:{ t:'Confirmaciones y recordatorios automáticos', d:'Mensajes programados que piden confirmar y avisan si alguien cancela, para reasignar el espacio.', tag:'rule' } },
-  { id:'limpieza', name:'Limpieza a domicilio', hot:1, steps:[
-    ['Llega una solicitud','Metros, cuartos, extras'],
-    ['Se calcula el precio a mano','La misma cuenta en cada cotización'],
-    ['Se agenda el servicio','Revisando la disponibilidad del equipo'],
-    ['Se cobra al terminar','Recordatorio si hay atraso'] ],
-    fix:{ t:'Calculadora de cotización con tus precios', d:'Las reglas de precio quedan escritas una vez; la cotización sale igual y en segundos, la haga quien la haga.', tag:'rule' } },
-  { id:'detailing', name:'Detailing', hot:1, steps:[
-    ['Un cliente escribe por redes','Precio, horarios, qué incluye'],
-    ['Se responden las mismas preguntas','Una y otra vez, a cualquier hora'],
-    ['Una persona cierra la venta','El cliente quiere hablar con alguien'],
-    ['Se agenda y se cobra','Reserva con pago retenido'] ],
-    fix:{ t:'Borradores de respuesta con IA; una persona cierra', d:'La IA prepara la respuesta a preguntas frecuentes y la persona decide. Lo aprendimos en nuestro propio negocio: el cierre lo hace un humano.', tag:'ai' } },
-];
-let cur = BIZ[0], sel = null;
-
-function renderChips(){
-  const box = $('#chips');
-  box.innerHTML = BIZ.map(b => `<button class="chip" type="button" data-id="${b.id}" aria-pressed="${b===cur}">${b.name}</button>`).join('');
-  box.onclick = e => { const c = e.target.closest('.chip'); if(!c) return; const b = BIZ.find(x=>x.id===c.dataset.id); if(b!==cur){ cur=b; sel=null; renderChips(); renderSteps(true);} };
-}
-function renderSteps(animate){
-  const ol = $('#steps');
-  const paint = () => {
-    ol.innerHTML = cur.steps.map((s,i)=>`
-      <li class="${i===cur.hot?'hot':''} ${i===sel?'sel':''}">
-        <button type="button" data-i="${i}" aria-label="Paso ${i+1}: ${s[0]}"><span class="dot">${i+1}</span><span class="stext"><b>${s[0]}</b><span>${s[1]}</span></span></button>
-      </li>`).join('');
-    ol.onclick = e => { const b = e.target.closest('button'); if(!b) return; sel = +b.dataset.i; renderSteps(false); };
-    requestAnimationFrame(()=>{ ol.classList.remove('swap'); setTimeout(()=>{ const h=ol.querySelector('.hot'); h&&h.classList.add('lit'); }, reduce?0:280); });
-    renderFix();
-  };
-  if(animate && !reduce){ ol.classList.add('swap'); setTimeout(paint,220); } else { paint(); if(!animate) ol.querySelector('.hot')?.classList.add('lit'); }
-}
-function renderFix(){
-  const f = $('#fix'), i = sel ?? cur.hot;
-  if(i === cur.hot){
-    const x = cur.fix;
-    f.innerHTML = `<p class="k">Qué haríamos en el paso ${i+1}</p><h3>${x.t}</h3><p>${x.d}</p>
-      <span class="tag ${x.tag}">${x.tag==='ai'?'Con IA, revisado por una persona':'Sin IA: reglas y software'}</span>`;
-  } else {
-    f.innerHTML = `<p class="k">Paso ${i+1}</p><h3>${cur.steps[i][0]}</h3><p>Este paso no es el que más tiempo consume en este ejemplo. En el diagnóstico confirmamos con tus datos cuál conviene resolver primero.</p>`;
-  }
-  f.classList.remove('fade'); void f.offsetWidth; f.classList.add('fade');
-}
-renderChips(); renderSteps(false);
-// Para el arco de tareas: elegir un negocio desde fuera
-window.selectBiz = id => { const b = BIZ.find(x => x.id === id); if(!b) return; cur = b; sel = null; renderChips(); renderSteps(true); };
 
 /* ---------- Progreso de lectura, nav activa y línea del proceso ---------- */
 const read = $('#read'), fill = $('#fill'), track = $('#track'), stages = [...document.querySelectorAll('#stages li')];
@@ -1405,8 +1326,8 @@ sceneEl.addEventListener('pointerup', e => {
   if(clock() < T.open[1]) return;
   if(Math.hypot(e.clientX - downX, e.clientY - downY) < 6){
     const k = pick(e);
-    if(k !== null){ window.selectBiz && window.selectBiz(TASKS[k][0]);
-      document.getElementById('explorar-box').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block:'start' }); }
+    if(k !== null){
+      document.getElementById('elige').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block:'start' }); }
   }
 });
 sceneEl.addEventListener('pointercancel', () => { dragging = false; sceneEl.removeAttribute('data-drag'); });
