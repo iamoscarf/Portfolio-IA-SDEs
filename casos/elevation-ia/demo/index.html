@@ -320,7 +320,8 @@ tr.new td{animation:hl 1.6s ease-out}
 .ring-a{position:absolute;left:640px;top:505px;width:0;height:0;transform-style:preserve-3d;transition:opacity .45s}
 .tilt{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(6deg) rotateZ(-3deg)}
 .spin{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:hxSpin 46s linear infinite}
-.pan{position:absolute;transform-style:preserve-3d}
+.ring-a{--rr:250px;--pw:164px;--ph:48px;--k:1}
+.pan{position:absolute;transform-style:preserve-3d;width:var(--pw);height:var(--ph);left:calc(var(--pw) / -2);top:calc(var(--y) * var(--k) * 1px - var(--ph) / 2)}
 /* cada panel gira alrededor del teléfono pero siempre mira de frente (contrarrota): no se deforma */
 .pan .bb{position:absolute;inset:0;transform-style:preserve-3d;animation:hxFace 46s linear infinite}
 .pan .f{position:absolute;inset:0;border-radius:14px;animation:hxDepth 46s linear infinite}
@@ -358,6 +359,28 @@ tr.new td{animation:hl 1.6s ease-out}
   .chipset.uses button{min-height:44px}
   .i-btn{padding:8px 10px}
   .detail{grid-template-columns:minmax(0,1fr);padding:0 16px 24px}
+  /* celular: misma composición que en computadora, compacta (título, pasos, teléfono con su anillo) */
+  .stage{gap:14px;padding:18px 0 8px}
+  .hero{order:1;padding:0 16px}
+  .c1{order:2}.c2{order:3}.orbit{order:4}.c3{order:5}
+  .ctas{flex-wrap:nowrap;gap:8px;width:100%;justify-content:center}
+  .ctas .btn-dark,.ctas .btn-light{flex:0 1 auto;min-width:0;font-size:13.5px;padding-left:13px;padding-right:13px;gap:8px;white-space:nowrap}
+  .card{margin:0 12px;max-width:none}
+  .card>.in{padding:14px 0 14px 16px;gap:8px;border-radius:20px}
+  .card h2{font-size:17px}
+  .card .kick,.card h2,.count,.uses-l,.g-items{padding-right:16px}
+  .chipset{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 16px 4px 0;-webkit-mask:linear-gradient(90deg,#000 88%,transparent);mask:linear-gradient(90deg,#000 88%,transparent)}
+  .chipset::-webkit-scrollbar{display:none}
+  .chipset button,.grp-chips .g-btn{flex:none;white-space:nowrap}
+  .c3>.in{padding:14px 16px}
+  .orbit{position:relative;perspective:1100px;perspective-origin:50% 78px;padding:34px 0 10px}
+  .ring-a{left:50%;top:78px;--rr:124px;--pw:116px;--ph:42px;--k:.8}
+  .ctas svg{flex:none}
+  .pan .ic{left:10px;width:20px;height:20px;margin-top:-10px}
+  .pan .tt{left:38px;right:8px}
+  .pan .tt b{font-size:11px}
+  .pan .tt small{font-size:9.5px}
+  .device{width:min(262px,78vw);height:540px;transform:translateZ(0)}
 }
 @media (prefers-reduced-motion:reduce){
   .links .pulse{display:none}
@@ -408,7 +431,7 @@ tr.new td{animation:hl 1.6s ease-out}
 
   <div class="abs orbit" id="orbit">
    <div class="p3d">
-    <div class="ring-a hide-n" aria-hidden="true"><div class="tilt"><div class="spin" id="ring"></div></div></div>
+    <div class="ring-a" aria-hidden="true"><div class="tilt"><div class="spin" id="ring"></div></div></div>
     <div class="device" id="device">
     <span class="side-b s1" aria-hidden="true"></span><span class="side-b s2" aria-hidden="true"></span><span class="side-b s3" aria-hidden="true"></span>
     <div class="frame" aria-hidden="true"></div><div class="bezel" aria-hidden="true"></div>
@@ -976,14 +999,15 @@ function renderAreas(){
 }
 /* ---------- Anillo 3D: automatizaciones del negocio elegido (decorativo) ---------- */
 /* 6 paneles cada 60°, siempre de frente, con alturas alternas para que ninguno choque */
-const RING_N = 6, RING_W = 164, RING_H = 48, RING_R = 250;
+const PHONE = matchMedia('(max-width: 899px)');
 function renderRing(){
+  const RING_N = PHONE.matches ? 4 : 6;
   const list = itemsFor(bizId), it = cur(), pick = [it];
   GROUPS.forEach(g => { const x = list.find(i => i.g === g[0] && !pick.includes(i)); if (x) pick.push(x); });
   list.forEach(i => { if (pick.length < RING_N && !pick.includes(i)) pick.push(i); });
   $('#ring').innerHTML = pick.slice(0, RING_N).map((i, n) => {
     const a = n * 360 / RING_N, y = n % 2 ? 30 : -30, dl = (-a / 360 * 46).toFixed(2);
-    return `<div class="pan ${i.id === it.id ? 'on' : ''}" style="left:${-RING_W / 2}px;top:${y - RING_H / 2}px;width:${RING_W}px;height:${RING_H}px;transform:rotateY(${a}deg) translateZ(${RING_R}px) rotateY(${-a}deg)"><div class="bb"><div class="f" style="animation-delay:${dl}s"><span class="ic" style="background:${GRADS[n % GRADS.length]}"></span><span class="tt"><b>${esc(i.t)}</b><small>${TAG[i.tag] || 'Con tus datos'}</small></span></div></div></div>`;
+    return `<div class="pan ${i.id === it.id ? 'on' : ''}" style="--y:${y};transform:rotateY(${a}deg) translateZ(var(--rr)) rotateY(${-a}deg)"><div class="bb"><div class="f" style="animation-delay:${dl}s"><span class="ic" style="background:${GRADS[n % GRADS.length]}"></span><span class="tt"><b>${esc(i.t)}</b><small>${TAG[i.tag] || 'Con tus datos'}</small></span></div></div></div>`;
   }).join('');
 }
 /* ---------- Franja de detalle: qué es, dónde está la IA, qué se necesita ---------- */
@@ -1538,7 +1562,7 @@ function fitStage(){
   fit.style.height = Math.ceil(STAGE_H * s) + 'px';
 }
 new ResizeObserver(fitStage).observe($('#fit'));
-NARROW.addEventListener('change', fitStage);
+NARROW.addEventListener('change', () => { fitStage(); renderRing(); });
 fitStage();
 
 renderBiz(); renderUses(); renderAreas(); renderCards(); start();
