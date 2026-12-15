@@ -449,7 +449,6 @@ tr.new td{animation:hl 1.6s ease-out}
   <div id="live"></div>
   <div class="foot">
     <p class="more"><b style="color:var(--ink)">No hace falta hacerlo todo.</b> En la reunión elegimos la que más tiempo te quita y empezamos por ahí.</p>
-    <p class="more" id="more"></p>
     <p class="note">Nombres, precios y números son de ejemplo, no resultados. En tu negocio se configura con tus servicios, tus precios y tu forma de trabajar.</p>
   </div>
 </section>
@@ -971,7 +970,6 @@ function renderAreas(){
     const n = list.filter(i => i.g === gr[0]).length; if (!n) return '';
     return `<button type="button" class="g-btn" data-a="${gr[0]}" aria-pressed="${gr[0] === it.g}">${esc(groupName(gr))}<small>${n}</small></button>`;
   }).join('') + `</div><div class="g-items" role="group" aria-label="${esc(groupName(gsel))}">${items}</div>`;
-  $('#more').innerHTML = b.portal ? `¿Prefieres ver todo junto en un panel? <a href="${QS + b.portal}" target="_blank" rel="noopener">Abrir el panel completo<span class="sr"> (abre otra pestaña)</span></a>. Por ahora está en bolívares: la versión en dólares está en preparación.` : '';
 }
 /* ---------- Anillo 3D: automatizaciones del negocio elegido (decorativo) ---------- */
 const RING = [ /* ángulo, altura, ancho, alto, tipo: t = con texto, g = vidrio, d = oscuro */
