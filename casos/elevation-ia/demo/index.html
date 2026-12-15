@@ -338,8 +338,9 @@ tr.new td{animation:hl 1.6s ease-out}
 @keyframes hxFace{from{transform:rotateY(0) rotateZ(3deg) rotateX(-6deg)}to{transform:rotateY(-360deg) rotateZ(3deg) rotateX(-6deg)}}
 
 /* ===== Responsive (parte 4) ===== */
-/* 900-1279 px: el escenario se escala con JS (fitStage); debajo de 900 px, columna */
-@media (max-width:899px){
+/* Debajo de 1280 px el escenario completo se escala con JS (fitStage): en celular se ve igual que en computadora, más pequeño.
+   La columna de abajo queda desactivada (max-width:0px) por decisión de Oscar. */
+@media (max-width:0px){
   .fit{height:auto!important}
   .stage{width:auto;height:auto;transform:none!important;margin:0!important;display:flex;flex-direction:column;gap:18px;padding:22px 16px 8px}
   .abs{position:static}
@@ -382,6 +383,8 @@ tr.new td{animation:hl 1.6s ease-out}
   .pan .tt small{font-size:9.5px}
   .device{width:min(262px,78vw);height:540px;transform:translateZ(0)}
 }
+/* la franja de detalle (fuera del escenario) sí va en una columna en pantallas angostas */
+@media (max-width:899px){.detail{grid-template-columns:minmax(0,1fr);padding:0 16px 24px}.i-btn,.again{min-height:44px}}
 @media (prefers-reduced-motion:reduce){
   .links .pulse{display:none}
   .device,.ring-a{transition:none}
@@ -999,7 +1002,7 @@ function renderAreas(){
 }
 /* ---------- Anillo 3D: automatizaciones del negocio elegido (decorativo) ---------- */
 /* 6 paneles cada 60°, siempre de frente, con alturas alternas para que ninguno choque */
-const PHONE = matchMedia('(max-width: 899px)');
+const PHONE = matchMedia('(max-width: 0px)');
 function renderRing(){
   const RING_N = PHONE.matches ? 4 : 6;
   const list = itemsFor(bizId), it = cur(), pick = [it];
@@ -1020,7 +1023,7 @@ function renderCards(){
     ${h ? `<p class="have-note">Esto suele venir en ${esc(h.s)}. Si el tuyo ya lo hace, no lo pagas dos veces: trabajamos con lo que ya tienes.</p>` : ''}</div>`;
 }
 /* En celular (columna) se muestra el teléfono al elegir; en computadora todo está a la vista */
-const NARROW = matchMedia('(max-width: 899px)');
+const NARROW = matchMedia('(max-width: 0px)'); /* columna desactivada: siempre se escala el escenario */
 function reveal(el){
   if (!el || !NARROW.matches) return;
   if (EMBED && parent !== window) parent.postMessage({type: 'asistentes-scroll', y: el.getBoundingClientRect().top + scrollY}, '*');
@@ -1556,9 +1559,10 @@ const STAGE_W = 1280, STAGE_H = 1100;
 function fitStage(){
   const fit = $('#fit'), stage = $('#stage');
   if (NARROW.matches) { stage.style.transform = ''; stage.style.marginLeft = ''; fit.style.height = ''; return; }
-  const w = fit.clientWidth, s = Math.min(1, w / STAGE_W);
+  /* en pantallas angostas se recorta el margen vacío de los lados (x 40 a 1250) para ganar tamaño */
+  const w = fit.clientWidth, crop = w < 900, x0 = crop ? 40 : 0, cw = crop ? 1210 : STAGE_W, s = Math.min(1, w / cw);
   stage.style.transform = s < 1 ? `scale(${s})` : '';
-  stage.style.marginLeft = s < 1 ? '0' : '';
+  stage.style.marginLeft = s < 1 ? `${-x0 * s}px` : '';
   fit.style.height = Math.ceil(STAGE_H * s) + 'px';
 }
 new ResizeObserver(fitStage).observe($('#fit'));
