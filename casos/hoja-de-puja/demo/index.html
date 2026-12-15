@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f172a">
+<title>Hoja de Puja · vista de ejemplo</title>
+<style>
+:root{--fondo:#0f172a;--tarjeta:#1e293b;--borde:#334155;--texto:#f1f5f9;--tenue:#94a3b8;--acento:#2563eb;
+  --em:#059669;--em3:#6ee7b7;--em4:#34d399;--am3:#fcd34d;--am4:#fbbf24;--ro3:#fda4af;--ro4:#fb7185;--sk3:#7dd3fc;--s3:#cbd5e1;--s6:#475569}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:var(--fondo);color:var(--texto);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo-bar{background:#f5d547;color:#12263a;font-size:13px;padding:8px 16px;text-align:center;line-height:1.4}
+.demo-bar a{color:#12263a;font-weight:700}
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--borde);background:rgba(15,23,42,.9);backdrop-filter:blur(8px)}
+.top .in{max-width:672px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:8px}
+.top h1{margin:0;font-size:18px;font-weight:700}
+.top .tag{margin-left:auto;font-size:11px;font-weight:600;color:#12263a;background:#f5d547;border-radius:999px;padding:2px 9px}
+main{max-width:672px;margin:0 auto;padding:16px}
+main.wide{max-width:1024px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(15,23,42,.95);border-top:1px solid var(--borde)}
+.tabs .in{max-width:672px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;text-decoration:none;color:var(--s3);font-size:12px;min-height:56px}
+.tabs a span{font-size:20px;line-height:1.2}
+.tabs a[aria-current="page"]{color:#fff;font-weight:600}
+.tabs a[aria-current="page"] span{filter:drop-shadow(0 0 6px rgba(96,165,250,.7))}
+h2{margin:0;font-size:20px;font-weight:700}
+.sub{margin:4px 0 14px;color:var(--tenue)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+.card{border:1px solid var(--borde);border-radius:12px;background:rgba(30,41,59,.4);padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sec-t{margin:0 0 10px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--s3)}
+.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--tenue)}
+input,select,textarea{background:#0b1220;border:1px solid var(--s6);border-radius:8px;padding:8px 12px;font-size:14px;width:100%;min-height:38px}
+input::placeholder,textarea::placeholder{color:#64748b}
+input:focus,select:focus,textarea:focus{border-color:#3b82f6;outline:none}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btn{border:0;border-radius:8px;padding:9px 14px;font-weight:600;background:var(--acento);color:#fff;min-height:40px}
+.btn:hover{background:#3b82f6}
+.btn.em{background:var(--em)}
+.btn.em:hover{background:#10b981}
+.btn.sky{background:#0284c7}
+.btn.ghost{background:transparent;border:1px solid var(--s6);color:var(--s3)}
+.btn.rose{background:transparent;border:1px solid #e11d48;color:var(--ro3)}
+.btn.wa{background:#25D366;color:#000}
+.btn.sm{padding:5px 10px;min-height:32px;font-size:13px}
+.btn.full{width:100%}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
+.pill i{width:8px;height:8px;border-radius:50%}
+.pill.VERDE{background:rgba(16,185,129,.15);color:var(--em3)}.pill.VERDE i{background:var(--em4)}
+.pill.AMARILLO{background:rgba(245,158,11,.15);color:var(--am3)}.pill.AMARILLO i{background:var(--am4)}
+.pill.ROJO{background:rgba(244,63,94,.15);color:var(--ro3)}.pill.ROJO i{background:var(--ro4)}
+.pill.none{color:var(--tenue)}
+.mini{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tenue)}
+.pos{color:var(--em3)} .neg{color:var(--ro3)} .warn{color:var(--am3)} .muted{color:var(--tenue)}
+.carlist{display:flex;flex-direction:column;gap:10px}
+.car{display:block;text-decoration:none;color:inherit}
+.car:hover{border-color:#475569;background:rgba(30,41,59,.7)}
+.car b{font-size:15px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.metrics div{background:rgba(15,23,42,.6);border-radius:8px;padding:6px 8px}
+.metrics strong{display:block;font-size:15px}
+.note-demo{border:1px dashed #475569;border-radius:12px;padding:12px 14px;color:var(--s3);font-size:13px;background:rgba(15,23,42,.5);margin-bottom:14px}
+.note-demo b{color:#fff}
+/* Evaluador */
+.res{border:1px solid var(--borde);border-radius:12px;background:rgba(30,41,59,.7);padding:16px}
+.res ul{margin:8px 0;padding-left:18px;color:var(--s3);font-size:13px}
+.offer{background:rgba(37,99,235,.15);border:1px solid rgba(59,130,246,.5);border-radius:12px;padding:12px 14px;margin:10px 0}
+.offer .v{font-size:30px;font-weight:800;color:#fff}
+.ledger{display:flex;flex-direction:column;font-size:13px}
+.ledger div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid rgba(51,65,85,.6)}
+.ledger div.b{font-weight:700}
+.boxr{background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.4);color:var(--ro3);border-radius:10px;padding:10px 12px;font-size:13px}
+.boxe{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);border-radius:10px;padding:10px 12px}
+.boxb{background:rgba(37,99,235,.1);border:1px solid rgba(59,130,246,.35);border-radius:10px;padding:10px 12px}
+.toggle{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--s3);cursor:pointer}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle .sw{flex:none;width:44px;height:24px;border-radius:999px;background:var(--s6);position:relative;transition:background .2s}
+.toggle .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s}
+.toggle input:checked+.sw{background:var(--acento)}
+.toggle input:checked+.sw::after{transform:translateX(20px)}
+.toggle input:focus-visible+.sw{outline:2px solid #60a5fa;outline-offset:2px}
+.striped div:nth-child(odd){background:rgba(15,23,42,.5)}
+.striped div{display:flex;justify-content:space-between;padding:7px 10px;border-radius:6px;font-size:13px}
+/* Subastas */
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.stab{border:1px solid var(--borde);background:transparent;border-radius:10px;padding:6px 12px;font-size:13px;color:var(--s3)}
+.stab[aria-pressed="true"]{background:rgba(16,185,129,.15);border-color:var(--em4);color:var(--em4);font-weight:600}
+.stab.add{border-style:dashed}
+.upl{border:1px dashed rgba(16,185,129,.6);border-radius:12px;padding:14px;background:rgba(6,78,59,.12)}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}
+.cnt div{border-radius:10px;padding:8px;text-align:center;background:rgba(30,41,59,.6)}
+.cnt b{display:block;font-size:20px}
+.cnt .v{background:rgba(6,78,59,.3);color:var(--em3)} .cnt .a{background:rgba(120,53,15,.3);color:var(--am3)} .cnt .r{background:rgba(136,19,55,.3);color:var(--ro3)}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 12px}
+.fbar select{width:auto}
+.chip{border:1px solid var(--s6);background:transparent;border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--s3);min-height:32px}
+.chip[aria-pressed="true"]{background:rgba(14,165,233,.15);border-color:#38bdf8;color:var(--sk3)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,1fr)}}
+.lot{position:relative;border:1px solid var(--borde);border-radius:12px;background:rgba(30,41,59,.5);padding:10px;display:flex;flex-direction:column;gap:4px;text-align:left;color:inherit}
+.lot.superada{border-color:rgba(244,63,94,.7)} .lot.cerca{border-color:rgba(245,158,11,.7)} .lot.conMargen{border-color:rgba(16,185,129,.7)}
+.lot .dot{width:10px;height:10px;border-radius:50%}
+.dot.VERDE{background:var(--em4)} .dot.AMARILLO{background:var(--am4)} .dot.ROJO{background:var(--ro4)}
+.badge{font-size:10.5px;font-weight:700;border-radius:999px;padding:1px 7px}
+.badge.listo{background:rgba(14,165,233,.2);color:var(--sk3)} .badge.gane{background:rgba(16,185,129,.2);color:var(--em3)}
+.badge.perdi{background:rgba(244,63,94,.2);color:var(--ro3)} .badge.descarte{background:rgba(100,116,139,.3);color:var(--s3)}
+.lot .yr{font-size:13px;font-weight:700}
+.lot .md{font-size:13px;color:var(--s3);margin-top:-3px}
+.lot small{font-size:11px;color:var(--tenue)}
+.bx2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.bx2 div{border-radius:8px;padding:5px 6px;background:rgba(15,23,42,.6)}
+.bx2 strong{display:block;font-size:13px}
+.bx2 .pa.superada{background:rgba(136,19,55,.35)} .bx2 .pa.cerca{background:rgba(120,53,15,.35)} .bx2 .pa.conMargen{background:rgba(6,78,59,.35)}
+.bx2 .pm{background:rgba(6,78,59,.3);color:var(--em3)}
+.lot .ft{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11.5px}
+.lot .ft a,.linkish{color:var(--sk3);background:none;border:0;padding:0;font-size:inherit;text-decoration:underline}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:16px}
+.modal[hidden]{display:none}
+.sheet{width:100%;max-width:448px;background:var(--fondo);border:1px solid var(--borde);border-radius:16px;padding:16px;margin:auto 0}
+@media (min-width:1024px){.sheet{max-width:1024px}.work{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+.t3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.t3 div{background:rgba(30,41,59,.6);border-radius:10px;padding:8px}
+.t3 strong{display:block;font-size:16px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--s6);background:transparent;border-radius:8px;padding:6px 10px;font-size:13px;color:var(--s3);min-height:36px}
+.opt[aria-pressed="true"]{background:rgba(37,99,235,.2);border-color:#3b82f6;color:#fff;font-weight:600}
+.wsec{border:1px solid var(--borde);border-radius:12px;padding:12px;margin-bottom:12px;background:rgba(30,41,59,.35)}
+.wsec h4{margin:0 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--s3)}
+.big-em{font-size:30px;font-weight:800;color:var(--em3)}
+.risk{border-radius:10px;padding:8px 10px;font-size:13px;margin:8px 0}
+.risk.bajo{background:rgba(16,185,129,.12);color:var(--em3)} .risk.medio{background:rgba(245,158,11,.12);color:var(--am3)} .risk.alto{background:rgba(244,63,94,.12);color:var(--ro3)}
+.hist .e{border-top:1px solid var(--borde);padding:10px 0}
+/* Fotos */
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.ph div{height:96px;border-radius:8px;background:linear-gradient(135deg,#334155,#1e293b);display:flex;align-items:flex-end;justify-content:flex-start;padding:6px;font-size:11px;color:var(--s3)}
+.sev{font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px}
+.sev.leve{background:rgba(16,185,129,.2);color:var(--em3)} .sev.moderado{background:rgba(245,158,11,.2);color:var(--am3)} .sev.severo{background:rgba(244,63,94,.2);color:var(--ro3)}
+.act{font-size:11px;border-radius:999px;padding:1px 8px;background:rgba(100,116,139,.3);color:var(--s3)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:60;background:#f5d547;color:#12263a;font-weight:600;font-size:13px;border-radius:10px;padding:10px 14px;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="demo-bar"><b>Vista de ejemplo.</b> La información real de Hoja de Puja es privada del dueño: aquí solo ves la interfaz, con carros, lotes y montos inventados. <a href="../../../index.html#trabajos">Volver a la web</a></div>
+<header class="top"><div class="in"><span aria-hidden="true">🔨</span><h1>Hoja de Puja</h1><span class="tag">Datos de ejemplo</span></div></header>
+<main id="app"></main>
+<nav class="tabs" aria-label="Secciones"><div class="in" id="tabs"></div></nav>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => (n < 0 ? '−$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US');
+const num = v => { const n = parseFloat(String(v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; };
+let toastT;
+function toast(msg){ const t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 3200); }
+const OFF = 'En esta vista de ejemplo está apagado. En la app real ';
+
+/* ===== Reglas y tarifas (valores por defecto de la app; editables en Ajustes) ===== */
+const FAB = {
+  min: 2000, pctImp: 30, capital: 12000, tx: 6.25, desc: 7, dias: 45, tituloReg: 150, detallado: 60, colchon: 400, limGDN: 4, gdn: false,
+  comision: 500, transporte: 200, gate: 79, env: 15, tituloEnvio: 20, insp: 150, transpPart: 0
+};
+let R = {...FAB};
+const BUYER = [[50,25],[100,45],[200,80],[300,120],[400,120],[450,160],[500,160],[600,185],[700,210],[800,230],[900,250],[1999.99,255],[2999.99,415],[3999.99,565],[4999.99,765],[5999.99,865],[6999.99,915],[7999.99,915],[8999.99,1030],[9999.99,1030],[999999,1070]];
+const VBID = [[100,0],[500,49],[1000,59],[1500,79],[2000,89],[4000,99],[6000,109],[8000,139],[999999,149]];
+const LUJO = ['BMW','Mercedes-Benz','Mercedes','Audi','Volkswagen','Volvo','Porsche','Jaguar','Land Rover','Mini','Fiat','Alfa Romeo','Maserati','Bentley','Ferrari','Lamborghini','Rolls-Royce','Saab','Peugeot','Renault','Lexus','Infiniti','Acura','Cadillac','Lincoln','Genesis'];
+const rango = (v, t) => { for (const [h, f] of t) if (v <= h) return f; return t[t.length - 1][1]; };
+
+function feeLines(canal, o, opt = {}){
+  if (canal === 'broker') return [
+    ['Tarifa de comprador (Copart)', rango(o, BUYER)], ['Puja virtual', rango(o, VBID)], ['Gate fee', R.gate], ['Environmental fee', R.env],
+    ['Envío de título', R.tituloEnvio], ['Comisión del broker', opt.com ? opt.com(o) : R.comision], ['Transporte', opt.transp ?? R.transporte]];
+  if (canal === 'particular') return [['Inspección mecánica', R.insp], ['Transporte', R.transpPart]];
+  return [];
+}
+function cuenta(sell, o, canal, fijos, opt){
+  const fl = feeLines(canal, o, opt), fees = fl.reduce((a, x) => a + x[1], 0);
+  const imp = R.gdn ? 0 : o * R.tx / 100, total = o + fees + imp + fijos, gan = sell - total;
+  return {o, fl, fees, imp, total, gan, ganDesp: gan > 0 ? gan * (1 - R.pctImp / 100) : gan};
+}
+function ofertaMax(sell, canal, fijos, opt){
+  for (let o = Math.floor(sell / 25) * 25; o >= 0; o -= 25){ const c = cuenta(sell, o, canal, fijos, opt); if (c.gan >= R.min) return c; }
+  return null;
+}
+
+/* ===== Carros evaluados (inventados) ===== */
+const DANOS = [['ninguno','Ninguno'],['menor','Menor'],['granizo','Granizo'],['mecanico','Mecánico'],['delantero','Delantero'],['trasero_lateral','Trasero / lateral'],['inundacion','Inundación'],['fuego','Fuego'],['estructural','Estructural']];
+const TITULOS = [['limpio','Limpio'],['salvamento','Salvamento'],['reconstruido','Reconstruido'],['otro','Otro']];
+const PRENDE = [['rd','Prende y camina (run & drive)'],['prende','Prende (sin confirmar que camina)'],['no','No prende']];
+const HIST = [['ok','Revisado, OK'],['no','No revisado'],['problemas','Con problemas']];
+const CANALES = [['broker','Subasta por broker (Copart / IAAI)'],['particular','Particular (Marketplace / OfferUp)'],['tradein','Trade-in del dealer'],['dealer','Subasta de dealers (Manheim / ADESA)']];
+const newCar = () => ({id: 0, año: '', marca: '', modelo: '', version: '', motor: '', lote: '', millas: '', canal: 'broker', tarjeta: false, titulo: 'limpio', dano: 'ninguno', prende: 'rd', hist: 'ok',
+  comps: ['', '', ''], fuentes: ['', '', ''], desc: R.desc, rep: 0, tituloReg: R.tituloReg, detallado: R.detallado, colchon: R.colchon, otros: 0, inv: ''});
+let CARS = [
+  {...newCar(), id: 1, año: 2019, marca: 'Toyota', modelo: 'Camry', version: 'SE', motor: '2.5L I4', lote: '90418273', millas: 68400, dano: 'menor', comps: [17800, 18400, 17500], fuentes: ['Marketplace', 'CarGurus', 'Marketplace'], rep: 900},
+  {...newCar(), id: 2, año: 2017, marca: 'Ford', modelo: 'F-150', version: 'XLT', motor: '3.5L V6', lote: '90377125', millas: 128300, dano: 'delantero', comps: [24500, 26800, 23900], fuentes: ['Marketplace', 'KBB', 'CarGurus'], rep: 2600},
+  {...newCar(), id: 3, año: 2016, marca: 'Nissan', modelo: 'Altima', version: '2.5 S', motor: '2.5L I4', lote: '90256604', millas: 141000, titulo: 'salvamento', dano: 'trasero_lateral', comps: [9800, 10400, ''], fuentes: ['Marketplace', 'Marketplace', ''], rep: 1400},
+  {...newCar(), id: 4, año: 2016, marca: 'Honda', modelo: 'Civic', version: 'LX', motor: '2.0L I4', lote: '', millas: 88100, canal: 'particular', comps: [11800, 12400, 11500], fuentes: ['Marketplace', 'CarGurus', 'OfferUp'], rep: 300}
+];
+
+function evalCar(c){
+  const v = c.comps.map(num).filter(x => x > 0), prom = v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0;
+  const sell = prom * (1 - num(c.desc) / 100), fijos = num(c.rep) + num(c.tituloReg) + num(c.detallado) + num(c.colchon) + num(c.otros);
+  const opt = c.canal === 'broker' && c.tarjeta ? {} : {};
+  const mx = sell > 0 ? ofertaMax(sell, c.canal === 'dealer' ? 'broker' : c.canal, fijos, opt) : null;
+  const rojo = [], amar = [], soft = [];
+  if (c.titulo !== 'limpio') rojo.push('Título no limpio');
+  if (['inundacion', 'fuego', 'estructural'].includes(c.dano)) rojo.push('Daño grave (inundación, fuego o estructural)');
+  if (c.prende === 'no') rojo.push('No prende');
+  if (c.hist === 'problemas') rojo.push('Historial del VIN con problemas');
+  if (v.length < 2) rojo.push('Menos de 2 comparables');
+  if (!mx) rojo.push('No existe oferta que deje la ganancia mínima');
+  if (['mecanico', 'delantero'].includes(c.dano)) amar.push('Daño mecánico o delantero');
+  if (c.prende === 'prende') amar.push('Prende pero sin confirmar que camina');
+  if (num(c.millas) > 150000) amar.push('Más de 150,000 millas'); else if (num(c.millas) > 120000) soft.push('Aviso: más de 120,000 millas');
+  if (LUJO.some(m => m.toLowerCase() === String(c.marca).trim().toLowerCase())) amar.push('Marca europea o de lujo');
+  if (c.hist === 'no') amar.push('Historial del VIN no revisado');
+  if (mx && mx.total > R.capital) amar.push('El total necesario supera mi capital disponible');
+  if (v.length >= 2 && (Math.max(...v) - Math.min(...v)) / prom > .2) amar.push('Los comparables varían más de 20%');
+  const nivel = rojo.length ? 'ROJO' : amar.length ? 'AMARILLO' : 'VERDE';
+  return {prom, sell, fijos, mx, nivel, motivos: rojo.length ? rojo : amar, soft, n: v.length};
+}
+const pill = n => n ? `<span class="pill ${n}"><i></i>${n}</span>` : '<span class="pill none">sin evaluar</span>';
+
+/* ===== Vistas ===== */
+const TABS = [['carros', '🚗', 'Carros'], ['subastas', '📂', 'Subastas'], ['fotos', '📸', 'Fotos'], ['evaluar', '➕', 'Evaluar'], ['ajustes', '⚙️', 'Ajustes']];
+function route(){
+  const h = (location.hash || '#carros').slice(1), [v, id] = h.split('/');
+  $('#tabs').innerHTML = TABS.map(([k, ic, l]) => `<a href="#${k}" ${(v === k || (k === 'carros' && !TABS.some(t => t[0] === v))) ? 'aria-current="page"' : ''}><span aria-hidden="true">${ic}</span>${l}</a>`).join('');
+  const app = $('#app'); app.className = v === 'subastas' ? 'wide' : '';
+  if (v === 'evaluar') viewEval(id ? CARS.find(c => c.id === +id) : null);
+  else if (v === 'subastas') viewSubastas();
+  else if (v === 'fotos') viewFotos();
+  else if (v === 'ajustes') viewAjustes();
+  else viewCarros();
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+function viewCarros(){
+  $('#app').innerHTML = `<div class="note-demo"><b>Así ve el dueño su herramienta.</b> Evalúa carros de subasta y calcula la oferta máxima que deja su ganancia mínima. Todo lo que ves aquí es inventado; los carros y cifras reales son privados.</div>
+  <div class="row between"><h2>Carros evaluados</h2><a class="btn" href="#evaluar" style="text-decoration:none">+ Evaluar nuevo</a></div>
+  <div class="carlist" style="margin-top:14px">${CARS.length ? CARS.map(c => { const e = evalCar(c), m = e.mx;
+    return `<a class="card car" href="#evaluar/${c.id}"><div class="row between"><div><b>${c.año || c.marca ? esc(`${c.año} ${c.marca} ${c.modelo}`) : 'Carro sin identificar'}</b><div class="muted" style="font-size:12.5px">${c.lote ? 'Lote ' + esc(c.lote) + ' · ' : ''}${num(c.millas) ? num(c.millas).toLocaleString('en-US') + ' mi' : 'millas —'}</div></div>${pill(e.nivel)}</div>
+      <div class="metrics"><div><span class="mini">Oferta máx.</span><strong>${m ? money(m.o) : '—'}</strong></div><div><span class="mini">Necesito</span><strong>${m ? money(m.total) : '—'}</strong></div><div><span class="mini">Ganancia</span><strong class="${m && m.gan > 0 ? 'pos' : 'neg'}">${m ? money(m.gan) : '—'}</strong></div></div></a>`; }).join('')
+    : `<div class="card" style="border-style:dashed;text-align:center"><div style="font-size:28px">🚗</div><p>Todavía no has evaluado ningún carro.</p><a class="btn" href="#evaluar" style="text-decoration:none">Evaluar mi primer carro</a></div>`}</div>`;
+}
+
+/* ---------- Evaluar carro ---------- */
+let EC = null;
+const sel = (k, opts, val, dis) => `<select data-k="${k}">${opts.map(([v, l]) => `<option value="${v}" ${v === val ? 'selected' : ''} ${dis && dis(v) ? 'disabled' : ''}>${l}</option>`).join('')}</select>`;
+const inp = (k, l, val, ph = '', type = 'text') => `<label class="f">${l}<input data-k="${k}" type="${type}" inputmode="${type === 'number' ? 'decimal' : 'text'}" value="${esc(val)}" placeholder="${esc(ph)}"></label>`;
+function viewEval(car){
+  EC = car ? JSON.parse(JSON.stringify(car)) : newCar();
+  $('#app').innerHTML = `<h2>Evaluar carro</h2><p class="sub">${car ? 'Carro guardado (de ejemplo). Cambia cualquier dato y el resultado se recalcula.' : 'Llena los datos del carro y mira la oferta máxima.'}</p>
+  <div id="resBox"></div>
+  <div class="stack" style="margin-top:14px">
+   <section class="card"><h3 class="sec-t">Identificación del carro</h3>
+    <div class="boxe" style="margin-bottom:10px"><b class="pos">⚡ Pegar info del lote (lo más rápido)</b><textarea rows="2" placeholder="En la página del lote de Copart: selecciona todo (Ctrl+A)…" style="margin:8px 0"></textarea><button class="btn em sm" data-off="lee el texto del lote y llena los campos solo.">Leer info del lote</button></div>
+    <div class="boxb" style="margin-bottom:10px"><label class="f">O pegar solo el enlace de Copart / IAAI<input placeholder="https://www.copart.com/lot/..."></label><button class="btn sm" style="margin-top:8px" data-off="lee el enlace y prellena el carro.">Leer enlace</button></div>
+    <label class="f">VIN (sirve aunque esté incompleto / con ***)<div class="row" style="flex-wrap:nowrap"><input placeholder="ej. 1HGBH41J*** (Copart tapa el final)"><button class="btn sm" data-off="decodifica el VIN con la base pública de NHTSA.">Decodificar</button></div></label>
+    <div class="g2" style="margin-top:10px">${inp('año', 'Año', EC.año, '', 'number')}${inp('marca', 'Marca', EC.marca)}${inp('modelo', 'Modelo', EC.modelo)}${inp('version', 'Versión', EC.version)}${inp('motor', 'Motor', EC.motor)}${inp('lote', 'Número de lote', EC.lote)}</div></section>
+   <section class="card"><h3 class="sec-t">Canal de compra</h3><label class="f">Canal${sel('canal', CANALES, EC.canal, v => v === 'dealer' && !R.gdn)}</label>
+    ${!R.gdn ? '<p class="warn" style="font-size:12px;margin:6px 0 0">La subasta de dealers necesita licencia GDN (actívala en Ajustes).</p>' : ''}
+    <label class="toggle" style="margin-top:10px"><input type="checkbox" data-k="tarjeta" ${EC.tarjeta ? 'checked' : ''}><span class="sw" aria-hidden="true"></span>Pago con tarjeta de crédito (fondos no asegurados)</label></section>
+   <section class="card"><h3 class="sec-t">Condición del carro</h3><div class="g2">
+    <label class="f">Tipo de título${sel('titulo', TITULOS, EC.titulo)}</label><label class="f">Daño principal${sel('dano', DANOS, EC.dano)}</label>
+    <label class="f">Prende y camina${sel('prende', PRENDE, EC.prende)}</label>${inp('millas', 'Millas', EC.millas, 'ej. 118000', 'number')}
+    <label class="f">Historial del VIN${sel('hist', HIST, EC.hist)}</label></div></section>
+   <section class="card"><h3 class="sec-t">Estimador de reventa</h3><div id="comps"></div>
+    <button class="btn ghost sm" id="addComp" style="margin-top:8px">+ Agregar comparable</button>
+    <div class="g2" style="margin-top:10px">${inp('desc', 'Descuento venta rápida (%)', EC.desc, '', 'number')}<div></div>
+     <div class="boxb"><span class="mini">Promedio comparables</span><div id="promV" style="font-weight:700"></div></div>
+     <div class="boxe"><span class="mini">Precio de venta realista</span><div id="sellV" class="pos" style="font-weight:800;font-size:18px"></div></div></div></section>
+   <section class="card"><h3 class="sec-t">Costos del carro</h3><div class="g2">${inp('rep', 'Reparaciones estimadas', EC.rep, '', 'number')}${inp('tituloReg', 'Título y registro TX', EC.tituloReg, '', 'number')}${inp('detallado', 'Detallado', EC.detallado, '', 'number')}${inp('colchon', 'Colchón (sorpresas)', EC.colchon, '', 'number')}${inp('otros', 'Otros', EC.otros, '', 'number')}</div></section>
+   <section class="card" id="sensBox"></section>
+   <section class="card"><h3 class="sec-t">Modo inverso: si ofrezco…</h3>${inp('inv', 'Mi oferta', EC.inv, 'ej. 9000', 'number')}<div class="g2" style="margin-top:10px" id="invBox"></div></section>
+   <div class="row"><button class="btn" data-off="guarda el carro en tu lista.">${car ? 'Guardar cambios' : 'Guardar carro'}</button>${car ? '<button class="btn rose" data-off="borra el carro (pide confirmación).">Borrar</button>' : ''}</div>
+  </div>`;
+  renderComps(); renderEval();
+}
+function renderComps(){
+  $('#comps').innerHTML = EC.comps.map((v, i) => `<div class="g2" style="grid-template-columns:1fr 1fr auto;align-items:end;margin-bottom:6px">${inp('comp' + i, 'Comparable ' + (i + 1) + ' ($)', v, '', 'number')}${inp('fuente' + i, 'Fuente (opcional)', EC.fuentes[i])}<button class="btn ghost sm" data-rm="${i}" aria-label="Quitar comparable ${i + 1}" ${EC.comps.length <= 3 ? 'disabled' : ''}>✕</button></div>`).join('');
+  $('#addComp').disabled = EC.comps.length >= 5;
+}
+function renderEval(){
+  const e = evalCar(EC), m = e.mx;
+  $('#promV').textContent = e.n ? money(e.prom) : '—'; $('#sellV').textContent = e.n ? money(e.sell) : '—';
+  $('#resBox').innerHTML = `<div class="res"><div class="row between"><h3 class="sec-t" style="margin:0">Resultado</h3>${pill(e.nivel)}</div>
+    ${e.motivos.length || e.soft.length ? `<ul>${e.motivos.concat(e.soft).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '<p class="muted" style="font-size:13px">Sin alertas.</p>'}
+    ${m ? `<div class="offer"><span class="mini">Oferta máxima</span><div class="v">${money(m.o)}</div></div>
+     <div class="ledger"><div><span>Precio de venta realista</span><span>${money(e.sell)}</span></div><div><span>Oferta (puja)</span><span>−${money(m.o)}</span></div>
+     ${m.fl.map(([l, v]) => `<div><span>${l}</span><span>−${money(v)}</span></div>`).join('')}
+     <div><span>Impuesto de venta TX</span><span>−${money(m.imp)}</span></div><div><span>Costos fijos (reparaciones, título, detallado, colchón, otros)</span><span>−${money(e.fijos)}</span></div>
+     <div class="b"><span>Dinero que necesito en total</span><span>${money(m.total)}</span></div><div class="b"><span>Ganancia (antes de impuestos)</span><span class="${m.gan > 0 ? 'pos' : 'neg'}">${money(m.gan)}</span></div>
+     <div><span>Ganancia después (aparto ${R.pctImp}%)</span><span>${money(m.ganDesp)}</span></div></div>`
+    : `<div class="boxr" style="margin-top:10px">No hay ninguna oferta (ni siquiera $0) que deje la ganancia mínima de ${money(R.min)}. Agrega comparables o reduce costos.</div>`}</div>`;
+  const canal = EC.canal === 'dealer' ? 'broker' : EC.canal;
+  if (m){ const s = (rep, f) => cuenta(e.sell * f, m.o, canal, e.fijos + rep).gan;
+    $('#sensBox').hidden = false;
+    $('#sensBox').innerHTML = `<h3 class="sec-t">Análisis de sensibilidad</h3><div class="striped">${[['Escenario base', s(0, 1)], ['Reparaciones +$500', s(500, 1)], ['Se vende 10% más barato', s(0, .9)], ['Ambas cosas', s(500, .9)]].map(([l, g]) => `<div><span>${l}</span><b class="${g > 0 ? 'pos' : 'neg'}">${money(g)}</b></div>`).join('')}</div><p class="muted" style="font-size:12px;margin:8px 0 0">Ganancia antes de impuestos, manteniendo la oferta máxima.</p>`;
+  } else $('#sensBox').hidden = true;
+  const o = num(EC.inv);
+  $('#invBox').innerHTML = o > 0 && e.n ? (c => `<div class="boxb"><span class="mini">Necesito en total</span><div style="font-weight:700">${money(c.total)}</div></div><div class="boxe"><span class="mini">Ganaría (antes de imp.)</span><div class="${c.gan > 0 ? 'pos' : 'neg'}" style="font-weight:700">${money(c.gan)}</div></div>`)(cuenta(e.sell, o, canal, e.fijos))
+    : '<p class="muted" style="font-size:12.5px;margin:0">Escribe una oferta para ver cuánto necesitas y cuánto ganarías.</p>';
+}
+document.addEventListener('input', e => {
+  const k = e.target.dataset.k; if (!k) return;
+  if (EC && $('#resBox')){
+    const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    if (k.startsWith('comp')) EC.comps[+k.slice(4)] = v; else if (k.startsWith('fuente')) EC.fuentes[+k.slice(6)] = v; else EC[k] = v;
+    renderEval(); return;
+  }
+  if (e.target.closest('#ajForm')){ R[k] = e.target.type === 'checkbox' ? e.target.checked : num(e.target.value); }
+});
+document.addEventListener('change', e => { if (e.target.dataset.k && e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', {bubbles: true})); });
+document.addEventListener('click', e => {
+  const off = e.target.closest('[data-off]'); if (off){ toast(OFF + off.dataset.off); return; }
+  if (e.target.id === 'addComp' && EC.comps.length < 5){ EC.comps.push(''); EC.fuentes.push(''); renderComps(); renderEval(); }
+  const rm = e.target.closest('[data-rm]'); if (rm && EC.comps.length > 3){ EC.comps.splice(+rm.dataset.rm, 1); EC.fuentes.splice(+rm.dataset.rm, 1); renderComps(); renderEval(); }
+});
+
+/* ---------- Subastas ---------- */
+const BROKERS = {adv: {n: '🤝 AutoBidMaster Advanced', pct: .05, min: 299}, prem: {n: '🏆 AutoBidMaster Premium', pct: .04, min: 150}, mapa: {n: '🅜 MAPA', flat: 500}, yo: {n: '🙋 Yo directo', flat: 0}};
+const brokerCom = b => o => BROKERS[b].flat ?? Math.max(BROKERS[b].min, BROKERS[b].pct * o);
+const COSM = ['granizo', 'menor', 'ninguno'];
+const L = (lote, año, marca, modelo, motor, sale, millas, real, danoTxt, dano, tituloTxt, titulo, retail, puja, w = {}) =>
+  ({lote, año, marca, modelo, motor, sale, millas, real, danoTxt, dano, tituloTxt, titulo, retail, puja, junk: false,
+    broker: 'adv', pujaMano: null, modo: 'reparar', margen: 15, rd: 'rd', llave: true, airbags: false, dano2: 'ninguno', notas: '',
+    precios: ['', '', ''], reacond: 500, transp: 77, rep: '', piso: '', res: 'pendiente', remate: '', ...w});
+let LOTS = [
+  L('91506233', 2018, 'TOYOTA', 'COROLLA LE', '1.8L 4', 'TX - DALLAS', 74210, true, 'MINOR DENT/SCRATCHES', 'menor', 'CERTIFICATE OF TITLE', 'limpio', 14800, 3150, {precios: [15200, 14600, 15900], rep: 700, piso: 9800}),
+  L('91488710', 2019, 'HONDA', 'ACCORD SPORT', '1.5L 4', 'TX - FT. WORTH', 61880, true, 'HAIL', 'granizo', 'CERTIFICATE OF TITLE', 'limpio', 19600, 6900, {precios: [19400, 20100, 18900], rep: 1300, piso: 12500}),
+  L('91530418', 2017, 'CHEVROLET', 'SILVERADO 1500 LT', '5.3L 8', 'TX - DALLAS SOUTH', 132400, true, 'FRONT END', 'delantero', 'CERTIFICATE OF TITLE', 'limpio', 25900, 8400, {precios: [24800, 26200, ''], rep: 3100, piso: 15000}),
+  L('91472095', 2020, 'NISSAN', 'SENTRA SV', '2.0L 4', 'TX - HOUSTON', 48900, true, 'REAR END', 'trasero_lateral', 'CERTIFICATE OF TITLE', 'limpio', 15100, 4600),
+  L('91519962', 2016, 'FORD', 'ESCAPE SE', '1.6L 4', 'TX - DALLAS', 156700, true, 'MECHANICAL', 'mecanico', 'CERTIFICATE OF TITLE', 'limpio', 9900, 1250),
+  L('91466341', 2019, 'BMW', '330I', '2.0L 4', 'TX - FT. WORTH', 58300, true, 'SIDE', 'trasero_lateral', 'CERTIFICATE OF TITLE', 'limpio', 22400, 7800),
+  L('91540087', 2015, 'HYUNDAI', 'ELANTRA SE', '1.8L 4', 'TX - HOUSTON', 0, false, 'MINOR DENT/SCRATCHES', 'menor', 'CERTIFICATE OF TITLE', 'limpio', 7900, 375),
+  L('91498754', 2021, 'KIA', 'FORTE LXS', '2.0L 4', 'TX - DALLAS SOUTH', 39600, true, 'WATER/FLOOD', 'inundacion', 'SALVAGE CERTIFICATE', 'salvamento', 16800, 2900),
+  L('91511628', 2018, 'JEEP', 'GRAND CHEROKEE LAREDO', '3.6L 6', 'TX - DALLAS', 97200, true, 'HAIL', 'granizo', 'CERTIFICATE OF TITLE', 'limpio', 21300, 9200, {precios: [21900, 22500, 21000], rep: 1400, piso: 14500, res: 'perdi', remate: 10350}),
+  L('91459377', 2017, 'TOYOTA', 'TACOMA SR5', '3.5L 6', 'TX - FT. WORTH', 118900, true, 'FRONT END', 'delantero', 'CERTIFICATE OF TITLE (P)', 'otro', 24700, 7100),
+  L('91524410', 2016, 'MAZDA', 'CX-5 TOURING', '2.5L 4', 'TX - HOUSTON', 112300, true, 'MINOR DENT/SCRATCHES', 'menor', 'CERTIFICATE OF TITLE', 'limpio', 11800, 2450, {precios: [12600, 12100, 13000], rep: 600, piso: 8200, res: 'gane', remate: 2600}),
+  L('91535581', 2019, 'DODGE', 'CHARGER SXT', '3.6L 6', 'TX - DALLAS', 86400, true, 'UNDERCARRIAGE', 'estructural', 'SALVAGE CERTIFICATE', 'salvamento', 17200, 3300),
+  L('91547702', 2014, 'OTHER', 'GENERADOR INDUSTRIAL', '—', 'TX - DALLAS', 0, false, 'ALL OVER', 'menor', 'BILL OF SALE', 'otro', 2100, 180, {junk: true})
+];
+const SESS = [{id: 'tx', label: 'Texas · mar, 15 dic 2026'}];
+const HIST0 = [{car: '2017 Honda Civic LX', res: 'perdi', tope: 5175, rem: 5600}, {car: '2016 Toyota Camry SE', res: 'gane', tope: 4925, rem: 4700}, {car: '2018 Ford Fusion SE', res: 'descarte', tope: 0, rem: 0}];
+let F = {sort: 'oportunidad', listos: false, limpio: false, cosm: false, lujo: false}, showHist = false, OPEN = null;
+
+function score(l){
+  if (l.junk) return {s: -999, nivel: 'ROJO', mot: ['No es un carro para revender (equipo, herramienta o parts-only)']};
+  let s = 0; const r = [], a = [], ok = [];
+  if (COSM.includes(l.dano)){ s += 40; ok.push(`Daño cosmético (${l.danoTxt.toLowerCase()})`); }
+  else if (['delantero', 'trasero_lateral'].includes(l.dano)){ s += 15; a.push(`Daño moderado (${l.danoTxt.toLowerCase()})`); }
+  else if (l.dano === 'mecanico'){ s -= 10; a.push('Daño mecánico'); }
+  else { s -= 40; r.push(`Daño grave (${l.danoTxt.toLowerCase()})`); }
+  if (l.titulo === 'limpio') s += 20; else if (l.titulo === 'otro'){ s -= 30; r.push('Título pendiente/parts (P) — verificar'); } else { s -= 40; r.push('Título no limpio (salvamento/reconstruido)'); }
+  if (!l.real){ s -= 15; a.push('Millas no reales (Not Actual/Exempt)'); } else { s += 10; if (l.millas > 150000){ s -= 15; a.push(`Millas altas (${l.millas.toLocaleString('en-US')})`); } else if (l.millas > 120000) s -= 5; }
+  if (LUJO.some(m => m.toUpperCase() === l.marca)){ s -= 15; a.push('Marca de lujo/europea (repuestos caros)'); }
+  const mg = l.retail - l.puja; if (mg > 8000){ s += 25; ok.push(`Margen amplio (~${money(mg)} bajo retail)`); } else if (mg > 4000){ s += 12; ok.push(`Margen medio (~${money(mg)} bajo retail)`); }
+  if (l.puja > R.capital){ s -= 30; r.push('La puja actual ya supera tu capital'); } else if (l.puja <= 500) s += 8;
+  return {s, nivel: r.length ? 'ROJO' : a.length ? 'AMARILLO' : 'VERDE', mot: [...r, ...a, ...ok]};
+}
+const pujaAct = l => l.pujaMano ?? l.puja;
+function work(l){
+  const v = l.precios.map(num).filter(x => x > 0); if (!v.length) return null;
+  const prom = v.reduce((a, b) => a + b, 0) / v.length, rep = num(l.rep);
+  const otros = (l.llave ? 0 : 250) + (l.airbags ? 1500 : 0) + num(l.transp);
+  const asis = l.modo === 'asis', mg = Math.min(90, num(l.margen)) / 100;
+  const sell = asis ? Math.max(0, prom - rep) * (1 - mg) : prom * .93;
+  const fijos = (asis ? 0 : rep) + R.tituloReg + num(l.reacond) + R.colchon + otros;
+  const opt = {com: brokerCom(l.broker), transp: 0};
+  const mx = ofertaMax(sell, 'broker', fijos, opt);
+  let risk = null;
+  if (mx && num(l.piso) > 0){ const loss = mx.total - num(l.piso); risk = loss <= 0 ? ['bajo', '🛡️ Riesgo bajo: si no se vende como esperas, el dealer te lo compra y recuperas lo invertido.'] : loss <= R.min ? ['medio', `⚠️ Riesgo medio: en el peor caso perderías hasta ${money(loss)}.`] : ['alto', `🔴 Riesgo alto: en el peor caso perderías hasta ${money(loss)}.`]; }
+  return {prom, sell, fijos, mx, risk, otros, opt};
+}
+const status = (l, w) => !w || !w.mx ? '' : pujaAct(l) >= w.mx.o ? 'superada' : pujaAct(l) >= .9 * w.mx.o ? 'cerca' : 'conMargen';
+const isListo = l => l.precios.some(x => num(x) > 0) || l.pujaMano != null || l.res !== 'pendiente';
+
+function viewSubastas(){
+  const all = LOTS.map(l => ({l, sc: score(l), w: work(l)})), real = all.filter(x => !x.l.junk);
+  let list = real.filter(x => (!F.listos || isListo(x.l)) && (!F.limpio || x.l.titulo === 'limpio') && (!F.cosm || COSM.includes(x.l.dano)) && (!F.lujo || !LUJO.some(m => m.toUpperCase() === x.l.marca)));
+  const srt = {oportunidad: (a, b) => b.sc.s - a.sc.s, menor: (a, b) => pujaAct(a.l) - pujaAct(b.l), margen: (a, b) => (b.l.retail - pujaAct(b.l)) - (a.l.retail - pujaAct(a.l)), anio: (a, b) => b.l.año - a.l.año}[F.sort];
+  list.sort(srt);
+  const n = k => real.filter(x => x.sc.nivel === k).length, listos = real.filter(x => isListo(x.l)).length;
+  const hist = HIST0.concat(LOTS.filter(l => ['gane', 'perdi', 'descarte'].includes(l.res)).map(l => ({car: `${l.año} ${cap(l.marca)} ${cap(l.modelo)}`, res: l.res, tope: (work(l)?.mx?.o) || 0, rem: num(l.remate)})));
+  $('#app').innerHTML = `<h2>Subastas</h2><p class="sub">Sube el CSV del día y trabaja cada carro: fotos, precio y tu oferta.</p>
+   <div class="stabs">${SESS.map(s => `<button class="stab" aria-pressed="true">${s.label} · ${real.length}</button>`).join('')}<button class="stab add" data-off="agrega otra sesión por estado.">+ estado</button></div>
+   <div class="row" style="font-size:12.5px;margin-bottom:12px"><span class="muted">Trabajando en ${SESS[0].label}</span><button class="linkish" data-off="cambia la fecha de la sesión.">Cambiar fecha</button><button class="btn em sm" data-off="abre una sesión nueva.">+ Nueva sesión</button><button class="linkish" data-off="renombra la sesión.">✎ renombrar</button><button class="btn sky sm" id="histBtn" style="margin-left:auto" aria-pressed="${showHist}">📓 Historial (${hist.length})</button></div>
+   <div class="upl"><div class="row between"><b>📂 CSV de Copart · ${SESS[0].label}</b><span class="pos" style="font-size:12px">✓ guardado</span></div>
+    <div class="row" style="margin-top:8px"><button class="btn em sm" data-off="lees el CSV que bajas de Copart.">Agregar otro CSV</button><span class="muted" style="font-size:12.5px">lotes-ejemplo.csv</span><button class="btn ghost sm" data-off="guarda un PDF con las fichas listas.">Guardar PDF de listos (${listos})</button></div></div>
+   ${showHist ? histPanel(hist) : ''}
+   <div class="cnt"><div><b>${real.length}</b>carros</div><div class="v"><b>${n('VERDE')}</b>verde</div><div class="a"><b>${n('AMARILLO')}</b>amarillo</div><div class="r"><b>${n('ROJO')}</b>rojo</div></div>
+   <p class="muted" style="font-size:12px;margin:0">${all.length - real.length} lote descartado (equipo/herramientas/parts-only).</p>
+   <div class="fbar"><label class="sr" for="sortSel">Ordenar</label><select id="sortSel">${[['oportunidad', 'Ordenar: oportunidad'], ['menor', 'Ordenar: menor puja'], ['margen', 'Ordenar: mayor margen'], ['anio', 'Ordenar: año más nuevo']].map(([v, l]) => `<option value="${v}" ${F.sort === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+    ${[['listos', `Solo listos ✓ (${listos})`], ['limpio', 'Solo título limpio'], ['cosm', 'Solo daño cosmético'], ['lujo', 'Ocultar lujo']].map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${F[k]}">${l}</button>`).join('')}</div>
+   <div class="grid">${list.length ? list.map(({l, sc, w}) => { const st = status(l, w), b = l.res !== 'pendiente' ? l.res : isListo(l) ? 'listo' : '';
+     return `<button class="lot ${st}" data-lot="${l.lote}" aria-label="Abrir ficha del lote ${l.lote}, ${l.año} ${cap(l.marca)} ${cap(l.modelo)}">
+      <div class="row between"><span class="dot ${sc.nivel}" title="${sc.nivel}"></span>${b ? `<span class="badge ${b}">${{listo: 'listo ✓', gane: 'gané ✅', perdi: 'perdí ❌', descarte: 'descarté'}[b]}</span>` : ''}</div>
+      <span class="yr">${l.año} ${esc(l.marca)}</span><span class="md">${esc(l.modelo)}</span><small>Lote ${l.lote}</small><small>${l.sale}</small>
+      <small>🚗 ${l.millas ? l.millas.toLocaleString('en-US') + ' mi' : '—'}${l.real ? '' : ' <span class="warn">(no real)</span>'}</small>
+      <div class="bx2"><div class="pa ${st}"><span class="mini">Puja actual${l.pujaMano != null ? ' ✎' : ''}</span><strong>${money(pujaAct(l))}</strong></div><div class="pm"><span class="mini">Tu puja máx.</span><strong>${w && w.mx ? money(w.mx.o) : '—'}</strong></div></div>
+      <div class="ft"><span class="linkish" style="text-decoration:underline">Ver en Copart ↗</span><span class="muted">abrir</span></div></button>`; }).join('')
+     : `<p class="muted" style="grid-column:1/-1">${F.listos ? 'Aún no hay fichas marcadas como listas en este estado. Trabaja un carro (precio, puja o condición) y aquí aparecerá.' : 'Ningún carro cumple esos filtros.'}</p>`}</div>`;
+}
+const cap = s => String(s).toLowerCase().replace(/(^|[\s-])(\S)/g, (m, a, b) => a + b.toUpperCase());
+function histPanel(h){
+  const g = h.filter(x => x.res === 'gane').length, p = h.filter(x => x.res === 'perdi'), d = h.filter(x => x.res === 'descarte').length;
+  const gap = p.length ? p.reduce((a, x) => a + (x.rem - x.tope), 0) / p.length : 0;
+  return `<section class="card hist" style="margin-top:12px"><h3 class="sec-t">📓 Historial de pujas</h3>
+   <div class="cnt" style="margin-top:0"><div><b>${h.length}</b>total</div><div class="r"><b>${p.length}</b>perdidas</div><div class="v"><b>${g}</b>ganadas</div><div><b>${d}</b>descartes</div></div>
+   ${p.length ? `<p class="warn" style="font-size:12.5px">Cuando pierdes, en promedio te ganan por ${money(gap)} sobre tu tope.</p>` : ''}
+   ${h.map(x => `<div class="e"><div class="row between"><b>${esc(x.car)}</b><span class="badge ${x.res}">${{gane: 'gané ✅', perdi: 'perdí ❌', descarte: 'descarté'}[x.res]}</span></div>
+    ${x.res !== 'descarte' ? `<div class="g3" style="margin-top:6px;font-size:12.5px"><div><span class="mini">Tu tope</span><br>${money(x.tope)}</div><div><span class="mini">Se remató</span><br>${x.rem ? money(x.rem) : '—'}</div><div><span class="mini">Diferencia</span><br><span class="${x.rem > x.tope ? 'neg' : 'pos'}">${x.rem ? money(x.rem - x.tope) : '—'}</span></div></div>` : ''}</div>`).join('')}</section>`;
+}
+function openLot(lote){ OPEN = LOTS.find(l => l.lote === lote); renderSheet(); $('#modal').hidden = false; document.body.style.overflow = 'hidden'; setTimeout(() => $('#mClose')?.focus(), 30); }
+function closeLot(){ $('#modal').hidden = true; document.body.style.overflow = ''; const lote = OPEN?.lote; OPEN = null; viewSubastas(); document.querySelector(`[data-lot="${lote}"]`)?.focus(); }
+const opt = (k, v, l, cur) => `<button class="opt" data-w="${k}" data-v="${v}" aria-pressed="${String(cur) === String(v)}">${l}</button>`;
+function renderSheet(){
+  const l = OPEN, w = work(l), sc = score(l), st = status(l, w);
+  $('#sheet').innerHTML = `<div class="row between"><div><h2 id="mTitle" style="font-size:18px">${l.año} ${esc(cap(l.marca))} ${esc(cap(l.modelo))}</h2><span class="muted" style="font-size:12.5px">Lote ${l.lote} · ${esc(l.motor)}</span></div><button class="btn ghost sm" id="mClose" aria-label="Cerrar ficha">✕</button></div>
+   <div class="t3"><div><span class="mini">Puja actual</span><strong>${money(pujaAct(l))}</strong><small class="${st === 'superada' ? 'neg' : st === 'cerca' ? 'warn' : 'pos'}">${{superada: 'ya se pasó ✕', cerca: 'cerca del tope ⚠', conMargen: 'aún te sirve ✓'}[st] || ''}</small></div>
+    <div><span class="mini">Retail Copart</span><strong>${money(l.retail)}</strong></div><div><span class="mini">Puja máx.</span><strong class="pos">${w && w.mx ? money(w.mx.o) : '—'}</strong><small class="muted">${w && w.mx ? 'ROI ' + (w.mx.gan / w.mx.total * 100).toFixed(1) + '%' : ''}</small></div></div>
+   ${st === 'superada' ? `<div class="boxr" style="margin-bottom:10px">⚠️ La puja actual (${money(pujaAct(l))}) ya alcanzó tu máximo (${money(w.mx.o)}). A este precio ya no deja tu ganancia mínima.</div>` : ''}
+   <div class="row" style="margin-bottom:12px"><span class="pill ${COSM.includes(l.dano) ? 'VERDE' : 'AMARILLO'}">${esc(l.danoTxt.toLowerCase())}</span><span class="pill ${l.titulo === 'limpio' ? 'VERDE' : 'ROJO'}">${l.titulo === 'limpio' ? 'título limpio' : esc(l.tituloTxt.toLowerCase())}</span><span class="pill ${l.real ? 'none' : 'ROJO'}">${l.millas ? l.millas.toLocaleString('en-US') + ' mi' : 'millas —'}${l.real ? '' : ' (no real)'}</span>${pill(sc.nivel)}</div>
+   <div class="work"><div>
+    <div class="wsec"><h4>¿Con qué broker compras?</h4><div class="opts">${Object.entries(BROKERS).map(([k, b]) => opt('broker', k, b.n, l.broker)).join('')}</div></div>
+    <div class="wsec"><label class="f">Puja actual en Copart ($) — actualízala a mano<div class="row" style="flex-wrap:nowrap"><input data-wi="pujaMano" type="number" inputmode="decimal" value="${pujaAct(l)}"><button class="btn ghost sm" data-w="pujaMano" data-v="">usar CSV</button></div></label></div>
+    <div class="wsec"><h4>¿Qué vas a hacer con el carro?</h4><div class="opts">${opt('modo', 'reparar', '🔧 Reparar y vender', l.modo)}${opt('modo', 'asis', '⚡ Vender as-is (con el daño)', l.modo)}</div>
+     ${l.modo === 'asis' ? `<label class="f" style="margin-top:8px">Margen del comprador as-is (%)<input data-wi="margen" type="number" value="${esc(l.margen)}"></label>` : ''}</div>
+    <div class="wsec"><h4>✅ Condición</h4><div class="opts">${opt('rd', 'rd', '🟢 Run & Drive', l.rd)}${opt('rd', 'prende', '🟡 Solo prende', l.rd)}${opt('rd', 'no', '🔴 No arranca', l.rd)}</div>
+     <p class="mini" style="margin:10px 0 4px">¿Tiene llave?</p><div class="opts">${opt('llave', 'true', 'Sí', l.llave)}${opt('llave', 'false', 'No +$250', l.llave)}</div>
+     <p class="mini" style="margin:10px 0 4px">¿Airbags desplegados?</p><div class="opts">${opt('airbags', 'false', 'No', l.airbags)}${opt('airbags', 'true', 'Sí +$1,500', l.airbags)}</div>
+     <p class="mini" style="margin:10px 0 4px">Daño secundario</p><div class="opts">${['Ninguno', 'Mecánico', 'Estructura', 'Inundación', 'Eléctrico'].map(x => opt('dano2', x.toLowerCase(), x, l.dano2)).join('')}</div>
+     ${l.rd === 'no' ? '<p class="neg" style="font-size:12.5px">⚠️ No arranca: puede esconder una falla cara. Súmale colchón.</p>' : ''}${['estructura', 'inundación'].includes(l.dano2) ? '<p class="neg" style="font-size:12.5px">⚠️ Estructura o inundación: riesgo alto aunque se vea bien.</p>' : ''}</div>
+    <div class="wsec"><h4>📸 Fotos → estimado de reparación</h4><div class="row"><button class="btn sky sm" data-off="eliges las fotos del lote.">Elegir fotos</button><button class="btn em sm" data-off="la IA mira las fotos y estima la reparación (ver la pestaña Fotos).">Analizar con IA</button></div>
+     <label class="f" style="margin-top:8px">Reparación estimada ($)<input data-wi="rep" type="number" value="${esc(l.rep)}" placeholder="ej. 1200"></label>
+     ${l.dano === 'granizo' ? `<div class="opts" style="margin-top:6px">${[1200, 1300, 1400].map((v, i) => opt('rep', v, `${money(v)} ${['bajo', 'promedio', 'alto'][i]}`, l.rep)).join('')}</div>` : ''}</div>
+   </div><div>
+    <div class="wsec"><h4>💵 Precio del carro normal en el mercado (reparado/sin daño)</h4><div class="opts" style="margin-bottom:8px">${['Marketplace', 'Craigslist', 'CarGurus', 'KBB valor'].map(x => `<button class="opt" data-off="abre la búsqueda en ${x}.">${x} ↗</button>`).join('')}</div>
+     <div class="g3">${l.precios.map((p, i) => `<label class="f">Precio ${i + 1}<input data-wi="precio${i}" type="number" value="${esc(p)}"></label>`).join('')}</div>
+     <p class="muted" style="font-size:12.5px;margin:8px 0 0">${w ? `Promedio ${money(w.prom)} → venta realista ${money(w.prom * .93)} (−7% venta rápida)` : 'Escribe al menos un precio.'}</p></div>
+    <div class="wsec"><div class="g2"><label class="f">Inversión obligatoria: llantas + aceite + detail ($)<input data-wi="reacond" type="number" value="${esc(l.reacond)}"></label><label class="f">Transporte a DFW ($)<input data-wi="transp" type="number" value="${esc(l.transp)}"></label></div></div>
+    <div class="wsec"><h4>🛡️ Piso — valor de recompra del dealer (tu red de seguridad)</h4><div class="opts" style="margin-bottom:8px">${['KBB Cash Offer', 'CarMax', 'Carvana'].map(x => `<button class="opt" data-off="abre la oferta de ${x}.">${x} ↗</button>`).join('')}</div><input data-wi="piso" type="number" value="${esc(l.piso)}" placeholder="ej. 9000" aria-label="Piso en dólares"></div>
+    <div id="wRes">${resBlock(l, w)}</div>
+    <div class="wsec"><h4>📓 Resultado de la subasta</h4><div class="opts">${opt('res', 'pendiente', '⚪ Pendiente', l.res)}${opt('res', 'gane', '✅ Gané', l.res)}${opt('res', 'perdi', '❌ Perdí', l.res)}${opt('res', 'descarte', '🚫 Descarté', l.res)}</div>
+     ${['gane', 'perdi'].includes(l.res) ? `<label class="f" style="margin-top:8px">¿En cuánto se remató? (precio ganador, sin fees)<input data-wi="remate" type="number" value="${esc(l.remate)}" placeholder="Ej. 9800"></label>${l.res === 'perdi' && num(l.remate) && w && w.mx ? `<p class="warn" style="font-size:12.5px">Te ganaron por ${money(num(l.remate) - w.mx.o)} sobre tu tope de ${money(w.mx.o)}.</p>` : ''}<p class="pos" style="font-size:12px">✓ guardado en el historial</p>` : ''}</div>
+   </div></div>
+   <div class="row between" style="margin-top:8px"><button class="linkish" data-off="abre el lote en Copart.">Ver lote en Copart ↗</button><button class="btn em" id="mSave">✓ Guardar y salir</button></div>`;
+}
+function resBlock(l, w){
+  if (!w) return '<div class="wsec"><p class="muted" style="margin:0">Agrega el precio de Facebook Marketplace para calcular tu oferta.</p></div>';
+  if (!w.mx) return `<div class="boxr" style="margin-bottom:12px">Con ese precio de venta y esos gastos no deja tu mínimo de ${money(R.min)}. Busca uno más barato o confirma que se vende más caro.</div>`;
+  const m = w.mx, roi = m.gan / m.total * 100;
+  return `<div class="wsec" style="border-color:rgba(16,185,129,.5);background:rgba(6,78,59,.18)"><span class="mini">Puja máxima a ofrecer (sin fees)</span><div class="big-em">${money(m.o)}</div><p class="muted" style="font-size:12px;margin:0">Esto escribes en la subasta. Los fees y gastos van aparte ↓</p>
+   ${w.risk ? `<div class="risk ${w.risk[0]}">${w.risk[1]}</div>` : ''}
+   <div class="g2" style="margin-top:8px"><div><span class="mini">Dinero total que necesitas</span><br><b>${money(m.total)}</b></div><div><span class="mini">Ganancia (antes IRS)</span><br><b class="pos">${money(m.gan)}</b></div><div><span class="mini">ROI (antes IRS)</span><br><b>${roi.toFixed(1)}%</b></div><div><span class="mini">ROI después IRS (−30%)</span><br><b>${(roi * .7).toFixed(1)}%</b></div></div>
+   <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--sk3);font-size:13px">Ver desglose de gastos y por qué</summary>
+    <p class="mini" style="margin:8px 0 4px">¿Por qué ese tope?</p><div class="ledger"><div><span>Venta realista</span><span>${money(w.sell)}</span></div><div><span>− Ganancia mínima</span><span>${money(R.min)}</span></div><div><span>− Gastos aparte de la puja</span><span>${money(m.total - m.o)}</span></div><div class="b"><span>= Tope de puja</span><span>${money(m.o)}</span></div></div>
+    <p class="mini" style="margin:10px 0 4px">Gastos aparte de la puja — total ${money(m.total - m.o)}</p><div class="ledger">${m.fl.filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span><span>${money(v)}</span></div>`).join('')}<div><span>Impuesto de venta TX (${R.tx}%)</span><span>${money(m.imp)}</span></div>
+    ${l.modo === 'asis' ? '' : `<div><span>Reparación</span><span>${money(num(l.rep))}</span></div>`}<div><span>Título y registro TX</span><span>${money(R.tituloReg)}</span></div><div><span>Llantas, aceite y detail</span><span>${money(num(l.reacond))}</span></div><div><span>Colchón (sorpresas)</span><span>${money(R.colchon)}</span></div>${w.otros ? `<div><span>Transporte y extras</span><span>${money(w.otros)}</span></div>` : ''}</div></details>
+   <button class="btn wa full" style="margin-top:10px" data-off="manda la ficha por WhatsApp a quien te ayuda a pujar.">📲 Enviar por WhatsApp</button></div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target;
+  if (t.id === 'histBtn'){ showHist = !showHist; viewSubastas(); return; }
+  const f = t.closest('[data-f]'); if (f){ F[f.dataset.f] = !F[f.dataset.f]; viewSubastas(); return; }
+  const lot = t.closest('[data-lot]'); if (lot){ openLot(lot.dataset.lot); return; }
+  if (t.id === 'mClose' || t.id === 'mSave' || t === $('#modal')){ closeLot(); return; }
+  const w = t.closest('[data-w]'); if (w && OPEN){ const k = w.dataset.w, v = w.dataset.v;
+    OPEN[k] = k === 'pujaMano' ? null : (v === 'true' ? true : v === 'false' ? false : k === 'rep' ? +v : v);
+    const y = $('#modal').scrollTop; renderSheet(); $('#modal').scrollTop = y; document.querySelector(`[data-w="${k}"][data-v="${v}"]`)?.focus(); }
+});
+document.addEventListener('input', e => {
+  const k = e.target.dataset.wi; if (!k || !OPEN) return;
+  if (k.startsWith('precio')) OPEN.precios[+k.slice(6)] = e.target.value; else if (k === 'pujaMano') OPEN.pujaMano = e.target.value === '' ? null : num(e.target.value); else OPEN[k] = e.target.value;
+  $('#wRes').innerHTML = resBlock(OPEN, work(OPEN));
+});
+document.addEventListener('change', e => { if (e.target.id === 'sortSel'){ F.sort = e.target.value; viewSubastas(); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && OPEN) closeLot(); });
+
+/* ---------- Fotos ---------- */
+function viewFotos(){
+  const P = [['Defensa delantera', 'moderado', 'reemplazar', 180, 380], ['Faro delantero izquierdo', 'severo', 'reemplazar', 120, 320], ['Cofre / capó', 'moderado', 'reparar', 120, 300], ['Radiador', 'leve', 'revisar', 90, 250]];
+  const rp = [P.reduce((a, x) => a + x[3], 0), P.reduce((a, x) => a + x[4], 0)], mo = [450, 900];
+  $('#app').innerHTML = `<h2>Daños por fotos</h2><p class="sub">Estimado de reparación a partir de las fotos del lote.</p>
+   <section class="card" style="border-style:dashed;border-color:rgba(56,189,248,.6)"><b>📸 Analizar daños por fotos</b>
+    <p class="muted" style="font-size:13px">Sube fotos del lote y la IA te da una <b>orientación</b> del daño visible, no una cotización. Confírmalo con tu bodyshop.</p>
+    <div class="row"><button class="btn sky sm" data-off="eliges hasta 12 fotos del lote.">Elegir fotos</button><span class="muted" style="font-size:12.5px">4 foto(s) de ejemplo</span></div>
+    <div class="ph">${['Frente', 'Lado izquierdo', 'Faro', 'Cofre'].map(x => `<div aria-hidden="true">${x}</div>`).join('')}</div>
+    <div class="g4"><input value="2018" aria-label="Año"><input value="Honda" aria-label="Marca"><input value="Civic" aria-label="Modelo"><input value="Front End" aria-label="Daño reportado"></div>
+    <button class="btn em full" style="margin-top:10px" data-off="la IA analiza las fotos. Abajo ves un reporte de ejemplo.">Analizar daños con IA</button></section>
+   <p class="mini" style="margin:16px 0 8px">Reporte de ejemplo</p>
+   <section class="card stack">
+    <div class="boxe"><span class="mini">Estimado total (repuestos + mano de obra)</span><div class="pos" style="font-size:24px;font-weight:800">${money(rp[0] + mo[0])} – ${money(rp[1] + mo[1])}</div>
+     <div class="muted" style="font-size:12.5px">Repuestos ${money(rp[0])}–${money(rp[1])} · Mano de obra ${money(mo[0])}–${money(mo[1])}</div><div style="font-size:12.5px;margin-top:4px">Confianza del análisis: <b class="warn">media</b></div></div>
+    <p style="margin:0;color:var(--s3)">Golpe frontal del lado izquierdo: la defensa y el faro se ven rotos y el cofre doblado en la esquina. No se ven bolsas de aire abiertas en las fotos.</p>
+    <div><h3 class="sec-t">Piezas</h3>${P.map(([n, s, a, lo, hi]) => `<div class="row between" style="border-top:1px solid var(--borde);padding:8px 0"><div><b>${n}</b><div class="row" style="gap:6px;margin-top:3px"><span class="sev ${s}">${s}</span><span class="act">${a}</span></div></div><span>${money(lo)}–${money(hi)}</span></div>`).join('')}</div>
+    <div><h3 class="sec-t">Daño visible</h3><ul style="margin:0;padding-left:18px;color:var(--s3)"><li>Defensa delantera rota del lado izquierdo</li><li>Faro izquierdo quebrado</li><li>Cofre doblado en la esquina delantera</li></ul></div>
+    <div style="border:1px solid rgba(245,158,11,.5);border-radius:10px;padding:10px 12px"><h3 class="sec-t warn" style="margin-bottom:6px">⚠️ Lo que la foto no muestra</h3><ul style="margin:0;padding-left:18px;color:var(--s3);font-size:13px"><li>Soportes del radiador y del frente (estructura)</li><li>Sensores, módulos y bolsas de aire</li><li>Alineación y suspensión del lado del golpe</li></ul></div>
+    <p class="muted" style="font-size:12px;margin:0">Estimado de orientación generado por IA sobre daño visible. El costo real lo define tu bodyshop tras revisar el carro en persona.</p></section>`;
+}
+
+/* ---------- Ajustes ---------- */
+function viewAjustes(){
+  const f = (k, l) => `<label class="f">${l}<input data-k="${k}" type="number" inputmode="decimal" value="${R[k]}"></label>`;
+  $('#app').innerHTML = `<h2>Ajustes</h2><p class="sub">Las tarifas y reglas son datos editables. Lo que cambies aquí se usa en todos los cálculos.</p>
+   <div id="ajForm" class="stack">
+    <section class="card"><h3 class="sec-t">Reglas del negocio</h3><div class="g2">${f('min', 'Ganancia mínima por carro')}${f('pctImp', '% para impuestos (ganancia)')}${f('capital', 'Capital disponible')}${f('tx', 'Impuesto de venta TX (%)')}${f('desc', 'Descuento venta rápida (%)')}${f('dias', 'Días máx. en inventario')}${f('tituloReg', 'Título y registro TX')}${f('detallado', 'Detallado')}${f('colchon', 'Colchón (sorpresas)')}${f('limGDN', 'Límite ventas sin GDN')}</div>
+     <label class="toggle" style="margin-top:12px"><input type="checkbox" data-k="gdn" ${R.gdn ? 'checked' : ''}><span class="sw" aria-hidden="true"></span>Tengo licencia GDN (habilita subasta de dealers y quita impuesto de compra)</label></section>
+    <section class="card"><h3 class="sec-t">Subasta por broker (Copart / IAAI)</h3><div class="g2">${f('comision', 'Comisión del broker')}${f('transporte', 'Transporte')}${f('gate', 'Gate fee')}${f('env', 'Environmental fee')}${f('tituloEnvio', 'Envío de título')}</div>
+     <p class="muted" style="font-size:12px">Tablas de tarifa de comprador: 21 rangos (asegurado) / 21 (tarjeta). Puja virtual: 9 rangos. Tarifas basadas en la tabla pública de Copart; confirma antes de pujar.</p></section>
+    <section class="card"><h3 class="sec-t">Particular (Marketplace / OfferUp)</h3><div class="g2">${f('insp', 'Inspección mecánica')}${f('transpPart', 'Transporte')}</div></section>
+    <section class="card"><h3 class="sec-t">Avanzado: tablas de tarifas (JSON)</h3><button class="linkish" data-off="editas las tablas completas en JSON.">Editar el JSON completo…</button></section>
+    <div class="row"><button class="btn" id="ajSave">Guardar ajustes</button><button class="btn ghost" id="ajReset">Restaurar fábrica</button></div>
+    <p class="muted" style="font-size:12px;margin:0">En esta vista de ejemplo los cambios se usan en los cálculos mientras tengas la página abierta; no se guardan.</p></div>`;
+}
+document.addEventListener('click', e => {
+  if (e.target.id === 'ajSave'){ e.target.textContent = '✓ Guardado'; setTimeout(() => { if (e.target.isConnected) e.target.textContent = 'Guardar ajustes'; }, 1800); }
+  if (e.target.id === 'ajReset'){ R = {...FAB}; viewAjustes(); toast('Valores de fábrica restaurados.'); }
+});
+
+route();
+})();
+</script>
+</body>
+</html>
