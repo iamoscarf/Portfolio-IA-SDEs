@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hero órbita con teléfono — Elevation IA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FBFAF7}
+a{color:#151515}a:hover{color:#444}
+button{font-family:inherit;cursor:pointer}
+.hx-wrap{position:relative;width:1280px;height:1000px;margin:0 auto;transform-origin:50% 0}
+.hx-spin{animation:hxSpin 46s linear infinite}
+.hx-badge{animation:hxBadge 22s linear infinite}
+.hx-fa{animation:hxFa 6s ease-in-out infinite}
+.hx-fb{animation:hxFb 6.8s ease-in-out infinite}
+.hx-pop{animation:hxPop .5s cubic-bezier(.2,1.3,.4,1) both}
+.hx-pulse{stroke-dasharray:22 600;animation:hxPulse 5s cubic-bezier(.45,0,.3,1) infinite}
+.hx-tw{animation:hxTw 4s ease-in-out infinite}
+.hx-chip:hover{box-shadow:inset 0 0 0 1px #151515}
+@keyframes hxSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes hxBadge{to{transform:rotate(360deg)}}
+@keyframes hxFa{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes hxFb{0%,100%{translate:0 0}50%{translate:0 -8px}}
+@keyframes hxPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes hxPulse{0%{stroke-dashoffset:22;opacity:0}10%{opacity:1}60%{opacity:1}75%,100%{stroke-dashoffset:-300;opacity:0}}
+@keyframes hxTw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(45deg)}}
+@media (max-width:1279px){.hx-wrap{transform:scale(.86);margin-bottom:-140px}}
+@media (max-width:1099px){.hx-wrap{transform:scale(.72);margin-bottom:-280px}}
+@media (max-width:899px){.hx-wrap{width:auto;height:auto;transform:none;margin:0;display:flex;flex-direction:column;align-items:center;gap:20px;padding:24px 0}.hx-abs{position:static!important;transform:none!important;rotate:none!important}.hx-hide{display:none!important}}
+@media (prefers-reduced-motion:reduce){.hx-spin,.hx-badge,.hx-fa,.hx-fb,.hx-pop,.hx-pulse,.hx-tw{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #FBFAF7; color: #151515; font-family: Inter, system-ui, sans-serif; overflow: hidden; padding: 0 16px; box-sizing: border-box">
+<div class="hx-wrap">
+
+<div class="hx-abs" style="position: absolute; left: 0; right: 0; top: 46px; display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 6">
+<span style="display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: #FFFFFF; box-shadow: inset 0 0 0 1px #EBE9E4; font-size: 13px; font-weight: 500; color: #3A3936">Demo en vivo · datos de ejemplo</span>
+<h1 style="margin: 0; text-align: center; font-family: Newsreader, Georgia, serif; color: #121212; letter-spacing: -0.045em"><span style="display: block; font-weight: 500; font-size: 92px; line-height: 0.92">Tu negocio,</span><span style="display: block; font-style: italic; font-weight: 400; font-size: 90px; line-height: 0.98">funcionando solo.</span></h1>
+<p style="margin: 0; max-width: 520px; text-align: center; font-size: 17px; line-height: 1.45; color: #8B8A87">Elige tu negocio y lo que te quita tiempo.<br>Mira a la IA contestar, agendar y cobrar por ti.</p>
+<div style="display: flex; gap: 14px; margin-top: 6px">
+<a href="#agendar" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 24px; background: #141414; color: #FFFFFF; font-size: 15px; font-weight: 500; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5)">Agenda una llamada <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6h9M7 2.5L10.5 6 7 9.5"></path></svg></a>
+<button onClick="{{replay}}" style="display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px 0 14px; border-radius: 24px; border: none; background: #FDFCFA; box-shadow: inset 0 0 0 1px #ECEBE7, 0 6px 18px -12px rgba(0,0,0,.18); font-size: 15px; font-weight: 500; color: #151515"><span style="display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #141414; align-items: center; justify-content: center"><svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1.5 .6v6.8L7 4z" fill="#FFFFFF"></path></svg></span>Ver demo otra vez</button>
+</div>
+</div>
+
+<div class="hx-hide" style="position: absolute; inset: 0; perspective: 1800px; perspective-origin: 640px 640px; pointer-events: none; z-index: 1">
+<div style="position: absolute; inset: 0; transform-style: preserve-3d">
+<div style="position: absolute; left: 640px; top: 700px; width: 0; height: 0; transform-style: preserve-3d">
+<div style="position: absolute; left: 0; top: 0; transform-style: preserve-3d; transform: rotateX(14deg) rotateZ(-3deg)">
+<div class="hx-spin" style="position: absolute; left: 0; top: 0; transform-style: preserve-3d">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="10">
+<div style="position: absolute; left: {{p.l}}px; top: {{p.t}}px; width: {{p.w}}px; height: {{p.h}}px; transform: rotateY({{p.phi}}deg) translateZ(300px); transform-style: preserve-3d">
+<div style="position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; background: {{p.bg}}; box-shadow: inset 0 0 0 1px #FFFFFF, inset 0 -14px 24px rgba(0,0,0,.04); overflow: hidden">
+<sc-if value="{{p.hasText}}" hint-placeholder-val="{{true}}">
+<span style="position: absolute; left: 16px; top: 50%; margin-top: -13px; width: 26px; height: 26px; border-radius: 8px; background: {{p.grad}}"></span>
+<span style="position: absolute; left: 52px; top: 50%; margin-top: -19px; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; color: #191919; white-space: nowrap">{{p.title}}</span>
+<span style="position: absolute; left: 52px; top: 50%; margin-top: 4px; font-size: 11px; color: #6E6D69; white-space: nowrap">{{p.sub}}</span>
+</sc-if>
+</div>
+<div style="position: absolute; inset: 0; border-radius: 14px; backface-visibility: hidden; transform: rotateY(180deg); background: #EBEBE9"></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="position: absolute; left: 505px; top: 432px; width: 270px; height: 556px; transform: translateZ(0)">
+<span style="position: absolute; left: -3px; top: 118px; width: 3px; height: 30px; border-radius: 2px 0 0 2px; background: #6F6F73"></span>
+<span style="position: absolute; left: -3px; top: 164px; width: 3px; height: 54px; border-radius: 2px 0 0 2px; background: #6F6F73"></span>
+<span style="position: absolute; right: -3px; top: 178px; width: 3px; height: 78px; border-radius: 0 2px 2px 0; background: #6F6F73"></span>
+<div style="position: absolute; inset: 0; border-radius: 52px; background: linear-gradient(135deg, #9A9A9E 0%, #3B3B3E 18%, #232325 50%, #4A4A4E 82%, #A7A7AB 100%); box-shadow: 0 50px 90px -30px rgba(20,20,20,.55), 0 20px 30px -20px rgba(20,20,20,.35), inset 0 0 0 1px rgba(255,255,255,.18)"></div>
+<div style="position: absolute; inset: 4px; border-radius: 48px; background: #0B0B0C"></div>
+<div style="position: absolute; inset: 11px; border-radius: 41px; overflow: hidden; background: #F4F3EF; display: flex; flex-direction: column">
+<div style="height: 44px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-size: 13px; font-weight: 600; background: #FFFFFF"><span>9:41</span><span style="display: inline-flex; gap: 4px; align-items: center"><span style="width: 15px; height: 9px; border-radius: 2px; background: linear-gradient(90deg, #151515 25%, transparent 25% 35%, #151515 35% 60%, transparent 60% 70%, #151515 70%)"></span><span style="width: 22px; height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1.2px #151515; position: relative"><span style="position: absolute; left: 2px; top: 2px; width: 14px; height: 6px; border-radius: 1px; background: #151515"></span></span></span></div>
+<span style="position: absolute; left: 50%; top: 10px; width: 84px; height: 25px; margin-left: -42px; border-radius: 999px; background: #0B0B0C"></span>
+<div style="flex: none; padding: 8px 14px 10px; background: #FFFFFF; display: flex; align-items: center; gap: 9px; box-shadow: 0 1px 0 #EBE9E4">
+<span style="display: inline-flex; width: 32px; height: 32px; border-radius: 999px; background: {{bizGrad}}; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">{{bizInitial}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-size: 13.5px; font-weight: 600">{{bizName}}</span><span style="font-size: 11px; color: #4C9A5B">● {{chatSub}}</span></span>
+</div>
+<div style="flex: 1; overflow: hidden; padding: 12px 10px; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="3">
+<sc-if value="{{m.mine}}" hint-placeholder-val="{{false}}"><div class="hx-pop" style="align-self: flex-end; max-width: 84%; background: #151515; color: #FFFFFF; padding: 8px 11px; border-radius: 15px 15px 4px 15px; font-size: 12.5px; line-height: 1.4">{{m.text}}</div></sc-if>
+<sc-if value="{{m.theirs}}" hint-placeholder-val="{{true}}"><div class="hx-pop" style="align-self: flex-start; max-width: 84%; background: #FFFFFF; color: #151515; padding: 8px 11px; border-radius: 15px 15px 15px 4px; font-size: 12.5px; line-height: 1.4; box-shadow: 0 1px 0 #E3E1DB">{{m.text}}</div></sc-if>
+</sc-for>
+<sc-if value="{{typing}}" hint-placeholder-val="{{true}}"><span style="align-self: flex-start; font-size: 11px; color: #6E6D69; padding: 0 4px">escribiendo…</span></sc-if>
+</div>
+<div style="flex: none; height: 26px; display: flex; justify-content: center; align-items: center; background: #F4F3EF"><span style="width: 96px; height: 4px; border-radius: 999px; background: #151515"></span></div>
+</div>
+<div style="position: absolute; inset: 11px; border-radius: 41px; background: linear-gradient(125deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 32%); pointer-events: none"></div>
+</div>
+</div>
+</div>
+
+<svg class="hx-hide" viewBox="0 0 1280 1000" aria-hidden="true" style="position: absolute; inset: 0; width: 1280px; height: 1000px; pointer-events: none; z-index: 2; overflow: visible">
+<path d="M 330 640 C 400 640 430 680 505 690" fill="none" stroke="#CFCDC8" stroke-width="1.1"></path>
+<path d="M 955 560 C 880 560 850 600 775 615" fill="none" stroke="#CFCDC8" stroke-width="1.1"></path>
+<path d="M 935 840 C 870 840 840 830 775 820" fill="none" stroke="#CFCDC8" stroke-width="1.1"></path>
+<path class="hx-pulse" d="M 330 640 C 400 640 430 680 505 690" fill="none" stroke="#8F8D88" stroke-width="1.4" stroke-linecap="round"></path>
+<path class="hx-pulse" style="animation-delay: 1.8s" d="M 955 560 C 880 560 850 600 775 615" fill="none" stroke="#8F8D88" stroke-width="1.4" stroke-linecap="round"></path>
+</svg>
+
+<div class="hx-abs" style="position: absolute; left: 64px; top: 460px; width: 272px; rotate: -5deg; z-index: 5">
+<div class="hx-fa" style="padding: 24px; border-radius: 24px; background: #FDFDFC; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(0,0,0,.035), 0 22px 40px -22px rgba(40,35,25,.28); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8B8A87">PASO 1</span>
+<span style="font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2">¿Qué negocio tienes?</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{bizChips}}" as="b" hint-placeholder-count="8">
+<sc-if value="{{b.on}}" hint-placeholder-val="{{false}}"><button onClick="{{b.pick}}" style="min-height: 32px; padding: 0 11px; border-radius: 999px; border: none; background: #151515; color: #FFFFFF; font-size: 12.5px; font-weight: 500">{{b.label}}</button></sc-if>
+<sc-if value="{{b.off}}" hint-placeholder-val="{{true}}"><button class="hx-chip" onClick="{{b.pick}}" style="min-height: 32px; padding: 0 11px; border-radius: 999px; border: none; background: #F1EFEA; color: #2A2926; font-size: 12.5px; font-weight: 500">{{b.label}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="hx-abs" style="position: absolute; left: 950px; top: 430px; width: 262px; rotate: 5deg; z-index: 5">
+<div class="hx-fb" style="padding: 24px; border-radius: 24px; background: #FDFDFC; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(0,0,0,.035), 0 22px 40px -22px rgba(40,35,25,.28); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8B8A87">PASO 2</span>
+<span style="font-size: 19px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2">¿Qué te quita más tiempo?</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{painChips}}" as="p" hint-placeholder-count="4">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{false}}"><button onClick="{{p.pick}}" style="min-height: 36px; padding: 0 14px; border-radius: 12px; border: none; background: #151515; color: #FFFFFF; font-size: 13.5px; font-weight: 500; text-align: left">{{p.title}}</button></sc-if>
+<sc-if value="{{p.off}}" hint-placeholder-val="{{true}}"><button class="hx-chip" onClick="{{p.pick}}" style="min-height: 36px; padding: 0 14px; border-radius: 12px; border: none; background: #F1EFEA; color: #2A2926; font-size: 13.5px; font-weight: 500; text-align: left">{{p.title}}</button></sc-if>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div class="hx-abs" style="position: absolute; left: 935px; top: 760px; width: 280px; rotate: -3deg; z-index: 5">
+<div class="hx-fa" style="padding: 20px 22px; border-radius: 22px; background: #FDFDFC; box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(0,0,0,.035), 0 22px 40px -22px rgba(40,35,25,.28); display: flex; flex-direction: column; gap: 11px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8B8A87">LO QUE HIZO, SIN TI</span>
+<sc-for list="{{actions}}" as="a" hint-placeholder-count="3">
+<sc-if value="{{a.done}}" hint-placeholder-val="{{true}}"><div class="hx-pop" style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; display: inline-flex; width: 22px; height: 22px; border-radius: 999px; background: #151515; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span><span style="font-size: 13.5px; line-height: 1.35; font-weight: 500">{{a.text}}</span></div></sc-if>
+<sc-if value="{{a.pending}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 10px; align-items: flex-start"><span style="flex: none; width: 22px; height: 22px; box-sizing: border-box; border-radius: 999px; border: 1.5px dashed #C9C6BE"></span><span style="font-size: 13.5px; line-height: 1.35; color: #8B8A87">{{a.text}}</span></div></sc-if>
+</sc-for>
+</div>
+</div>
+
+<div class="hx-hide" style="position: absolute; left: 1120px; top: 70px; width: 92px; height: 92px; z-index: 5">
+<svg class="hx-badge" viewBox="0 0 92 92" aria-hidden="true" style="width: 92px; height: 92px"><defs><path id="hxCirc" d="M46 46m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"></path></defs><text style="font-size: 8.4px; font-weight: 600; letter-spacing: 0.2em; fill: #232323"><textPath href="#hxCirc" textLength="228">AUTOMATIZA • ORDENA • CRECE —</textPath></text></svg>
+<svg class="hx-tw" viewBox="-15 -15 30 30" aria-hidden="true" style="position: absolute; left: 31.5px; top: 31.5px; width: 29px; height: 29px"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" fill="#141414"></path></svg>
+</div>
+
+<div class="hx-hide" style="position: absolute; left: 70px; top: 900px; z-index: 5; display: flex; flex-direction: column; gap: 12px">
+<span style="width: 29px; height: 2px; border-radius: 1px; background: #D9D7D2"></span>
+<span style="font-size: 15.5px; line-height: 1.3; color: #8B8A87">Menos caos.<br>Más control.</span>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { biz: 'det', pain: 'msg', shown: 0 };
+  }
+  componentDidMount() { this.play(); }
+  componentWillUnmount() { clearInterval(this.timer); }
+  play() {
+    clearInterval(this.timer);
+    this.setState({ shown: 1 });
+    this.timer = setInterval(() => {
+      const sc = this.scenario();
+      if (!sc || this.state.shown >= sc.msgs.length) { clearInterval(this.timer); return; }
+      this.setState({ shown: this.state.shown + 1 });
+    }, 1400);
+  }
+  grads() {
+    return ['linear-gradient(150deg,#E2FC94,#ACDF40)', 'linear-gradient(150deg,#D2C3FF,#9C84F4)', 'linear-gradient(150deg,#FFC996,#FF964A)', 'linear-gradient(150deg,#B9D4FF,#5E8FF0)', 'linear-gradient(150deg,#FFC0D2,#EF6F98)', 'linear-gradient(150deg,#A8F0DE,#38C4A2)'];
+  }
+  bizData() {
+    return [
+      { id: 'cons', label: 'Construcción', name: 'Remodelaciones del Norte', service: 'remodelar un baño', price: 'desde $4,500', amount: '$1,200', slot: '11:00 a. m.' },
+      { id: 'limp', label: 'Limpieza', name: 'Brillo Limpieza', service: 'una limpieza profunda', price: 'desde $180', amount: '$180', slot: '9:00 a. m.' },
+      { id: 'jard', label: 'Jardinería', name: 'Verde Vivo Landscaping', service: 'el mantenimiento del jardín', price: 'desde $65 por visita', amount: '$260', slot: '8:00 a. m.' },
+      { id: 'rest', label: 'Restaurante', name: 'Taquería La Esquina', service: 'un pedido para 20 personas', price: 'desde $240', amount: '$240', slot: '1:00 p. m.' },
+      { id: 'barb', label: 'Barbería', name: 'Barbería El Patrón', service: 'corte y barba', price: '$35', amount: '$35', slot: '4:00 p. m.' },
+      { id: 'mec', label: 'Taller mecánico', name: 'Taller Hermanos Ruiz', service: 'un cambio de frenos', price: 'desde $220', amount: '$480', slot: '10:00 a. m.' },
+      { id: 'det', label: 'Car detailing', name: 'Strike Detail', service: 'un detail completo de SUV', price: '$220', amount: '$220', slot: '2:00 p. m.' },
+      { id: 'otro', label: 'Otro', name: 'Tu Negocio', service: 'tu servicio', price: '[TU PRECIO]', amount: '[MONTO]', slot: '3:00 p. m.' }
+    ];
+  }
+  painData() {
+    return [
+      { id: 'msg', title: 'Contestar mensajes' },
+      { id: 'cit', title: 'Agendar y recordar citas' },
+      { id: 'cob', title: 'Cobrar a tiempo' },
+      { id: 'gan', title: 'Saber cuánto gano' }
+    ];
+  }
+  scenario() {
+    const b = this.bizData().find((x) => x.id === this.state.biz);
+    const p = this.state.pain;
+    if (!b || !p) return null;
+    const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+    const S = {
+      msg: { sub: 'Responde al instante',
+        msgs: [['c', 'Hola, ¿cuánto cuesta ' + b.service + '?'], ['a', '¡Hola! Para ' + b.service + ' el precio es ' + b.price + '. ¿Te aparto un espacio?'], ['c', 'Sí, ¿tienen el jueves?'], ['a', 'Tengo el jueves a las ' + b.slot + '. ¿Te lo confirmo?'], ['c', 'Perfecto, confírmalo.'], ['a', 'Listo, quedó agendado. Te mando un recordatorio un día antes.']],
+        actions: [[2, 'Respondió en segundos con tu precio'], [4, 'Encontró un espacio libre en tu agenda'], [6, 'Agendó la cita y el recordatorio']] },
+      cit: { sub: 'Recordatorios automáticos',
+        msgs: [['a', 'Hola Ana, te recuerdo tu cita de mañana a las ' + b.slot + ': ' + b.service + '. ¿Confirmas?'], ['c', '¿Se puede mover al viernes?'], ['a', 'Claro. El viernes tengo la misma hora libre. ¿Te sirve?'], ['c', 'Sí, perfecto.'], ['a', 'Listo, quedó el viernes. Te aviso un día antes.']],
+        actions: [[1, 'Envió el recordatorio solo'], [3, 'Reagendó sin que llamaras'], [5, 'Liberó el jueves para otro cliente']] },
+      cob: { sub: 'Cobranza automática',
+        msgs: [['a', 'Hola Luis, tu pago de ' + b.amount + ' por ' + b.service + ' vence mañana. Paga con tarjeta aquí: pagar.ejemplo/4821'], ['c', 'Gracias, ya pagué.'], ['a', 'Recibido, gracias. Te mandé tu recibo por correo.']],
+        actions: [[1, 'Recordó el pago antes de vencer'], [1, 'Mandó un link para pagar con tarjeta'], [3, 'Confirmó el pago y te avisó']] },
+      gan: { sub: 'Tu asistente de negocio',
+        msgs: [['c', '¿Cómo me fue esta semana?'], ['a', 'Vendiste $3,840 en 14 trabajos. Gastos: $1,210. Te quedan $2,630.'], ['c', '¿Qué es lo que más me deja?'], ['a', cap(b.service) + ': es el 40% de lo que ganaste esta semana.']],
+        actions: [[2, 'Juntó tus ventas y gastos'], [2, 'Calculó tu ganancia real'], [4, 'Encontró lo que más te deja']] }
+    };
+    return Object.assign({ biz: b }, S[p]);
+  }
+  renderVals() {
+    const st = this.state;
+    const G = this.grads();
+    const list = this.bizData();
+    const bi = list.findIndex((x) => x.id === st.biz);
+    const biz = list[bi];
+    const sc = this.scenario();
+    const shown = st.shown;
+    const glass = 'linear-gradient(100deg,#EFEFED,#F8F8F7 42%,#E3E3E1)';
+    const dark = 'linear-gradient(90deg,#2C2C2C,#8D8D8D 65%,#D9D9D7)';
+    const P = [
+      [-20, -40, 186, 76, 't', 0, 'Mensajes', 'Respondió en 4 s'],
+      [-4, 100, 164, 66, 't', 1, 'Agenda', 'Jue · ' + biz.slot],
+      [46, 40, 178, 70, 't', 2, 'Cobro', biz.amount + ' recibido'],
+      [-44, 88, 120, 80, 'g'],
+      [92, 150, 150, 66, 'g'],
+      [-104, -30, 160, 84, 't', 3, 'Reseña', '★★★★★ nueva'],
+      [114, -20, 130, 84, 'd'],
+      [152, -34, 176, 80, 't', 5, 'Ganancia', '+$2,630 esta semana'],
+      [-150, 60, 140, 90, 'g'],
+      [-178, 140, 170, 60, 't', 4, 'Recordatorio', 'Enviado a Ana']
+    ];
+    return {
+      panels: P.map((p) => ({ phi: p[0], w: p[2], h: p[3], l: -p[2] / 2, t: p[1] - p[3] / 2,
+        bg: p[4] === 'd' ? dark : glass, hasText: p[4] === 't', grad: p[4] === 't' ? G[p[5]] : 'none', title: p[6] || '', sub: p[7] || '' })),
+      bizChips: list.map((b) => ({ label: b.label, on: b.id === st.biz, off: b.id !== st.biz,
+        pick: () => { this.setState({ biz: b.id, shown: 0 }); setTimeout(() => this.play(), 30); } })),
+      painChips: this.painData().map((p) => ({ title: p.title, on: p.id === st.pain, off: p.id !== st.pain,
+        pick: () => { this.setState({ pain: p.id, shown: 0 }); setTimeout(() => this.play(), 30); } })),
+      bizName: biz.name, bizInitial: biz.name.charAt(0), bizGrad: G[bi % G.length],
+      chatSub: sc ? sc.sub : '',
+      msgs: sc ? sc.msgs.slice(0, shown).map((m) => ({ text: m[1], mine: m[0] === 'c', theirs: m[0] === 'a' })) : [],
+      typing: !!sc && shown < sc.msgs.length && sc.msgs[shown][0] === 'a',
+      actions: sc ? sc.actions.map((a) => ({ text: a[1], done: shown >= a[0], pending: shown < a[0] })) : [],
+      replay: () => this.play()
+    };
+  }
+}
+</script>
+</body>
+</html>
