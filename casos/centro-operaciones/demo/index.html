@@ -877,7 +877,7 @@
   // Custom command
   var input=$('cmdInput'),send=$('sendBtn');
   function execCustom(){var v=input.value.trim(); if(!v)return; input.value='';
-    toast('⚡ Orden recibida: "'+(v.length>46?v.slice(0,46)+'…':v)+'"');
+    toast('⚡ Orden recibida: "'+esc(v.length>46?v.slice(0,46)+'…':v)+'"');
     var low=v.toLowerCase(),picks=[];
     if(/lead|client|contact|respond|whats|mensaj/.test(low))picks.push('leads');
     if(/cita|agend|calendar|reserv/.test(low))picks.push('citas');
