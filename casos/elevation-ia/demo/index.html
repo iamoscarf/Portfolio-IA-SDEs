@@ -314,10 +314,10 @@ tr.new td{animation:hl 1.6s ease-out}
 .device .ph-av.dots i{background:#c9c6be}
 
 /* ===== Anillo 3D (parte 3): todo con CSS, nada de JS por cuadro ===== */
-.orbit{perspective:1800px;perspective-origin:640px 715px}
+.orbit{perspective:1800px;perspective-origin:640px 545px}
 .p3d{position:absolute;inset:0;transform-style:preserve-3d}
 .device{transform:translateZ(0)}
-.ring-a{position:absolute;left:640px;top:715px;width:0;height:0;transform-style:preserve-3d;transition:opacity .45s}
+.ring-a{position:absolute;left:640px;top:545px;width:0;height:0;transform-style:preserve-3d;transition:opacity .45s}
 .tilt{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(14deg) rotateZ(-3deg)}
 .spin{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:hxSpin 46s linear infinite}
 .pan{position:absolute;transform-style:preserve-3d}
@@ -984,7 +984,7 @@ function renderRing(){
   $('#ring').innerHTML = RING.map(([phi, y, w, h, t]) => {
     const i = t === 't' ? pick[k++] : null, n = k - 1;
     const face = i ? `<span class="ic" style="background:${GRADS[n % GRADS.length]}"></span><span class="tt"><b>${esc(i.t)}</b><small>${TAG[i.tag] || 'Con tus datos'}</small></span>` : '';
-    return `<div class="pan ${t === 'd' ? 'dark' : ''} ${i && i.id === it.id ? 'on' : ''}" style="left:${-w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;transform:rotateY(${phi}deg) translateZ(300px)"><div class="f">${face}</div><div class="bk"></div></div>`;
+    return `<div class="pan ${t === 'd' ? 'dark' : ''} ${i && i.id === it.id ? 'on' : ''}" style="left:${-w / 2}px;top:${Math.round(y * .3) - h / 2}px;width:${w}px;height:${h}px;transform:rotateY(${phi}deg) translateZ(300px)"><div class="f">${face}</div><div class="bk"></div></div>`;
   }).join('');
 }
 /* ---------- Franja de detalle: qué es, dónde está la IA, qué se necesita ---------- */
@@ -1546,7 +1546,7 @@ renderBiz(); renderUses(); renderAreas(); renderCards(); start();
 
 /* En modo incrustado, le dice a la página qué alto necesita */
 if (EMBED && parent !== window) {
-  const send = () => parent.postMessage({type: 'asistentes-h', h: document.documentElement.scrollHeight}, '*');
+  const send = () => parent.postMessage({type: 'asistentes-h', h: Math.ceil(document.body.getBoundingClientRect().height)}, '*'); /* alto del contenido: puede bajar sin dejar huecos */
   new ResizeObserver(send).observe(document.body); send();
 }
 })();
