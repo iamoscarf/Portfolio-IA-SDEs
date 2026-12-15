@@ -1,0 +1,10 @@
+# Publicación en Netlify: el formulario de reunión usa Netlify Forms (solo funciona aquí, no en GitHub Pages).
+# Sin paso de compilación: se sirve la carpeta tal cual.
+[build]
+  publish = "."
+
+# Igual que la web del estudio: mientras el nombre sea provisional, que los buscadores no la muestren.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
