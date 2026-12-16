@@ -43,7 +43,8 @@ input::placeholder,textarea::placeholder{color:#64748b}
 input:focus,select:focus,textarea:focus{border-color:#3b82f6;outline:none}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .btn{border:0;border-radius:8px;padding:9px 14px;font-weight:600;background:var(--acento);color:#fff;min-height:40px}
 .btn:hover{background:#3b82f6}
 .btn.em{background:var(--em)}
