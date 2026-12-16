@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · Elevation IA</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="es" href="privacidad.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--white:#fff;--ink:#12263a;--text:#1b2a37;--muted:#51606e;--marker:#f5d547;--line:#d6dde3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--text);font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:48px 16px 72px}
+a{color:var(--ink);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px}
+.back{display:inline-block;font-weight:600}
+h1{color:var(--ink);font-size:2rem;line-height:1.15;margin:0 0 8px;font-weight:800}
+h2{color:var(--ink);font-size:1.15rem;margin:32px 0 6px}
+p,ul{margin:0 0 12px}
+ul{padding-left:1.2em}
+.fine{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);padding-top:16px;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="back" href="en.html">Back to home</a><a href="privacidad.html" hreflang="es" lang="es" data-lang="es">Español</a></div>
+  <h1>Privacy</h1>
+  <p>This is what happens with the information you leave in the form to book a call.</p>
+
+  <h2>What we ask for</h2>
+  <ul>
+    <li>Your type of business and your role.</li>
+    <li>The task you want to improve and the tools you use today.</li>
+    <li>An email or phone number to reach you, and when works best for you.</li>
+  </ul>
+  <p>We do not ask for your customers' information, passwords, or documents. Please do not include them.</p>
+
+  <h2>What we use it for</h2>
+  <p>Only to contact you and prepare the call. We do not sell it or share it for advertising.</p>
+
+  <h2>Where it is stored</h2>
+  <p>The form is received by Netlify, the service that hosts this page, and then reaches us. If you prefer to message us on WhatsApp or call us, that conversation stays in WhatsApp or on our phone.</p>
+  <p>The page loads its font from Google Fonts, so Google receives technical data about your visit (such as your IP address). We do not use cookies, analytics, or advertising. The demos run inside your browser: whatever you type or load in them is not sent anywhere.</p>
+  <p>The only thing the page remembers in your browser is the language you chose.</p>
+
+  <h2>If you want us to delete it</h2>
+  <p>Ask us when we contact you, reply to our message, or write to us on <a href="https://api.whatsapp.com/send?phone=19729008557" target="_blank" rel="noopener">WhatsApp</a> at <a href="tel:+19729008557">(972) 900-8557</a>, and we will delete it.</p>
+
+  <p class="fine">Elevation IA is a provisional name. This page is a trial version.</p>
+</main>
+<script>document.querySelector("[data-lang]").addEventListener("click",function(){try{localStorage.setItem("lang","es")}catch(e){}});document.querySelector(".back").addEventListener("click",function(){try{localStorage.setItem("lang","en")}catch(e){}});</script>
+</body>
+</html>

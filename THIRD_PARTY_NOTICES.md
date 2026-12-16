@@ -8,8 +8,10 @@ La página de inicio (`index.html`) incluye adaptaciones de dos componentes publ
 Se adaptó la técnica de animación; no se usaron imágenes ni textos del autor.
 
 Otras librerías:
-- **three.js** (MIT), cargada desde jsDelivr: https://github.com/mrdoob/three.js
-- **cobe** (MIT), en la demo del Centro de Operaciones: https://github.com/shuding/cobe
+- **three.js 0.160.0** (MIT), alojada en este repo (`vendor/three/`, licencia en `vendor/three/LICENSE`): https://github.com/mrdoob/three.js
+- **cobe 0.6.3** y su dependencia **phenomenon 1.6.0** (MIT), en la demo del Centro de Operaciones, alojadas en este repo (`vendor/cobe/`, licencias en esa carpeta): https://github.com/shuding/cobe
+
+Los archivos de `vendor/three/` y `vendor/cobe/` son copias exactas de los paquetes publicados en npm (integridad sha512 verificada contra el registro). En `cobe.esm.js` solo se cambió la ruta del import de `phenomenon` para que apunte al archivo local.
 - **SheetJS Community Edition** (Apache 2.0), en la demo del Centro de Ventas: ver `casos/centro-ventas/demo/vendor/LICENSE-SheetJS.txt`
 
 ---

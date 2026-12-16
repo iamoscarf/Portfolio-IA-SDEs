@@ -3,8 +3,15 @@
 [build]
   publish = "."
 
-# Igual que la web del estudio: mientras el nombre sea provisional, que los buscadores no la muestren.
 [[headers]]
   for = "/*"
   [headers.values]
+    # Igual que la web del estudio: mientras el nombre sea provisional, que los buscadores no la muestren.
     X-Robots-Tag = "noindex, nofollow"
+    # Solo se cargan recursos propios y las fuentes de Google. 'unsafe-inline' es necesario porque
+    # las páginas y demos son HTML autocontenido con scripts y estilos en línea.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

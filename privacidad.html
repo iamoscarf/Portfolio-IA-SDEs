@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad · Elevation IA</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="en" href="privacy.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
@@ -15,7 +17,8 @@ body{margin:0;background:var(--white);color:var(--text);font:400 1.0625rem/1.6 "
 main{max-width:680px;margin:0 auto;padding:48px 16px 72px}
 a{color:var(--ink);text-underline-offset:3px}
 a:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
-.back{display:inline-block;margin-bottom:32px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:32px}
+.back{display:inline-block;font-weight:600}
 h1{color:var(--ink);font-size:2rem;line-height:1.15;margin:0 0 8px;font-weight:800}
 h2{color:var(--ink);font-size:1.15rem;margin:32px 0 6px}
 p,ul{margin:0 0 12px}
@@ -25,7 +28,7 @@ ul{padding-left:1.2em}
 </head>
 <body>
 <main>
-  <a class="back" href="./">Volver al inicio</a>
+  <div class="top"><a class="back" href="index.html">Volver al inicio</a><a href="privacy.html" hreflang="en" lang="en" data-lang="en">English</a></div>
   <h1>Privacidad</h1>
   <p>Esto es lo que pasa con la información que nos dejas en el formulario para agendar una reunión.</p>
 
@@ -41,12 +44,15 @@ ul{padding-left:1.2em}
   <p>Solo para contactarte y preparar la reunión. No la vendemos ni la compartimos para publicidad.</p>
 
   <h2>Dónde se guarda</h2>
-  <p>El formulario lo recibe Netlify, el servicio donde está alojada esta página, y nos llega a nosotros.</p>
+  <p>El formulario lo recibe Netlify, el servicio donde está alojada esta página, y nos llega a nosotros. Si prefieres escribirnos por WhatsApp o llamarnos, esa conversación queda en WhatsApp o en nuestro teléfono.</p>
+  <p>La página carga su tipografía desde Google Fonts, por lo que Google recibe datos técnicos de tu visita (como tu dirección IP). No usamos cookies, analítica ni publicidad. Las demos funcionan dentro de tu navegador: lo que escribas o cargues en ellas no se envía a ningún lado.</p>
+  <p>La página solo recuerda en tu navegador el idioma que elegiste.</p>
 
   <h2>Si quieres que la borremos</h2>
-  <p>Pídelo cuando te contactemos o responde a nuestro mensaje, y la borramos.</p>
+  <p>Pídelo cuando te contactemos, responde a nuestro mensaje o escríbenos por <a href="https://api.whatsapp.com/send?phone=19729008557" target="_blank" rel="noopener">WhatsApp</a> al <a href="tel:+19729008557">(972) 900-8557</a>, y la borramos.</p>
 
   <p class="fine">Elevation IA es un nombre provisional. Esta página es una versión de prueba.</p>
 </main>
+<script>document.querySelector("[data-lang]").addEventListener("click",function(){try{localStorage.setItem("lang","en")}catch(e){}});document.querySelector(".back").addEventListener("click",function(){try{localStorage.setItem("lang","es")}catch(e){}});</script>
 </body>
 </html>

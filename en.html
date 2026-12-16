@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,10 +6,22 @@
 <title>Elevation IA</title>
 <link rel="alternate" hreflang="es" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
-<script>/* idioma: respeta la elección guardada; si no hay, abre en inglés cuando el navegador está en inglés */
-(function(){try{var p=localStorage.getItem("lang"),here=document.documentElement.lang,nav=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();var want=p||(here==="es"&&nav.indexOf("en")===0?"en":here);if(want!==here)location.replace((want==="en"?"en.html":"index.html")+location.search+location.hash);}catch(e){}})();</script>
+<script>/* idioma: abre en inglés por defecto; el switch ES | EN guarda la elección del visitante */
+(function(){try{var p=localStorage.getItem("lang"),here=document.documentElement.lang,want=(p==="es"||p==="en")?p:"en";if(want!==here)location.replace((want==="en"?"en.html":"index.html")+location.search+location.hash);}catch(e){}})();</script>
 <meta name="description" content="We automate one repetitive task at a time for service businesses in Dallas–Fort Worth.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elevation IA">
+<meta property="og:title" content="Elevation IA · Automation and AI for service businesses in DFW">
+<meta property="og:description" content="We automate one repetitive task at a time for service businesses in Dallas–Fort Worth.">
+<meta property="og:url" content="https://elevation-ia.netlify.app/en.html">
+<meta property="og:image" content="https://elevation-ia.netlify.app/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -326,6 +338,9 @@ textarea{min-height:96px;resize:vertical}
 @media (min-width:600px){.two{grid-template-columns:1fr 1fr}}
 .fine{font-size:.85rem;color:var(--muted)}
 .err{font-size:.85rem;color:#a12a2a;min-height:1.2em}
+.err a{color:inherit;font-weight:600}
+.contact .alt-contact{font-size:1rem}
+.contact .alt-contact a{color:var(--white);font-weight:600;text-underline-offset:3px}
 .row-btns{display:flex;gap:10px;flex-wrap:wrap}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .slot{border:1.5px solid var(--line);background:var(--white);border-radius:6px;padding:10px;text-align:left;cursor:pointer;font-size:.9rem;transition:border-color .15s,background-color .15s}
@@ -364,6 +379,9 @@ footer a{color:var(--muted)}
 .hah-stat b{display:block;font-size:clamp(1.5rem,2.5vw,2.1rem);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
 .hah-stat small{display:block;margin-top:6px;font-size:.85rem;color:var(--muted)}
 .hah-js .hah-stat{opacity:0}
+/* Respaldo: si el 3D no puede cargar, la sección queda como un bloque de texto legible */
+.hah-off{height:auto;min-height:0}.hah-off .hah-scene,.hah-off .hah-count{display:none}
+.hah-off .hah-bar{position:relative;height:auto;padding:clamp(48px,7vw,88px) var(--pad)}
 @media (max-width:720px){.hah-bar{flex-direction:column;align-items:flex-start;justify-content:center;gap:14px}.hah-stats{width:100%;justify-content:space-between}.hah-stat{text-align:left}}
 
 /* Explorador en su propia sección */
@@ -683,6 +701,7 @@ footer a{color:var(--muted)}
     <div>
       <h2 id="h-contact">Tell us which task you want to fix</h2>
       <p class="lead">Book 30 minutes with us. We talk about one process, and by the end you will know whether it is worth fixing and how.</p>
+      <p class="lead alt-contact">Prefer to talk directly? Message us on <a href="https://api.whatsapp.com/send?phone=19729008557" target="_blank" rel="noopener">WhatsApp<span class="sr"> (opens a new tab)</span></a> or call <a href="tel:+19729008557">(972) 900-8557</a>.</p>
     </div>
     <div class="form">
       <div class="prog" aria-hidden="true"><span id="p1" class="done"></span><span id="p2"></span></div>
@@ -693,12 +712,12 @@ footer a{color:var(--muted)}
         <p hidden><label>Do not fill out this field<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="pane" id="pane1">
           <div class="two">
-            <label>Type of business<input name="negocio" id="negocio" placeholder="Auto shop, clinic, cleaning…"></label>
+            <label>Type of business<input name="negocio" maxlength="80" id="negocio" placeholder="Auto shop, clinic, cleaning…"></label>
             <label>Your role<select name="rol"><option>Owner</option><option>Manager</option><option>Other</option></select></label>
           </div>
-          <label>Which task do you want to improve?<textarea name="proceso" id="proceso" placeholder="For example: confirming appointments or putting together quotes"></textarea></label>
-          <label>What tools do you use today?<input name="herramientas" placeholder="WhatsApp, Excel, QuickBooks…"></label>
-          <label>Email or phone<input name="contacto" id="contacto-in" autocomplete="email"></label>
+          <label>Which task do you want to improve?<textarea name="proceso" maxlength="1000" id="proceso" placeholder="For example: confirming appointments or putting together quotes"></textarea></label>
+          <label>What tools do you use today?<input name="herramientas" maxlength="200" placeholder="WhatsApp, Excel, QuickBooks…"></label>
+          <label>Email or phone<input name="contacto" maxlength="120" id="contacto-in" autocomplete="email"></label>
           <p class="fine">Please do not include your customers' information, passwords, or documents.</p>
           <p class="err" id="err1" role="alert"></p>
           <div class="row-btns"><button class="btn btn-solid" type="button" id="next">Continue and pick a time</button></div>
@@ -727,7 +746,7 @@ footer a{color:var(--muted)}
 <footer>
   <div class="wrap">
     <span>Elevation IA, Dallas–Fort Worth, Texas</span>
-    <nav aria-label="Secondary"><a href="privacidad.html">Privacy (in Spanish)</a></nav>
+    <nav aria-label="Secondary"><a href="privacy.html">Privacy</a></nav>
   </div>
 </footer>
 
@@ -888,22 +907,27 @@ $('#next').onclick = () => {
   if(!$('#proceso').value.trim()) miss.push('the task you want to improve');
   if(!$('#contacto-in').value.trim()) miss.push('email or phone');
   if(miss.length){ $('#err1').textContent = 'Please fill in: ' + miss.join(', ') + '.'; return; }
+  const c = $('#contacto-in').value.trim(), digits = c.replace(/\D/g, '');
+  const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c);
+  const isPhone = /^[+\d\s().-]+$/.test(c) && (digits.length === 10 || (digits.length === 11 && digits[0] === '1'));
+  if(!isMail && !isPhone){ $('#err1').textContent = 'Enter a valid email (for example, name@business.com) or a 10-digit phone number.'; $('#contacto-in').focus(); return; }
   $('#err1').textContent = ''; go(2); $('#slots .slot')?.focus();
 };
 $('#back').onclick = () => go(1);
 // Envío con Netlify Forms (D-11): sin backend propio y sin claves en el navegador.
-$('#f').onsubmit = async e => { e.preventDefault();
+let sending = false;
+$('#f').onsubmit = async e => { e.preventDefault(); if(sending) return;
   if(slot===null){ $('#err2').textContent = 'Pick when works best for you.'; return; }
   const s = slotsData[slot]; $('#horario').value = `${s.lab}, ${s.hr}`;
-  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…'; $('#err2').textContent = '';
+  const btn = $('#send'); sending = true; btn.disabled = true; btn.textContent = 'Sending…'; $('#err2').textContent = '';
   try {
     const r = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'},
       body: new URLSearchParams(new FormData($('#f'))).toString() });
     if(!r.ok) throw new Error(r.status);
     $('#donetxt').textContent = 'We will write to the contact info you left to agree on the day and time of the call.'; go(3);
   } catch(_) {
-    $('#err2').textContent = 'We could not send it. Check your connection and try again.';
-  } finally { btn.disabled = false; btn.textContent = 'Send request'; }
+    $('#err2').innerHTML = 'We could not send it. Please try again, or message us on <a href="https://api.whatsapp.com/send?phone=19729008557" target="_blank" rel="noopener">WhatsApp</a> or call <a href="tel:+19729008557">(972) 900-8557</a>.';
+  } finally { sending = false; btn.disabled = false; btn.textContent = 'Send request'; }
 };
 
 /* =====================================================================
@@ -1144,17 +1168,13 @@ $('#f').onsubmit = async e => { e.preventDefault();
 (function(){
   const LOCK = '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="15" width="22" height="15" rx="3" fill="#12263a"/><path d="M11 15v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#12263a" stroke-width="3"/><circle cx="17" cy="22" r="2.4" fill="#f5d547"/></svg>';
   // st: y = confirmado · p = parcial · n = todavía no (misma leyenda que los casos)
-  // "Ya en uso": no decir "clientes" ni "contrataron" hasta confirmarlo (ver docs/pendientes.md, D-22).
   const WORKS = [
     { name:'Impulso', desc:'A tool that streamlines the work of the BDC (lead follow-up) team at a local car dealer. See its interface with made-up data: the real data is private to the owner.',
       img:'assets/img/impulso.jpg', href:'casos/impulso/demo/index.html', go:'View the interface (in Spanish)', st:['y','In use'] },
     { name:'Strike Detail', desc:'A car detailing business that is already up and running, with online booking and payments.',
       img:'assets/img/strike-detail.jpg', href:'https://strikedetail.com', go:'Visit the site', st:['y','Online and in use'] },
     { name:'Hoja de Puja', desc:'A tool that helps find the best deals at Copart auctions. See its interface with made-up data: the real data is private to the owner.',
-      img:'assets/img/hoja-de-puja.jpg', href:'casos/hoja-de-puja/demo/index.html', go:'View the interface (in Spanish)', st:['y','In use'] },
-    // Borrador interno: solo se publica si el socio confirma el uso y el cliente da permiso.
-    { name:'Shoe store with installment sales', desc:'Cash and installment sales, a cash register in two currencies, and inventory by size.',
-      lock:'Needs confirmation', lockNote:'Internal draft: published only with the client\'s permission.', st:['p','To be confirmed'], draft:true }
+      img:'assets/img/hoja-de-puja.jpg', href:'casos/hoja-de-puja/demo/index.html', go:'View the interface (in Spanish)', st:['y','In use'] }
   ];
   const TRY = [
     { name:'Centro de Operaciones con agentes', desc:'See how AI agents would work inside a business: they handle leads, book appointments, follow up, and report to a central dashboard.',
@@ -1199,7 +1219,7 @@ $('#f').onsubmit = async e => { e.preventDefault();
    son tareas de ejemplo dibujadas en canvas y las cifras son conteos del
    propio contenido de la página.
    ===================================================================== */
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import * as THREE from './vendor/three/three.module.min.js';
 
 const root = document.getElementById('explorar');
 const sceneEl = document.getElementById('hah-scene');
@@ -1290,7 +1310,7 @@ try {
   scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(30, 2, 1, 40000); ring = new THREE.Group(); scene.add(ring);
   for(let k=0;k<n;k++){ const mat = new THREE.MeshBasicMaterial({ side:THREE.DoubleSide, transparent:true, opacity:0, color:0xffffff });
     const m = new THREE.Mesh(geo, mat); m.rotation.order = 'ZXY'; m.visible = false; m.userData.k = k; ring.add(m); meshes.push(m); mats.push(mat); }
-} catch(e){ renderer = null; }
+} catch(e){ renderer = null; root.classList.add('hah-off'); }
 
 let W = 1, H = 1, topH = 16, barH = 150, arch = {}, open = {};
 function measure(){
@@ -1397,6 +1417,11 @@ new IntersectionObserver(es => {
   if(e.intersectionRatio >= .45){ inView = true; maybeStart(); }
   if(visible) kick();
 }, { threshold:[0, .45] }).observe(root);
+</script>
+<script>
+/* Si el módulo 3D no llegó a cargar, deja la sección como texto legible */
+addEventListener('load', () => setTimeout(() => { const r = document.getElementById('explorar');
+  if (r && !r.classList.contains('hah-js')) r.classList.add('hah-off'); }, 800));
 </script>
 </body>
 </html>
