@@ -219,6 +219,10 @@ a.kit:hover{border-color:var(--ink)} a.kit:focus-visible{outline:3px solid var(-
 /* ---------- Tarjetas con panel ilustrado (inspiradas en la referencia de Oscar) ---------- */
 .feats{display:grid;gap:clamp(36px,4vw,44px)}
 @media (min-width:900px){.feats{grid-template-columns:repeat(3,1fr);gap:clamp(24px,2.6vw,36px)}}
+.feats.lite{gap:clamp(20px,3vw,32px)}
+@media (min-width:720px){.feats.lite{grid-template-columns:repeat(3,1fr)}}
+.feats.lite .feat{padding-top:18px;border-top:2px solid var(--ink)}
+.feats.lite .feat h3{margin-top:0}
 .feats-title{font-size:1.25rem;margin:clamp(48px,6vw,72px) 0 24px}
 .panel{position:relative;aspect-ratio:4/2.8;border-radius:18px;overflow:hidden;
   background:radial-gradient(90% 70% at 100% 0%, rgba(140,180,235,.22), transparent 60%), linear-gradient(180deg,#2d4c73 0%,#12263a 100%)}
@@ -520,40 +524,16 @@ footer a{color:var(--muted)}
         <h2 id="h-who">For service businesses that are already up and running</h2>
         <p>We work with businesses in the Dallas–Fort Worth area where we can sit down with the person who makes the decisions.</p>
       </div>
-      <div class="feats">
+      <div class="feats lite">
         <article class="feat">
-          <div class="panel" aria-hidden="true">
-            <div class="vg chat" style="--d:0ms;top:14%;left:30%;right:-6%">
-              <div class="who-row"><span class="av">C</span><div><b>New customer</b><small>WhatsApp, 9:42 PM</small></div></div>
-              <p>Hi, do you have room this Thursday? How much is it?</p>
-            </div>
-            <div class="vg chat" style="--d:160ms;top:60%;left:8%;right:14%">
-              <div class="who-row"><span class="av alt">M</span><div><b>Customer from last week</b><small>Instagram</small></div></div>
-              <p>Can you remind me what time we set?</p>
-            </div>
-            <span class="pill" style="--d:320ms;top:8%;left:8%">3 unanswered</span>
-          </div>
           <h3>Loose messages</h3>
           <p>Appointments, quotes, and follow-ups that live on one person's phone.</p>
         </article>
         <article class="feat">
-          <div class="panel" aria-hidden="true">
-            <div class="vg file" style="--d:0ms;top:12%;left:10%;width:62%"><span class="xl">X</span><b>sales_march.xlsx</b><i class="grid"></i></div>
-            <div class="vg file" style="--d:140ms;top:30%;left:24%;width:62%"><span class="xl">X</span><b>expenses_FINAL_v3.xlsx</b><i class="grid"></i></div>
-            <div class="vg file" style="--d:280ms;top:48%;left:38%;width:68%"><span class="xl">X</span><b>customers (copy).xlsx</b><i class="grid"></i></div>
-            <span class="pill" style="--d:440ms;bottom:9%;left:8%">Which one is the right one?</span>
-          </div>
           <h3>Numbers in several spreadsheets</h3>
           <p>Reports that take hours, and nobody knows for sure how the month is going.</p>
         </article>
         <article class="feat">
-          <div class="panel" aria-hidden="true">
-            <div class="vg sheet" style="--d:0ms;top:14%;left:16%;right:-8%;bottom:-10%">
-              <small>Quotes done by hand</small>
-              <b class="calc">hours × rate + extras</b>
-              <div class="bars"><i style="--h:55%"></i><i style="--h:30%"></i><i style="--h:70%"></i><i style="--h:45%"></i><i class="hi" style="--h:90%"></i><i style="--h:60%"></i><i style="--h:40%"></i><i style="--h:75%"></i></div>
-            </div>
-          </div>
           <h3>The same math, again</h3>
           <p>Questions and calculations the team repeats by hand that a simple rule could handle.</p>
         </article>
@@ -580,46 +560,16 @@ footer a{color:var(--muted)}
       </div>
 
       <h3 class="feats-title">What you get</h3>
-      <div class="feats">
+      <div class="feats lite">
         <article class="feat">
-          <div class="panel" aria-hidden="true">
-            <div class="vg doc" style="--d:0ms;top:12%;left:14%;right:-6%;bottom:-12%">
-              <small>Discovery plan</small>
-              <b>Appointment confirmations</b>
-              <ul>
-                <li><i class="ck"></i><span class="mk">What to automate</span></li>
-                <li><i class="ck"></i>With which tool</li>
-                <li><i class="ck"></i>Risks</li>
-                <li><i class="ck no"></i>What is not worth touching</li>
-              </ul>
-            </div>
-          </div>
           <h3>A concrete plan</h3>
           <p>After the discovery call, 1 to 3 pages with options, risks, and what is not worth touching.</p>
         </article>
         <article class="feat">
-          <div class="panel" aria-hidden="true">
-            <div class="vg app" style="--d:0ms;top:14%;left:10%;right:-8%;bottom:-12%">
-              <div class="tog"><span>Automatic reminders</span><i class="sw"></i></div>
-              <div class="li"><b>Thu 10:00</b><span class="ok">Confirmed</span></div>
-              <div class="li"><b>Thu 2:00</b><span class="ok">Confirmed</span></div>
-              <div class="li"><b>Fri 9:00</b><span class="wait">Waiting</span></div>
-            </div>
-          </div>
           <h3>A working tool</h3>
           <p>A pilot on a single process, tested on real cases from your business.</p>
         </article>
         <article class="feat">
-          <div class="panel" aria-hidden="true">
-            <div class="vg doc" style="--d:0ms;top:12%;left:12%;width:64%;bottom:-12%">
-              <small>How-to guide</small>
-              <ol class="steps-mini"><li>Open the dashboard</li><li>Check what is pending</li><li>Confirm or reschedule</li></ol>
-            </div>
-            <div class="vg callout" style="--d:220ms;top:56%;left:46%;right:-4%">
-              <b>What if something breaks?</b>
-              <span>What to check and who to tell.</span>
-            </div>
-          </div>
           <h3>Your team knows how to use it</h3>
           <p>A hands-on session and a short guide, including what to do when something stops working.</p>
         </article>
@@ -644,17 +594,9 @@ footer a{color:var(--muted)}
   <section class="section" id="trabajos" aria-labelledby="h-works">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="h-works">Businesses already running on what we built</h2>
-        <p>We test everything in our own businesses first. If it does not work for us, we do not offer it to you.</p>
+        <h2 id="h-works">How AI agents work inside a business</h2>
       </div>
-      <h3 class="works-sub first">Already in use</h3>
-      <p class="works-note">We show you the systems that handle real data on the call.</p>
-      <div class="works" id="works"></div>
-      <h3 class="works-sub">Try it yourself</h3>
-      <p class="works-note">Demos with made-up data: open them and see what a system for your business could look like.</p>
-      <div class="works" id="try"></div>
-      <h3 class="works-sub" id="cerebro">How AI agents work inside a business</h3>
-      <p class="works-note">Each agent takes care of one area and reports to the Brain (&ldquo;Cerebro&rdquo;). <strong>Tap a department</strong> to see what it does and which customers it is working with. <a href="casos/centro-operaciones/demo/index.html" target="_blank" rel="noopener">Open full screen (in Spanish)<span class="sr"> (opens in a new tab)</span></a></p>
+      <p class="works-note" id="cerebro">Each agent takes care of one area and reports to the Brain (&ldquo;Cerebro&rdquo;). <strong>Tap a department</strong> to see what it does and which customers it is working with. <a href="casos/centro-operaciones/demo/index.html" target="_blank" rel="noopener">Open full screen (in Spanish)<span class="sr"> (opens in a new tab)</span></a></p>
       <div class="bh-frame">
         <iframe src="casos/centro-operaciones/demo/index.html?embed=1" title="Interactive demo: the Brain (Cerebro) and its agents" loading="lazy"></iframe>
       </div>
@@ -1166,39 +1108,6 @@ $('#f').onsubmit = async e => { e.preventDefault(); if(sending) return;
 
 /* ---------- Galería de trabajos y demos ---------- */
 (function(){
-  const LOCK = '<svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="15" width="22" height="15" rx="3" fill="#12263a"/><path d="M11 15v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#12263a" stroke-width="3"/><circle cx="17" cy="22" r="2.4" fill="#f5d547"/></svg>';
-  // st: y = confirmado · p = parcial · n = todavía no (misma leyenda que los casos)
-  const WORKS = [
-    { name:'Impulso', desc:'A tool that streamlines the work of the BDC (lead follow-up) team at a local car dealer. See its interface with made-up data: the real data is private to the owner.',
-      img:'assets/img/impulso.jpg', href:'casos/impulso/demo/index.html', go:'View the interface (in Spanish)', st:['y','In use'] },
-    { name:'Strike Detail', desc:'A car detailing business that is already up and running, with online booking and payments.',
-      img:'assets/img/strike-detail.jpg', href:'https://strikedetail.com', go:'Visit the site', st:['y','Online and in use'] },
-    { name:'Hoja de Puja', desc:'A tool that helps find the best deals at Copart auctions. See its interface with made-up data: the real data is private to the owner.',
-      img:'assets/img/hoja-de-puja.jpg', href:'casos/hoja-de-puja/demo/index.html', go:'View the interface (in Spanish)', st:['y','In use'] }
-  ];
-  const TRY = [
-    { name:'Centro de Operaciones con agentes', desc:'See how AI agents would work inside a business: they handle leads, book appointments, follow up, and report to a central dashboard.',
-      img:'assets/img/centro-operaciones.jpg', href:'casos/centro-operaciones/demo/index.html', go:'Open demo (in Spanish)', st:['p','Demo with made-up data'] },
-    { name:'Centro de Ventas', desc:'A dashboard for a sales team that works in Excel: it imports the sheet, calculates goals and commissions, and flags what needs attention.',
-      img:'assets/img/centro-ventas.jpg', href:'casos/centro-ventas/demo/index.html', go:'Open demo (in Spanish)', st:['p','Demo with made-up data'] }
-  ];
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const card = w => {
-    const tgt = w.href ? ` href="${esc(w.href)}" target="_blank" rel="noopener"` : '';
-    const thumb = w.img
-      ? `<a class="thumb"${tgt} tabindex="-1" aria-hidden="true"><img src="${esc(w.img)}" alt="" loading="lazy" width="800" height="500"></a>`
-      : `<div class="thumb private"><div class="lock">${LOCK}<div><b>${esc(w.lock)}</b><small>${esc(w.lockNote || 'Handles real data. We show it to you on the call.')}</small></div></div></div>`;
-    const action = w.href
-      ? `<a class="go"${tgt}>${esc(w.go)}<span class="sr"> ${esc(w.name)} (opens in a new tab)</span></a>`
-      : `<a class="go" href="#contacto">Ask us to show you</a>`;
-    return `<article class="work${w.draft?' draft-card':''}">${thumb}<h3>${esc(w.name)}</h3><p>${esc(w.desc)}</p>
-      <div class="work-foot"><span class="st ${w.st[0]}">${esc(w.st[1])}</span>${w.draft?'':action}</div></article>`;
-  };
-  const box = document.getElementById('works');
-  // Los borradores internos (draft) no se muestran en la web.
-  if (box) box.innerHTML = WORKS.filter(w => !w.draft).map(card).join('');
-  const tryBox = document.getElementById('try');
-  if (tryBox) tryBox.innerHTML = TRY.map(card).join('');
   // La demo "Elige tu negocio" avisa qué alto necesita
   const sim = document.getElementById('simFrame');
   if (sim) addEventListener('message', e => {
