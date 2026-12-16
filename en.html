@@ -453,7 +453,6 @@ footer a{color:var(--muted)}
     <a class="mark" href="#"><i aria-hidden="true"></i>Elevation IA</a>
     <nav class="nav" aria-label="Main">
       <a href="#trabajo" data-sec="trabajo">How we work</a>
-      <a href="#casos" data-sec="casos">Case studies</a>
       <a href="#trabajos" data-sec="trabajos">Work &amp; demos</a>
     </nav>
     <div class="end">
@@ -578,17 +577,6 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
-  <!-- CASOS -->
-  <section class="section" id="casos" aria-labelledby="h-cases">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 id="h-cases">What we have already built, and where it stands</h2>
-        <p>Three systems we built that are already in use. We keep what is built separate from what is measured. Tap a project to see the details and its limits.</p>
-      </div>
-      <div class="feats" id="cases"></div>
-      <div class="legend" aria-hidden="true"><span class="st y">Confirmed</span><span class="st p">Partial or to be confirmed</span><span class="st n">Not yet</span></div>
-    </div>
-  </section>
 
   <!-- TRABAJOS Y DEMOS -->
   <section class="section" id="trabajos" aria-labelledby="h-works">
@@ -717,70 +705,6 @@ function onScroll(){
   links.forEach(a => a.classList.toggle('on', a===active));
 }
 addEventListener('scroll', onScroll, {passive:true}); addEventListener('resize', onScroll); onScroll();
-
-/* ---------- Casos desplegables ---------- */
-const CASES = [
-  { name:'Strike Detail', desc:'A car detailing business that is already up and running.',
-    st:[['y','Built','Yes'],['y','Online','Yes'],['y','In use','Yes'],['n','Measured','Not yet']],
-    ia:'AI in the text-message conversation. Booking, payments, finances, and reminders run on rules and regular software, with no AI.',
-    lim:['No measured results published yet.'],
-    learn:'When the bot took part in closing the sale, some customers preferred to talk to a person, and sales were lost. In local services, a person closes the deal.',
-    shot:'Screenshot of the booking flow with made-up data' },
-  { name:'Hoja de Puja', desc:'A tool that helps find the best deals at Copart auctions.',
-    st:[['y','Built','Yes'],['y','Online','Private'],['y','In use','Yes'],['p','Measured','Partial']],
-    ia:'AI is used only to give guidance on visible damage in photos. All money calculations are tested code.',
-    lim:['Photo analysis does not replace a mechanical inspection.','Fees checked against the broker calculator; no profits measured yet.'],
-    learn:'When code does the math and AI only looks at images, every number can be checked.',
-    shot:'Screenshot of the calculator with made-up data', demo:'casos/hoja-de-puja/demo/index.html' },
-  { name:'Impulso', desc:'A tool that streamlines the work of the BDC (lead follow-up) team at a local car dealer.',
-    st:[['y','Built','Yes'],['y','Online','Private'],['y','In use','Yes'],['n','Measured','Not yet']],
-    ia:'Priorities, deadlines, goals, and commissions run on rules, with no AI.',
-    lim:['The Messenger bot is in preview and does not reply to customers.','Ad changes only go live after a person approves them.'],
-    learn:'First get follow-up in order with clear rules. Automation comes later.',
-    shot:'Screenshot of the “My Day” screen with made-up data', demo:'casos/impulso/demo/index.html' },
-];
-// Viñetas ilustrativas (datos ficticios) para el panel de cada caso
-const VIG = [
-  `<div class="vg form-v" style="--d:0ms;top:10%;left:14%;right:-6%;bottom:-14%">
-     <small style="color:var(--muted)">Online booking</small>
-     <div class="fld"><small>Service</small>Full detail</div>
-     <div class="fld"><small>Date</small>Thursday, 10:00 AM</div>
-     <div class="go">Book</div></div>
-   <span class="pill" style="--d:240ms;top:8%;left:6%">Payment held until the job is done</span>`,
-  `<div class="vg calc-v" style="--d:0ms;top:12%;left:12%;right:-8%;bottom:-14%">
-     <small style="color:var(--muted)">Max bid (example)</small>
-     <b class="big"><span>$6,050</span></b>
-     <div class="fee"><span>Buyer fee</span><b>$565</b></div>
-     <div class="fee"><span>Transport</span><b>$77</b></div>
-     <div class="fee"><span>TX tax 6.25%</span><b>$378</b></div></div>`,
-  `<div class="vg day" style="--d:0ms;top:12%;left:12%;right:-8%;bottom:-14%">
-     <b style="display:block;color:var(--ink);font-size:1rem;margin-bottom:6px">My Day</b>
-     <div class="li"><i class="dot2 r"></i><span>Lead not contacted</span><span>due in 6 h</span></div>
-     <div class="li"><i class="dot2 a"></i><span>Appointment tomorrow 10:00</span><span>confirm</span></div>
-     <div class="li"><i class="dot2 g"></i><span>Follow-up done</span><span>done</span></div></div>
-   <span class="pill" style="--d:240ms;bottom:10%;left:6%">72-hour deadline</span>`,
-];
-$('#cases').innerHTML = CASES.map((c,i)=>`
-  <article class="feat" id="case-${i}">
-    <div class="panel" aria-hidden="true">${VIG[i]}</div>
-    <h3>${c.name}</h3>
-    <p>${c.desc}</p>
-    <div class="states">${c.st.map(s=>`<span class="st ${s[0]}"><em>${s[1]}</em><b>${s[2]}</b></span>`).join('')}</div>
-    ${c.demo ? `<p class="case-demo"><a href="${c.demo}" target="_blank" rel="noopener">View the interface with sample data (in Spanish)<span class="sr"> for ${c.name} (opens in a new tab)</span></a> <span>The real data is private to the owner.</span></p>` : ''}
-    <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-${i}"><span class="plus" aria-hidden="true"></span>See the role of AI and the limits</button>
-    <div class="more" id="more-${i}" role="region" aria-label="Details of ${c.name}"><div>
-      <div class="detail">
-        <div><h4>Role of AI</h4><p>${c.ia}</p></div>
-        <div><h4>Limits</h4><ul>${c.lim.map(l=>`<li>${l}</li>`).join('')}</ul></div>
-        <div><h4>What we learned</h4><p>${c.learn}</p></div>
-      </div>
-    </div></div>
-  </article>`).join('');
-$('#cases').addEventListener('click', e => {
-  const b = e.target.closest('.more-btn'); if(!b) return;
-  const art = b.closest('.feat'), open = !art.classList.contains('open');
-  art.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
-});
 
 /* ---------- Aparición de las viñetas al entrar en vista ---------- */
 const revealIO = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { threshold:.35 });
